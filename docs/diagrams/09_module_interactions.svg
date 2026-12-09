@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="100%" height="auto" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="mod-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="mod-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="mod-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="480" y="28" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#0f172a">SƠ ĐỒ PHÂN CHIA 6 MODULE CHÍNH &amp; LUỒNG TƯƠNG TÁC DỮ LIỆU TRONG HỆ THỐNG</text>
+
+  <!-- Module 1: Auth & Address -->
+  <g transform="translate(30, 55)">
+    <rect width="265" height="140" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <rect width="265" height="32" rx="10" fill="#2563eb"/>
+    <text x="132" y="21" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#ffffff">MODULE 1: TÀI KHOẢN &amp; ĐỊA CHỈ</text>
+    <text x="14" y="52" font-size="11" font-weight="bold" fill="#1e3a8a">• Đăng ký (CAPTCHA), Đăng nhập, Phân quyền</text>
+    <text x="14" y="70" font-size="11" fill="#334155">• Hồ sơ cá nhân, Đổi mật khẩu</text>
+    <text x="14" y="88" font-size="11" fill="#334155">• Sổ địa chỉ nhận hàng mặc định</text>
+    <text x="14" y="106" font-size="11" fill="#334155">• Quản lý &amp; Khóa khách hàng (Admin)</text>
+    <text x="14" y="126" font-size="10.5" font-weight="bold" fill="#1d4ed8">DB: users, addresses, api_tokens</text>
+  </g>
+
+  <!-- Module 2: Catalog & Menu -->
+  <g transform="translate(348, 55)">
+    <rect width="265" height="140" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <rect width="265" height="32" rx="10" fill="#ea580c"/>
+    <text x="132" y="21" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#ffffff">MODULE 2: THỰC ĐƠN &amp; MÓN ĂN</text>
+    <text x="14" y="52" font-size="11" font-weight="bold" fill="#9a3412">• CRUD Danh mục (withCount, restrictOnDelete)</text>
+    <text x="14" y="70" font-size="11" fill="#334155">• CRUD Món ăn, Upload ảnh, Size/Topping</text>
+    <text x="14" y="88" font-size="11" fill="#334155">• 3 Trạng thái: Còn hàng / Hết hàng / Ngừng bán</text>
+    <text x="14" y="106" font-size="11" fill="#334155">• Tìm kiếm, Lọc khoảng giá, Phân trang</text>
+    <text x="14" y="126" font-size="10.5" font-weight="bold" fill="#c2410c">DB: categories, foods, food_options</text>
+  </g>
+
+  <!-- Module 3: Cart, Checkout & Coupon -->
+  <g transform="translate(665, 55)">
+    <rect width="265" height="140" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <rect width="265" height="32" rx="10" fill="#16a34a"/>
+    <text x="132" y="21" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#ffffff">MODULE 3: GIỎ HÀNG &amp; ĐẶT MÓN</text>
+    <text x="14" y="52" font-size="11" font-weight="bold" fill="#14532d">• Giỏ hàng Session/DB + Ghi chú từng món</text>
+    <text x="14" y="70" font-size="11" fill="#334155">• Đồng bộ giá mới nhất &amp; Kiểm tra giờ mở cửa</text>
+    <text x="14" y="88" font-size="11" fill="#334155">• Tính phí Ship, Áp mã giảm giá (Coupon)</text>
+    <text x="14" y="106" font-size="11" fill="#334155">• Đặt hàng an toàn với DB::transaction()</text>
+    <text x="14" y="126" font-size="10.5" font-weight="bold" fill="#15803d">DB: carts, cart_items, coupons, orders</text>
+  </g>
+
+  <!-- Module 4: Order Fulfillment, Kanban & Invoice -->
+  <g transform="translate(30, 265)">
+    <rect width="265" height="145" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+    <rect width="265" height="32" rx="10" fill="#0d9488"/>
+    <text x="132" y="21" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#ffffff">MODULE 4: ĐIỀU PHỐI ĐƠN &amp; KANBAN</text>
+    <text x="14" y="52" font-size="11" font-weight="bold" fill="#115e59">• Quản lý vòng đời 7 Trạng thái đơn hàng</text>
+    <text x="14" y="70" font-size="11" fill="#334155">• Bảng điều phối Kanban 4 cột (JSON API)</text>
+    <text x="14" y="88" font-size="11" fill="#334155">• Khách hủy đơn (bước 1) / Admin từ chối đơn</text>
+    <text x="14" y="106" font-size="11" fill="#334155">• Xem &amp; In hóa đơn bếp/giao + Gửi Mail</text>
+    <text x="14" y="128" font-size="10.5" font-weight="bold" fill="#0f766e">DB: orders, order_items, order_status_history</text>
+  </g>
+
+  <!-- Module 5: Payment & Refund -->
+  <g transform="translate(348, 265)">
+    <rect width="265" height="145" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <rect width="265" height="32" rx="10" fill="#d97706"/>
+    <text x="132" y="21" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#ffffff">MODULE 5: THANH TOÁN &amp; HOÀN TIỀN</text>
+    <text x="14" y="52" font-size="11" font-weight="bold" fill="#92400e">• Tách 4 trạng thái payment_status độc lập</text>
+    <text x="14" y="70" font-size="11" fill="#334155">• Thanh toán COD &amp; Xác nhận đã thu tiền</text>
+    <text x="14" y="88" font-size="11" fill="#334155">• Cổng VNPay / MoMo Sandbox (Secure Hash)</text>
+    <text x="14" y="106" font-size="11" fill="#334155">• Xử lý Chờ hoàn tiền -&gt; Đã hoàn tiền</text>
+    <text x="14" y="128" font-size="10.5" font-weight="bold" fill="#b45309">DB: payments, orders.payment_status</text>
+  </g>
+
+  <!-- Module 6: Review, Store Settings & Dashboard -->
+  <g transform="translate(665, 265)">
+    <rect width="265" height="145" rx="10" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+    <rect width="265" height="32" rx="10" fill="#9333ea"/>
+    <text x="132" y="21" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">MODULE 6: ĐÁNH GIÁ, CẤU HÌNH &amp; BÁO CÁO</text>
+    <text x="14" y="52" font-size="11" font-weight="bold" fill="#6b21a8">• Chấm sao (1–5) &amp; Nhận xét sau khi Completed</text>
+    <text x="14" y="70" font-size="11" fill="#334155">• Kiểm duyệt / Ẩn bình luận vi phạm (Admin)</text>
+    <text x="14" y="88" font-size="11" fill="#334155">• Cấu hình Giờ đóng/mở cửa &amp; Phí giao hàng</text>
+    <text x="14" y="106" font-size="11" fill="#334155">• Dashboard Doanh thu &amp; Xuất báo cáo Excel</text>
+    <text x="14" y="128" font-size="10.5" font-weight="bold" fill="#7e22ce">DB: reviews, store_settings</text>
+  </g>
+
+  <!-- Interaction Arrows -->
+  <line x1="295" y1="125" x2="346" y2="125" stroke="#2563eb" stroke-width="2" marker-end="url(#mod-blue)"/>
+  <text x="320" y="117" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2563eb">Phân quyền</text>
+
+  <line x1="613" y1="125" x2="663" y2="125" stroke="#16a34a" stroke-width="2" marker-end="url(#mod-green)"/>
+  <text x="638" y="117" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#16a34a">Giá &amp; Tồn kho</text>
+
+  <path d="M 162 195 L 162 230 L 797 230 L 797 197" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#mod-blue)"/>
+  <text x="480" y="224" text-anchor="middle" font-size="10" font-weight="bold" fill="#1d4ed8">Cung cấp user_id &amp; Địa chỉ nhận hàng mặc định cho Giỏ hàng / Đặt món</text>
+
+  <path d="M 797 195 L 797 248 L 162 248 L 162 263" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#mod-green)"/>
+  <text x="480" y="244" text-anchor="middle" font-size="10" font-weight="bold" fill="#15803d">Khởi tạo Đơn hàng mới (order_code, snapshot order_items)</text>
+
+  <line x1="295" y1="335" x2="346" y2="335" stroke="#1e293b" stroke-width="2" marker-end="url(#mod-arr)" marker-start="url(#mod-arr)"/>
+  <text x="320" y="327" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">Thu tiền/Hoàn</text>
+
+  <line x1="613" y1="335" x2="663" y2="335" stroke="#1e293b" stroke-width="2" marker-end="url(#mod-arr)" marker-start="url(#mod-arr)"/>
+  <text x="638" y="327" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">Thống kê/Review</text>
+</svg>

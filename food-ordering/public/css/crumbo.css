@@ -1,0 +1,3062 @@
+@import url('https://fonts.googleapis.com/css2?family=Coiny&family=DynaPuff:wght@600;700&family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --crumbo-outer-bg: #d2a679;
+    --crumbo-page-bg: #f6efe8;
+    --crumbo-card-white: #ffffff;
+    --crumbo-item-bg: #fbf5ee;
+    --crumbo-espresso: #26140c;
+    --crumbo-muted: #6e5a4f;
+    --crumbo-caramel: #e59866;
+    --crumbo-caramel-dark: #c9733b;
+    --crumbo-yellow: #ffe347;
+    --crumbo-purple: #b794f4;
+    --crumbo-orange: #f6871f;
+}
+
+body {
+    background-color: var(--crumbo-page-bg);
+    color: var(--crumbo-espresso);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+.min-w-0 {
+    min-width: 0 !important;
+}
+
+.crumbo-display {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 900;
+    color: var(--crumbo-espresso);
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+}
+
+/* Navbar CRUMBO — Thanh Bo Góc Nổi Mượt Mà (Floating Rounded Pill Navbar) */
+.crumbo-navbar {
+    position: sticky;
+    top: 0;
+    background: transparent;
+    padding: 0.75rem 0 0.35rem;
+    border-bottom: none;
+    z-index: 1090 !important;
+}
+.crumbo-navbar-pill {
+    position: relative;
+    z-index: 1090;
+    background: rgba(255, 253, 250, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1.5px solid rgba(255, 255, 255, 0.94);
+    border-radius: 999px;
+    padding: 0.56rem 1.45rem;
+    box-shadow: 0 14px 36px rgba(38, 20, 12, 0.1), 0 2px 10px rgba(38, 20, 12, 0.04);
+    transition: background 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+.crumbo-logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 1.75rem;
+    color: var(--crumbo-espresso);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+}
+.crumbo-nav-link {
+    color: var(--crumbo-espresso) !important;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.45rem 0.65rem !important;
+    white-space: nowrap;
+    transition: color 0.2s;
+}
+.crumbo-nav-link:hover, .crumbo-nav-link.active {
+    color: var(--crumbo-orange) !important;
+}
+.btn-crumbo-outline {
+    border: 1.5px solid #bda99c;
+    border-radius: 999px;
+    padding: 0.45rem 1.05rem;
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--crumbo-espresso);
+    background: transparent;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: all 0.2s;
+}
+.btn-crumbo-outline:hover, .btn-crumbo-outline.active {
+    background: var(--crumbo-espresso);
+    color: #fff;
+    border-color: var(--crumbo-espresso);
+}
+.btn-crumbo-cart {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid #bda99c;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--crumbo-espresso);
+    text-decoration: none;
+    position: relative;
+    background: #fff;
+    transition: all 0.2s;
+}
+.btn-crumbo-cart:hover {
+    background: var(--crumbo-yellow);
+    color: var(--crumbo-espresso);
+}
+
+/* =========================================================================
+   AVATAR (AVT) DROPDOWN MENU TRÊN NAVBAR KHI ĐĂNG NHẬP
+   ========================================================================= */
+.crumbo-avt-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.crumbo-avt-trigger:hover,
+.crumbo-avt-trigger.active {
+    transform: scale(1.06);
+}
+.crumbo-avt-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 2px;
+    background: linear-gradient(135deg, var(--crumbo-yellow) 0%, var(--crumbo-caramel) 60%, var(--crumbo-espresso) 100%);
+    box-shadow: 0 4px 12px rgba(38, 20, 12, 0.2);
+}
+.crumbo-avt-circle.is-admin {
+    background: linear-gradient(135deg, #ffe347 0%, #f59e0b 55%, #dc2626 100%);
+}
+.crumbo-avt-circle-lg {
+    width: 48px;
+    height: 48px;
+}
+.crumbo-avt-svg {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: block;
+}
+.crumbo-avt-status-dot {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #16a34a;
+    border: 2px solid #ffffff;
+}
+.crumbo-avt-meta {
+    line-height: 1.15;
+}
+.crumbo-avt-name {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--crumbo-espresso);
+    white-space: nowrap;
+}
+.crumbo-avt-role {
+    font-size: 0.64rem;
+    font-weight: 700;
+    color: var(--crumbo-caramel-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+.crumbo-avt-caret {
+    font-size: 0.72rem;
+    color: var(--crumbo-muted);
+    transition: transform 0.22s ease;
+}
+.crumbo-avt-trigger.active .crumbo-avt-caret {
+    transform: rotate(180deg);
+}
+.crumbo-avt-dropdown {
+    position: relative;
+    z-index: 1095 !important;
+}
+.crumbo-avt-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 305px;
+    max-height: calc(100vh - 82px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #d6c3b2 transparent;
+    background: #ffffff;
+    border-radius: 22px;
+    border: 1.5px solid #eadbcf;
+    box-shadow: 0 24px 54px rgba(38, 20, 12, 0.2), 0 4px 14px rgba(38, 20, 12, 0.08);
+    padding: 0.55rem;
+    z-index: 9999 !important;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px) scale(0.97);
+    transform-origin: top right;
+    transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s;
+}
+.crumbo-avt-menu::-webkit-scrollbar {
+    width: 5px;
+}
+.crumbo-avt-menu::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 10px 0;
+}
+.crumbo-avt-menu::-webkit-scrollbar-thumb {
+    background: #d6c3b2;
+    border-radius: 999px;
+}
+.crumbo-avt-menu::-webkit-scrollbar-thumb:hover {
+    background: #b89b82;
+}
+.crumbo-avt-menu.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+.crumbo-avt-menu-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0.55rem 0.65rem;
+    background: linear-gradient(145deg, #fbf5ee 0%, #f5e8da 100%);
+    border-radius: 16px;
+    margin-bottom: 0.35rem;
+    border: 1px solid #ecdcc9;
+}
+.crumbo-avt-menu-section {
+    padding: 0.2rem 0;
+    border-bottom: 1px dashed #eadbcf;
+}
+.crumbo-avt-menu-label {
+    font-size: 0.63rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--crumbo-muted);
+    padding: 0.22rem 0.6rem 0.15rem;
+}
+.crumbo-avt-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0.38rem 0.6rem;
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--crumbo-espresso);
+    font-size: 0.79rem;
+    font-weight: 600;
+    transition: all 0.18s ease;
+}
+.crumbo-avt-menu-item:hover,
+.crumbo-avt-menu-item.active {
+    background: #fbf3e8;
+    color: var(--crumbo-orange);
+    transform: translateX(2px);
+}
+.crumbo-avt-item-admin {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    margin-bottom: 2px;
+}
+.crumbo-avt-item-admin:hover {
+    background: #fef3c7;
+}
+.crumbo-avt-item-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+.crumbo-avt-menu-footer {
+    padding-top: 0.35rem;
+}
+.crumbo-avt-logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0.52rem 0.8rem;
+    border-radius: 14px;
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    color: #dc2626;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+.crumbo-avt-logout-btn:hover {
+    background: #dc2626;
+    color: #ffffff;
+    border-color: #dc2626;
+}
+
+/* =========================================================================
+   SIDEBAR BỘ LỌC SẢN PHẨM BÊN TRÁI TRANG MENU (/menu)
+   ========================================================================= */
+.crumbo-filter-sidebar {
+    padding: 1.35rem 1.25rem;
+    border-radius: 26px;
+    position: sticky;
+    top: 86px;
+    max-height: calc(100vh - 104px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #d6c3b2 transparent;
+}
+.crumbo-filter-sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+.crumbo-filter-sidebar::-webkit-scrollbar-thumb {
+    background: #d6c3b2;
+    border-radius: 999px;
+}
+.crumbo-filter-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--crumbo-espresso);
+    margin-bottom: 0.55rem;
+}
+.crumbo-filter-cat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.crumbo-filter-cat-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0.55rem 0.85rem;
+    border-radius: 16px;
+    background: var(--crumbo-item-bg);
+    border: 1.5px solid #eadbcf;
+    color: var(--crumbo-espresso);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+.crumbo-filter-cat-item:hover {
+    background: #f5e6d7;
+    border-color: var(--crumbo-caramel);
+    color: var(--crumbo-espresso);
+    transform: translateX(3px);
+}
+.crumbo-filter-cat-item.active {
+    background: var(--crumbo-espresso);
+    border-color: var(--crumbo-espresso);
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(38, 20, 12, 0.16);
+}
+.crumbo-filter-cat-count {
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    background: #ffffff;
+    color: var(--crumbo-espresso);
+    flex-shrink: 0;
+}
+.crumbo-filter-cat-item.active .crumbo-filter-cat-count {
+    background: var(--crumbo-yellow);
+    color: var(--crumbo-espresso);
+}
+
+/* =========================================================================
+   THẺ SẢN PHẨM TRANG MENU (GIỐNG MẪU THẺ ẢNH TRÀN VIỀN + NÚT TRÒN '+')
+   ========================================================================= */
+.crumbo-menu-card {
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(38, 20, 12, 0.07);
+    box-shadow: 0 8px 24px rgba(38, 20, 12, 0.06);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+.crumbo-menu-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 38px rgba(38, 20, 12, 0.12);
+}
+.crumbo-menu-card-media {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 260px;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 45%, #fbf2e6 0%, #ead6bf 62%, #d9be9f 100%);
+    flex-shrink: 0;
+}
+.crumbo-menu-card-media img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block;
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.crumbo-menu-card:hover .crumbo-menu-card-media img {
+    transform: scale(1.06);
+}
+.crumbo-menu-card-body {
+    padding: 1.25rem 1.35rem 1.35rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    text-align: left;
+    background: #ffffff;
+}
+.crumbo-menu-card-title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-size: 1.22rem;
+    line-height: 1.28;
+    color: #561c18;
+    text-decoration: none;
+    margin-bottom: 0.45rem;
+    display: block;
+    transition: color 0.2s ease;
+}
+.crumbo-menu-card-title:hover {
+    color: var(--crumbo-caramel-dark);
+}
+.crumbo-menu-card-desc {
+    font-size: 0.88rem;
+    color: #5c5752;
+    line-height: 1.5;
+    margin-bottom: 1.15rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.crumbo-menu-card-footer {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.crumbo-menu-card-price {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 800;
+    font-size: 1.24rem;
+    color: #17100c;
+    letter-spacing: -0.01em;
+}
+.crumbo-menu-card-add-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #521d1a;
+    color: #ffffff;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 10px rgba(82, 29, 26, 0.24);
+}
+.crumbo-menu-card-add-btn:hover {
+    background: #381210;
+    color: #ffffff;
+    transform: scale(1.08);
+    box-shadow: 0 6px 14px rgba(82, 29, 26, 0.34);
+}
+.crumbo-menu-card-add-btn.is-disabled {
+    background: #9c8f88;
+    box-shadow: none;
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =========================================================================
+   SIDEBAR QUẢN TRỊ ADMIN (LEFT SIDEBAR NAVIGATION)
+   ========================================================================= */
+.crumbo-admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+.crumbo-admin-sidebar {
+    width: 272px;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #ffffff 0%, #fcf6ef 100%);
+    color: #2d1810;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 1.1rem 1rem;
+    border-right: 1.5px solid #eadbcf;
+    box-shadow: 8px 0 28px rgba(38, 20, 12, 0.05);
+    overflow: hidden;
+    z-index: 1040;
+}
+.crumbo-admin-sidebar-brand {
+    padding: 0.15rem 0.4rem 0.85rem;
+    border-bottom: 1.5px dashed #eadbcf;
+    margin-bottom: 0.55rem;
+}
+.crumbo-admin-sidebar-nav {
+    flex-grow: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.crumbo-admin-sidebar-nav::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+.crumbo-admin-nav-group {
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #9c6b4e;
+    padding: 0.35rem 0.65rem 0.15rem;
+}
+.crumbo-admin-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0.46rem 0.72rem;
+    border-radius: 14px;
+    color: #3b2219;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+.crumbo-admin-nav-link:hover {
+    background: #f4e8dc;
+    color: #561c18;
+    transform: translateX(3px);
+}
+.crumbo-admin-nav-link.active {
+    background: linear-gradient(135deg, #561c18 0%, #7c2d24 100%);
+    color: #ffffff;
+    box-shadow: 0 8px 18px rgba(86, 28, 24, 0.22);
+}
+.crumbo-admin-nav-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: #f5ebe0;
+    color: #7c4329;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+.crumbo-admin-nav-link.active .crumbo-admin-nav-icon {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffe347;
+}
+.crumbo-admin-sidebar-footer {
+    padding-top: 0.7rem;
+    border-top: 1.5px dashed #eadbcf;
+    margin-top: 0.45rem;
+}
+.crumbo-admin-main {
+    flex-grow: 1;
+    min-width: 0;
+    padding: 1.25rem 1.75rem 3.5rem;
+}
+.crumbo-admin-topbar {
+    position: relative;
+    z-index: 1090;
+    background: rgba(255, 253, 250, 0.94);
+    backdrop-filter: blur(14px);
+    border: 1.5px solid #eadbcf;
+    border-radius: 24px;
+    padding: 0.75rem 1.35rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 10px 28px rgba(38, 20, 12, 0.06);
+}
+@media (max-width: 991.98px) {
+    .crumbo-admin-sidebar {
+        position: fixed;
+        left: -290px;
+        top: 0;
+        bottom: 0;
+        transition: left 0.28s ease;
+    }
+    .crumbo-admin-sidebar.show-mobile {
+        left: 0;
+    }
+    .crumbo-admin-main {
+        padding: 1rem;
+    }
+}
+
+/* =========================================================================
+   HERO 3D STAGE — XÓA PHÔNG TÁCH NỀN PHÓNG TO NỔI KHỐI 3D ĐÚNG CHUẨN CRUMBO
+   ========================================================================= */
+.crumbo-wide-container {
+    max-width: 1620px;
+    width: 95%;
+    margin-left: auto;
+    margin-right: auto;
+}
+.crumbo-hero-card {
+    background: transparent !important;
+    border-radius: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 1.4rem 1.5rem 2.2rem;
+    position: relative;
+    margin-bottom: 1.8rem;
+    overflow: visible;
+    --hero-cake-shadow-color: rgba(225, 29, 72, 0.3);
+    --hero-title-accent: #c2410c;
+    --px: 0px;
+    --py: 0px;
+}
+/* 6 Chủ đề hào quang, màu chữ tên bánh & bóng đổ màu 3D theo từng chiếc bánh (Không đóng khung bo góc) */
+.crumbo-hero-card.hero-theme-0 {
+    --hero-cake-shadow-color: rgba(225, 29, 72, 0.34);
+    --hero-title-accent: #be123c;
+}
+.crumbo-hero-card.hero-theme-0 .hero-3d-glow {
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(251, 113, 133, 0.34) 45%, rgba(255, 255, 255, 0) 74%);
+}
+.crumbo-hero-card.hero-theme-1 {
+    --hero-cake-shadow-color: rgba(120, 53, 15, 0.38);
+    --hero-title-accent: #6b3410;
+}
+.crumbo-hero-card.hero-theme-1 .hero-3d-glow {
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(180, 83, 9, 0.34) 45%, rgba(255, 255, 255, 0) 74%);
+}
+.crumbo-hero-card.hero-theme-2 {
+    --hero-cake-shadow-color: rgba(234, 88, 12, 0.34);
+    --hero-title-accent: #c2410c;
+}
+.crumbo-hero-card.hero-theme-2 .hero-3d-glow {
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(251, 146, 60, 0.36) 45%, rgba(255, 255, 255, 0) 74%);
+}
+.crumbo-hero-card.hero-theme-3 {
+    --hero-cake-shadow-color: rgba(124, 58, 237, 0.34);
+    --hero-title-accent: #5b21b6;
+}
+.crumbo-hero-card.hero-theme-3 .hero-3d-glow {
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(167, 139, 250, 0.36) 45%, rgba(255, 255, 255, 0) 74%);
+}
+.crumbo-hero-card.hero-theme-4 {
+    --hero-cake-shadow-color: rgba(87, 60, 41, 0.36);
+    --hero-title-accent: #3e2719;
+}
+.crumbo-hero-card.hero-theme-4 .hero-3d-glow {
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(140, 109, 83, 0.34) 45%, rgba(255, 255, 255, 0) 74%);
+}
+.crumbo-hero-card.hero-theme-5 {
+    --hero-cake-shadow-color: rgba(2, 132, 199, 0.34);
+    --hero-title-accent: #0369a1;
+}
+.crumbo-hero-card.hero-theme-5 .hero-3d-glow {
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(56, 189, 248, 0.34) 45%, rgba(255, 255, 255, 0) 74%);
+}
+
+/* Nhóm nguyên liệu riêng biệt theo từng bánh: Chỉ hiện đúng nguyên liệu của bánh đang chọn */
+.cake-ingredient-group {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(0.84);
+    transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 6;
+}
+.cake-ingredient-group.active-group {
+    opacity: 1;
+    transform: scale(1);
+}
+.crumbo-hero-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: clamp(2.7rem, 5.4vw, 5.1rem);
+    line-height: 1.02;
+    color: var(--crumbo-espresso);
+    text-align: center;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 4;
+    margin-bottom: 0.85rem;
+    text-shadow:
+        0 3px 0 #ffffff,
+        0 6px 0 rgba(38, 20, 12, 0.1),
+        0 14px 28px rgba(38, 20, 12, 0.14);
+}
+/* Font chữ tên bánh CỠ LỚN & ĐỘC ĐÁO (3D Bubble / Patisserie Display Extrusion) */
+.hero-artisan-kicker {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--crumbo-espresso);
+    opacity: 0.72;
+    margin-bottom: 0.35rem;
+}
+/* Khối Tên Bánh CỠ ĐẠI có nguyên liệu 3D đan xen tinh tế vào chữ */
+.hero-title-interleaved-wrap {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 0.65rem;
+    padding-right: 18px;
+}
+.hero-cake-display-name {
+    position: relative;
+    z-index: 3;
+    font-family: 'DynaPuff', 'Coiny', 'Fredoka', cursive, sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.85rem, 4.45vw, 4.3rem);
+    line-height: 1.03;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--hero-title-accent);
+    -webkit-text-stroke: 2.5px #ffffff;
+    paint-order: stroke fill;
+    text-shadow:
+        0 4px 0 #ffffff,
+        0 8px 0 rgba(38, 20, 12, 0.16),
+        0 18px 30px var(--hero-cake-shadow-color);
+    transition: color 0.4s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+/* 2 mảnh nguyên liệu nhỏ đan xen khéo léo vào giữa các chữ cái Tên Bánh ("có nguyên liệu để xen vào, nhưng ít thôi") */
+.title-inline-fruit {
+    position: absolute;
+    object-fit: contain;
+    pointer-events: none;
+    filter: drop-shadow(0 10px 14px rgba(38, 20, 12, 0.28));
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+.title-inline-fruit.fruit-pos-between {
+    width: 56px;
+    height: 56px;
+    top: 32%;
+    right: -10px;
+    z-index: 5;
+    animation: titleFruitBob1 3.8s ease-in-out infinite;
+}
+.title-inline-fruit.fruit-pos-corner {
+    width: 44px;
+    height: 44px;
+    top: -16px;
+    left: -16px;
+    z-index: 2;
+    animation: titleFruitBob2 4.2s ease-in-out infinite;
+}
+@keyframes titleFruitBob1 {
+    0%, 100% { transform: translateY(0) rotate(14deg); }
+    50% { transform: translateY(-6px) rotate(22deg) scale(1.06); }
+}
+@keyframes titleFruitBob2 {
+    0%, 100% { transform: translateY(0) rotate(-20deg); }
+    50% { transform: translateY(-5px) rotate(-12deg) scale(1.05); }
+}
+.sticker-crunchy {
+    display: inline-block;
+    background: var(--crumbo-purple);
+    color: #fff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 800;
+    padding: 0.3rem 1rem;
+    border-radius: 12px;
+    transform: rotate(-8deg);
+    position: relative;
+    top: -14px;
+    box-shadow: 0 8px 18px rgba(183,148,244,0.48);
+}
+.sticker-tasty {
+    display: inline-block;
+    background: var(--crumbo-orange);
+    color: #fff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 800;
+    padding: 0.3rem 1rem;
+    border-radius: 12px;
+    transform: rotate(7deg);
+    position: relative;
+    top: -12px;
+    box-shadow: 0 8px 18px rgba(246,135,31,0.45);
+}
+
+/* Sân khấu 3D cho chiếc bánh trung tâm Hero: BÁNH PHÓNG ĐẠI CỠ LỚN + Đổ bóng ảnh sâu sắc nét */
+.hero-3d-stage {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    min-height: 490px;
+    margin: -18px auto -6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+}
+.hero-3d-glow {
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(255, 227, 71, 0.38) 45%, rgba(255, 255, 255, 0) 74%);
+    filter: blur(20px);
+    z-index: 1;
+    pointer-events: none;
+    transition: background 0.65s ease;
+}
+/* Bóng đổ chân đế 3D mềm mại dưới đáy bánh (Không có viền đĩa cứng) */
+.hero-3d-pedestal {
+    position: absolute;
+    bottom: 10px;
+    width: 440px;
+    height: 62px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(38, 20, 12, 0.36) 0%, var(--hero-cake-shadow-color) 48%, rgba(38, 20, 12, 0) 78%);
+    filter: blur(11px);
+    border: none;
+    box-shadow: none;
+    z-index: 2;
+    pointer-events: none;
+    transition: background 0.65s ease;
+}
+.hero-3d-cake-img {
+    position: relative;
+    z-index: 4;
+    width: 100%;
+    max-width: 580px;
+    height: 470px;
+    object-fit: contain;
+    transform: scale(1.26);
+    /* Đổ bóng ảnh đa tầng 3D sâu + bóng màu theo từng chiếc bánh */
+    filter: drop-shadow(0 34px 38px rgba(38, 20, 12, 0.36))
+            drop-shadow(0 16px 26px var(--hero-cake-shadow-color))
+            contrast(1.06) saturate(1.1);
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.55s ease, opacity 0.25s ease;
+    cursor: pointer;
+}
+.hero-3d-stage:hover .hero-3d-cake-img {
+    transform: scale(1.34) translateY(-10px) rotate(-1.5deg);
+    filter: drop-shadow(0 42px 46px rgba(38, 20, 12, 0.4))
+            drop-shadow(0 20px 30px var(--hero-cake-shadow-color))
+            contrast(1.08) saturate(1.12);
+}
+/* Dải Dots điều hướng dưới chân bánh trung tâm Banner (thay cho nút mũi tên Trái/Phải) */
+.hero-dots-nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 20px rgba(38, 20, 12, 0.08);
+    border: 1px solid rgba(226, 213, 200, 0.75);
+    position: relative;
+    z-index: 8;
+}
+.hero-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 999px;
+    border: none;
+    padding: 0;
+    background: #d8c7b8;
+    cursor: pointer;
+    transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-dot:hover {
+    background: var(--crumbo-caramel-dark);
+    transform: scale(1.2);
+}
+.hero-dot.active {
+    width: 30px;
+    background: var(--hero-title-accent);
+    box-shadow: 0 4px 12px var(--hero-cake-shadow-color);
+}
+
+.btn-crumbo-caramel {
+    background: var(--crumbo-caramel);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.84rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.72rem 1.65rem;
+    border-radius: 16px;
+    border: none;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+.btn-crumbo-caramel:hover {
+    background: var(--crumbo-caramel-dark);
+    color: #fff;
+    transform: translateY(-2px);
+}
+.btn-crumbo-dark {
+    background: var(--crumbo-espresso);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.84rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.72rem 1.65rem;
+    border-radius: 16px;
+    border: none;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+.btn-crumbo-dark:hover {
+    background: var(--crumbo-orange);
+    color: #fff;
+}
+
+/* TAG THẺ GIÁ TRÊN BANNER (BOUTIQUE CARD HANG-TAG — "giá thì để như tag thẻ thôi") */
+.hero-hangtag-wrap {
+    position: relative;
+    display: inline-block;
+    transform-origin: 50% 8px;
+    animation: heroHangTagSwing 4.4s ease-in-out infinite;
+}
+@keyframes heroHangTagSwing {
+    0%, 100% { transform: rotate(-6deg) translateY(0); }
+    50% { transform: rotate(-1.5deg) translateY(-5px); }
+}
+.hero-hangtag-hook-svg {
+    position: absolute;
+    top: -36px;
+    left: -32px;
+    width: 102px;
+    height: 70px;
+    overflow: visible;
+    z-index: 12;
+    pointer-events: none;
+    filter: drop-shadow(0 5px 8px rgba(38, 20, 12, 0.28));
+}
+.crumbo-price-callout {
+    position: relative;
+    width: 194px;
+    background: linear-gradient(165deg, #ffe96b 0%, #ffd230 58%, #f4b718 100%);
+    color: var(--crumbo-espresso);
+    padding: 32px 16px 15px;
+    text-align: center;
+    display: inline-block;
+    /* Vát 2 góc vai trên chuẩn hình dáng Tag Thẻ Boutique */
+    clip-path: polygon(24% 0%, 76% 0%, 100% 15%, 100% 100%, 0% 100%, 0% 15%);
+    box-shadow: 0 24px 44px rgba(38, 20, 12, 0.26);
+    border-bottom: 5px solid var(--crumbo-espresso);
+}
+.crumbo-price-callout::before {
+    display: none;
+}
+.crumbo-price-callout .price-big {
+    font-family: 'DynaPuff', 'Coiny', 'Fraunces', cursive, sans-serif;
+    font-size: 1.88rem;
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--crumbo-espresso);
+    text-shadow: 0 2px 0 rgba(255, 255, 255, 0.88);
+}
+.crumbo-price-callout .callout-cake-name {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #78350f;
+    margin-top: 0.3rem;
+    margin-bottom: 0.1rem;
+}
+
+/* =========================================================================
+   PRODUCT CARD 3D POP-OUT — BÁNH TÁCH NỀN TRÀN VIỀN NỔI 3D NHƯ MẪU CRUMBO
+   ========================================================================= */
+.crumbo-section-card {
+    background: var(--crumbo-card-white);
+    border-radius: 44px;
+    padding: 2.6rem 2.4rem;
+    box-shadow: 0 18px 50px rgba(38, 20, 12, 0.04);
+    margin-bottom: 2.4rem;
+}
+.crumbo-product-card {
+    background: linear-gradient(180deg, #fffcf8 0%, var(--crumbo-item-bg) 100%);
+    border-radius: 34px;
+    padding: 0.8rem 1.3rem 1.55rem;
+    text-align: center;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    position: relative;
+    border: 1.5px solid rgba(229, 152, 102, 0.18);
+    margin-top: 38px;
+    overflow: visible;
+}
+.crumbo-product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 24px 44px rgba(38, 20, 12, 0.12);
+    border-color: var(--crumbo-caramel);
+}
+
+/* Vùng sân khấu 3D trên mỗi thẻ bánh: Bánh tách nền tràn lên phía trên thẻ và phóng to sát viền */
+.crumbo-product-img-wrap {
+    height: 225px;
+    margin-top: -28px;
+    margin-bottom: 0.4rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    z-index: 2;
+}
+.crumbo-product-img-wrap::before {
+    content: "";
+    position: absolute;
+    width: 175px;
+    height: 175px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 227, 71, 0.32) 0%, rgba(229, 152, 102, 0.1) 65%, transparent 75%);
+    z-index: 1;
+    transition: transform 0.35s ease;
+}
+.crumbo-product-img-wrap img {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 285px;
+    height: 242px;
+    object-fit: contain;
+    transform: none;
+    filter: drop-shadow(0 18px 20px rgba(38, 20, 12, 0.2));
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.38s ease;
+}
+.crumbo-product-card:hover .crumbo-product-img-wrap img {
+    transform: scale(1.16) translateY(-10px) rotate(-1.5deg);
+    filter: drop-shadow(0 28px 26px rgba(38, 20, 12, 0.28));
+}
+.crumbo-product-card:hover .crumbo-product-img-wrap::before {
+    transform: scale(1.18);
+}
+
+/* Khung vòm 3D sang trọng cho các ảnh chụp có bối cảnh (Pinterest Showcase & Lookbook Gallery) */
+.crumbo-framed-photo {
+    border-radius: 28px;
+    padding: 8px;
+    background: linear-gradient(145deg, #ffffff, #f3e5d6);
+    box-shadow: 0 14px 30px rgba(38, 20, 12, 0.11);
+    border: 1.5px solid #e6d5c3;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.35s ease;
+}
+.crumbo-framed-photo:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 22px 40px rgba(38, 20, 12, 0.18);
+    border-color: var(--crumbo-caramel);
+}
+.crumbo-framed-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    transition: transform 0.45s ease;
+}
+.crumbo-framed-photo:hover img {
+    transform: scale(1.1);
+}
+
+/* Sân khấu 3D ở trang Chi tiết bánh (/menu/{slug}) */
+.detail-3d-stage {
+    background: radial-gradient(circle at 50% 42%, #ffffff 0%, #fbf3e8 65%, #f1e0ce 100%);
+    border-radius: 40px;
+    border: 3px solid #fff;
+    box-shadow: 0 22px 48px rgba(38, 20, 12, 0.12), inset 0 0 40px rgba(255, 255, 255, 0.8);
+    height: 430px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 1.5rem;
+}
+.detail-3d-stage img.is-3d-cutout {
+    width: 100%;
+    max-width: 440px;
+    height: 380px;
+    object-fit: contain;
+    transform: scale(1.12);
+    filter: drop-shadow(0 26px 30px rgba(38, 20, 12, 0.25));
+    transition: all 0.4s ease;
+}
+.detail-3d-stage:hover img.is-3d-cutout {
+    transform: scale(1.18) translateY(-6px);
+}
+.detail-3d-stage img.is-zoomed-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 28px;
+}
+
+/* Thumbnail 3D Badge cho Giỏ hàng, Checkout, Admin */
+.thumb-3d-badge {
+    width: 82px;
+    height: 82px;
+    border-radius: 22px;
+    background: radial-gradient(circle, #ffffff 0%, #f5e8da 100%);
+    border: 2px solid #fff;
+    box-shadow: 0 10px 20px rgba(38, 20, 12, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    flex-shrink: 0;
+}
+.thumb-3d-badge img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: scale(1.12);
+    filter: drop-shadow(0 6px 8px rgba(38, 20, 12, 0.18));
+}
+
+.crumbo-product-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 1.08rem;
+    text-transform: uppercase;
+    color: var(--crumbo-espresso);
+    margin-bottom: 0.35rem;
+    text-decoration: none;
+}
+.crumbo-product-title:hover {
+    color: var(--crumbo-orange);
+}
+.crumbo-product-desc {
+    font-size: 0.81rem;
+    color: var(--crumbo-muted);
+    line-height: 1.45;
+    margin-bottom: 0.9rem;
+}
+.crumbo-product-price {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 1.24rem;
+    color: var(--crumbo-espresso);
+    margin-bottom: 0.7rem;
+}
+.btn-add-cart-pill {
+    background: #fff;
+    border: 1.5px solid #dfd3c8;
+    color: var(--crumbo-espresso);
+    border-radius: 999px;
+    padding: 0.45rem 1.45rem;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+}
+.btn-add-cart-pill:hover {
+    background: var(--crumbo-espresso);
+    color: #fff;
+    border-color: var(--crumbo-espresso);
+}
+.sticker-promo {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    background: var(--crumbo-yellow);
+    color: var(--crumbo-espresso);
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 0.32rem 0.85rem;
+    border-radius: 999px;
+    z-index: 50 !important;
+    letter-spacing: 0.03em;
+    box-shadow: 0 6px 16px rgba(38, 20, 12, 0.18);
+    border: 2px solid #ffffff;
+    pointer-events: none;
+}
+.card-normal-photo .sticker-promo {
+    top: 22px;
+    left: 24px;
+}
+.sticker-soldout {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: #dc2626;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 0.28rem 0.75rem;
+    border-radius: 999px;
+    transform: rotate(5deg);
+    z-index: 50 !important;
+    letter-spacing: 0.04em;
+    box-shadow: 0 6px 14px rgba(220, 38, 38, 0.35);
+    border: 2px solid #ffffff;
+    pointer-events: none;
+}
+.sticker-discontinued {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: #475569;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 0.28rem 0.75rem;
+    border-radius: 999px;
+    z-index: 50 !important;
+    border: 2px solid #ffffff;
+    pointer-events: none;
+}
+
+.form-control, .form-select {
+    border-radius: 14px;
+    border: 1.5px solid #e2d5c8;
+    padding: 0.62rem 1rem;
+    font-size: 0.9rem;
+    background-color: #fffdf9;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--crumbo-caramel);
+    box-shadow: 0 0 0 3px rgba(229, 152, 102, 0.2);
+}
+
+.crumbo-stepper {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+}
+@media (max-width: 992px) {
+    .crumbo-stepper {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+.crumbo-step {
+    text-align: center;
+    padding: 0.85rem 0.5rem;
+    border-radius: 18px;
+    background: var(--crumbo-item-bg);
+    border: 1.5px solid #e6d9cc;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+.crumbo-step.active {
+    background: var(--crumbo-yellow);
+    border-color: var(--crumbo-espresso);
+    color: var(--crumbo-espresso);
+}
+.crumbo-step.done {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #14532d;
+}
+
+/* Phân biệt rõ: Ảnh nguyên chiếc cắt phông 3D (.png) vs Ảnh giới thiệu bình thường (.jpg) */
+.crumbo-product-card.card-normal-photo {
+    padding-top: 1.1rem;
+}
+.crumbo-product-img-normal {
+    height: 225px;
+    border-radius: 24px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    background: #fff;
+    border: 3px solid #fff;
+    box-shadow: 0 10px 24px rgba(38, 20, 12, 0.08);
+    display: block;
+    position: relative;
+    z-index: 2;
+}
+.crumbo-product-img-normal img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    backface-visibility: hidden;
+}
+.crumbo-product-card:hover .crumbo-product-img-normal img {
+    transform: scale(1.1);
+}
+
+/* =========================================================================
+   HỆ THỐNG CHUYỂN ĐỘNG TỰ ĐỘNG (AUTONOMOUS AMBIENT ANIMATIONS)
+   ========================================================================= */
+
+/* 1. Dải băng chữ chạy vô tận (Artisan Bakery Marquee Ticker) */
+.crumbo-marquee-bar {
+    background: var(--crumbo-espresso);
+    color: #fbf5ee;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 0.48rem 0;
+    border-bottom: 2px solid rgba(229, 152, 102, 0.35);
+    position: relative;
+    z-index: 10;
+}
+.crumbo-marquee-track {
+    display: inline-flex;
+    align-items: center;
+    gap: 2.5rem;
+    animation: crumboMarqueeScroll 30s linear infinite;
+    will-change: transform;
+}
+.crumbo-marquee-bar:hover .crumbo-marquee-track {
+    animation-play-state: paused;
+}
+.crumbo-marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.crumbo-marquee-item i {
+    color: var(--crumbo-yellow);
+    font-size: 0.85rem;
+}
+@keyframes crumboMarqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* 2. Bánh 3D trung tâm Hero tự động lơ lửng CỠ ĐẠI (Levitation) + Đế thở đồng bộ */
+.hero-3d-cake-img {
+    animation: heroCakeLevitate 4.2s ease-in-out infinite;
+    will-change: transform, filter;
+}
+.hero-3d-stage:hover .hero-3d-cake-img {
+    animation-play-state: paused;
+    transform: scale(1.36) translateY(-12px) rotate(-1.8deg);
+    filter: drop-shadow(0 40px 42px rgba(38, 20, 12, 0.36));
+}
+.hero-3d-pedestal {
+    animation: pedestalBreathe 4.2s ease-in-out infinite;
+}
+.hero-3d-glow {
+    animation: heroAuraPulse 4.2s ease-in-out infinite;
+}
+@keyframes heroCakeLevitate {
+    0%, 100% {
+        transform: scale(1.26) translateY(0px) rotate(-0.8deg);
+        filter: drop-shadow(0 28px 28px rgba(38, 20, 12, 0.28));
+    }
+    50% {
+        transform: scale(1.32) translateY(-14px) rotate(1.2deg);
+        filter: drop-shadow(0 42px 38px rgba(38, 20, 12, 0.2));
+    }
+}
+@keyframes pedestalBreathe {
+    0%, 100% {
+        transform: scaleX(1) scaleY(1);
+        opacity: 0.95;
+    }
+    50% {
+        transform: scaleX(0.88) scaleY(0.92);
+        opacity: 0.72;
+    }
+}
+@keyframes heroAuraPulse {
+    0%, 100% {
+        transform: scale(0.96);
+        opacity: 0.82;
+    }
+    50% {
+        transform: scale(1.12);
+        opacity: 1;
+    }
+}
+
+/* Các nhãn 3D nhỏ bay quanh bánh trung tâm Hero */
+.hero-floating-chip {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(6px);
+    color: var(--crumbo-espresso);
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    box-shadow: 0 10px 24px rgba(38, 20, 12, 0.14);
+    border: 1.5px solid #fff;
+    z-index: 6;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    pointer-events: none;
+    white-space: nowrap;
+}
+.hero-floating-chip.chip-left {
+    top: 24px;
+    left: -10px;
+    animation: chipFloatLeft 3.6s ease-in-out infinite;
+}
+.hero-floating-chip.chip-right {
+    bottom: 54px;
+    right: -12px;
+    animation: chipFloatRight 4s ease-in-out infinite;
+}
+@keyframes chipFloatLeft {
+    0%, 100% { transform: translateY(0px) rotate(-4deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+}
+@keyframes chipFloatRight {
+    0%, 100% { transform: translateY(0px) rotate(3deg); }
+    50% { transform: translateY(-12px) rotate(-3deg); }
+}
+
+/* 3. Nhãn CRUNCHY, TASTY, Bảng giá vàng & Polaroid lắc lư tự nhiên */
+.sticker-crunchy {
+    animation: wobbleCrunchy 3.4s ease-in-out infinite;
+}
+.sticker-tasty {
+    animation: wobbleTasty 3.8s ease-in-out infinite;
+}
+@keyframes wobbleCrunchy {
+    0%, 100% { transform: rotate(-8deg) translateY(0); }
+    50% { transform: rotate(-3deg) translateY(-5px) scale(1.04); }
+}
+@keyframes wobbleTasty {
+    0%, 100% { transform: rotate(7deg) translateY(0); }
+    50% { transform: rotate(2deg) translateY(-6px) scale(1.04); }
+}
+.crumbo-price-callout {
+    animation: priceCalloutFloat 4.5s ease-in-out infinite;
+}
+@keyframes priceCalloutFloat {
+    0%, 100% {
+        transform: translateY(0px);
+        box-shadow: 0 16px 32px rgba(255, 227, 71, 0.42);
+    }
+    50% {
+        transform: translateY(-7px);
+        box-shadow: 0 24px 42px rgba(255, 227, 71, 0.62);
+    }
+}
+.hero-mini-frame:nth-child(1) {
+    animation: polaroidSway1 4.2s ease-in-out infinite;
+}
+.hero-mini-frame:nth-child(2) {
+    animation: polaroidSway2 4.6s ease-in-out infinite;
+}
+.hero-mini-frame:nth-child(3) {
+    animation: polaroidSway3 5s ease-in-out infinite;
+}
+.hero-mini-frame.active-mini-frame {
+    border-color: var(--crumbo-orange);
+    box-shadow: 0 14px 28px rgba(246, 135, 31, 0.28);
+}
+@keyframes polaroidSway1 {
+    0%, 100% { transform: rotate(-5deg) translateY(0); }
+    50% { transform: rotate(-2deg) translateY(-6px); }
+}
+@keyframes polaroidSway2 {
+    0%, 100% { transform: translateY(-6px) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(2deg); }
+}
+@keyframes polaroidSway3 {
+    0%, 100% { transform: rotate(5deg) translateY(0); }
+    50% { transform: rotate(2deg) translateY(-6px); }
+}
+
+/* 4. Bánh 3D trên từng thẻ sản phẩm: Đứng yên sắc nét mặc định, CHỈ PHÓNG TO NỔI 3D KHI DI CHUỘT VÀO */
+.crumbo-product-img-wrap img {
+    animation: none;
+    backface-visibility: hidden;
+    image-rendering: auto;
+}
+.crumbo-product-img-wrap::before {
+    animation: cardHaloBreathe 4.4s ease-in-out infinite;
+}
+.crumbo-product-card:hover .crumbo-product-img-wrap img {
+    transform: scale(1.24) translateY(-10px) rotate(-2deg);
+    filter: drop-shadow(0 28px 26px rgba(38, 20, 12, 0.28));
+}
+@keyframes cardCakeWave {
+    0%, 100% {
+        transform: scale(1.1) translateY(0px) rotate(0deg);
+        filter: drop-shadow(0 18px 20px rgba(38, 20, 12, 0.2));
+    }
+    50% {
+        transform: scale(1.14) translateY(-9px) rotate(1.2deg);
+        filter: drop-shadow(0 26px 24px rgba(38, 20, 12, 0.15));
+    }
+}
+@keyframes cardHaloBreathe {
+    0%, 100% { transform: scale(0.95); opacity: 0.8; }
+    50% { transform: scale(1.08); opacity: 1; }
+}
+
+/* 5. Thẻ tag ƯU ĐÃI tự động nảy nhẹ + Quét ánh sáng lấp lánh (Shimmer Sweep) */
+.sticker-promo {
+    overflow: hidden;
+    animation: promoBadgeFloat 2.8s ease-in-out infinite;
+}
+.sticker-promo::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -75%;
+    width: 50%;
+    height: 200%;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.75) 50%, rgba(255,255,255,0) 100%);
+    transform: rotate(25deg);
+    animation: promoShineSweep 3.6s ease-in-out infinite;
+}
+@keyframes promoBadgeFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-3px) scale(1.04); }
+}
+@keyframes promoShineSweep {
+    0%, 35% { left: -75%; }
+    65%, 100% { left: 135%; }
+}
+
+/* 6. Sân khấu 3D ở trang Chi tiết bánh (/menu/{slug}) tự động lơ lửng */
+.detail-3d-stage img.is-3d-cutout {
+    animation: detailCakeFloat 4.5s ease-in-out infinite;
+}
+.detail-3d-stage:hover img.is-3d-cutout {
+    animation-play-state: paused;
+    transform: scale(1.18) translateY(-6px);
+}
+@keyframes detailCakeFloat {
+    0%, 100% {
+        transform: scale(1.12) translateY(0px) rotate(-0.5deg);
+        filter: drop-shadow(0 26px 30px rgba(38, 20, 12, 0.25));
+    }
+    50% {
+        transform: scale(1.16) translateY(-12px) rotate(1deg);
+        filter: drop-shadow(0 36px 36px rgba(38, 20, 12, 0.18));
+    }
+}
+
+/* 7. Hiệu ứng xuất hiện mượt khi cuộn trang (Scroll Reveal) */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Chủ đề màu sắc cho các thẻ thống kê Dashboard */
+.bento-theme-espresso {
+    background: linear-gradient(135deg, #26140c 0%, #432518 100%);
+    color: #fff;
+}
+.bento-theme-yellow {
+    background: linear-gradient(135deg, #ffe347 0%, #ffd026 100%);
+    color: var(--crumbo-espresso);
+}
+.bento-theme-caramel {
+    background: linear-gradient(135deg, #e59866 0%, #c9733b 100%);
+    color: #fff;
+}
+.bento-theme-white {
+    background: #ffffff;
+    color: var(--crumbo-espresso);
+    border-color: #e9dccf;
+    box-shadow: 0 10px 26px rgba(38, 20, 12, 0.05);
+}
+.bento-theme-cream {
+    background: linear-gradient(135deg, #fffdf9 0%, #f5e6d6 100%);
+    color: var(--crumbo-espresso);
+    border-color: #e6d4c2;
+}
+.bento-theme-lavender {
+    background: linear-gradient(135deg, #f3ebff 0%, #e4d4ff 100%);
+    color: #2d1657;
+    border-color: #d3b8ff;
+}
+.bento-theme-mint {
+    background: linear-gradient(135deg, #e6fced 0%, #c8f5d6 100%);
+    color: #114b27;
+    border-color: #a7ebc0;
+}
+.bento-dash-card {
+    border-radius: 32px;
+    padding: 1.65rem 1.8rem;
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    transition: transform 0.32s ease, box-shadow 0.32s ease;
+}
+.bento-dash-card:hover {
+    transform: translateY(-4px);
+}
+.bento-bar-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 120px;
+    flex: 1;
+}
+.bento-bar-fill {
+    width: 100%;
+    max-width: 34px;
+    border-radius: 12px 12px 6px 6px;
+    background: linear-gradient(180deg, #ffe347 0%, #e59866 100%);
+    animation: barGrowPulse 3.6s ease-in-out infinite alternate;
+    transform-origin: bottom;
+}
+@keyframes barGrowPulse {
+    0% { transform: scaleY(0.92); filter: brightness(0.96); }
+    100% { transform: scaleY(1.04); filter: brightness(1.08); }
+}
+
+/* =========================================================================
+   HOẠT CẢNH 3D NGUYÊN LIỆU TƯƠI & SÔ-CÔ-LA BAY LƠ LỬNG ĐẦU TRANG CHỦ
+   ========================================================================= */
+.hero-choco-drip-top {
+    position: absolute;
+    top: -12px;
+    left: 6%;
+    width: 320px;
+    max-width: 32%;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.92;
+    filter: drop-shadow(0 12px 18px rgba(38, 20, 12, 0.16));
+    animation: chocoDripBreathe 5.5s ease-in-out infinite alternate;
+    transform-origin: top center;
+}
+@keyframes chocoDripBreathe {
+    0% { transform: scaleY(0.96) translateY(-2px); }
+    100% { transform: scaleY(1.05) translateY(0px); }
+}
+
+.hero-ganache-backdrop {
+    position: absolute;
+    right: 2%;
+    top: 12%;
+    width: 240px;
+    height: 310px;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.22;
+    transform: rotate(12deg);
+    filter: drop-shadow(0 14px 24px rgba(38, 20, 12, 0.12));
+}
+
+/* Các đạo cụ Hoa quả & Sô-cô-la 3D tách nền bay quanh sân khấu */
+.hero-fruit-actor {
+    position: absolute;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 3;
+    transition: transform 0.25s ease-out;
+}
+.actor-berry-tower {
+    left: -18px;
+    bottom: 18px;
+    width: 84px;
+    height: 155px;
+    filter: drop-shadow(0 16px 20px rgba(38, 20, 12, 0.22));
+    animation: fruitFloat1 4.6s ease-in-out infinite;
+    z-index: 6;
+}
+.actor-strawberry-arc {
+    top: -16px;
+    left: -38px;
+    width: 125px;
+    height: 150px;
+    filter: drop-shadow(0 14px 18px rgba(220, 38, 38, 0.2));
+    animation: fruitFloat2 5.2s ease-in-out infinite;
+}
+.actor-choco-chunks {
+    top: 34%;
+    left: -52px;
+    width: 112px;
+    height: 92px;
+    filter: drop-shadow(0 16px 20px rgba(38, 20, 12, 0.25));
+    animation: fruitFloat3 4.1s ease-in-out infinite;
+}
+.actor-strawberry-cascade {
+    top: -22px;
+    right: -42px;
+    width: 118px;
+    height: 165px;
+    filter: drop-shadow(0 14px 18px rgba(220, 38, 38, 0.22));
+    animation: fruitFloat4 4.8s ease-in-out infinite;
+}
+.actor-blueberry-cluster {
+    top: 42%;
+    right: -46px;
+    width: 96px;
+    height: 86px;
+    filter: drop-shadow(0 14px 18px rgba(30, 41, 59, 0.24));
+    animation: fruitFloat1 3.9s ease-in-out infinite reverse;
+}
+.actor-four-raspberries {
+    bottom: 8px;
+    right: -24px;
+    width: 92px;
+    height: 105px;
+    filter: drop-shadow(0 14px 18px rgba(190, 18, 60, 0.24));
+    animation: fruitFloat2 4.4s ease-in-out infinite reverse;
+    z-index: 6;
+}
+.actor-corner-strawberry {
+    position: absolute;
+    bottom: 22px;
+    left: 28%;
+    width: 78px;
+    height: 78px;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 3;
+    filter: drop-shadow(0 14px 16px rgba(220, 38, 38, 0.22));
+    animation: fruitFloat3 4.7s ease-in-out infinite;
+}
+.actor-corner-raspberry {
+    position: absolute;
+    top: 22%;
+    right: 27%;
+    width: 74px;
+    height: 62px;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 3;
+    filter: drop-shadow(0 12px 16px rgba(190, 18, 60, 0.2));
+    animation: fruitFloat4 4.3s ease-in-out infinite;
+}
+
+@keyframes fruitFloat1 {
+    0%, 100% { transform: translateY(0px) rotate(-4deg); }
+    50% { transform: translateY(-14px) rotate(4deg); }
+}
+@keyframes fruitFloat2 {
+    0%, 100% { transform: translateY(0px) rotate(5deg) scale(1); }
+    50% { transform: translateY(-16px) rotate(-4deg) scale(1.05); }
+}
+@keyframes fruitFloat3 {
+    0%, 100% { transform: translateY(0px) rotate(-6deg); }
+    50% { transform: translateY(-12px) rotate(6deg); }
+}
+@keyframes fruitFloat4 {
+    0%, 100% { transform: translateY(0px) rotate(3deg); }
+    50% { transform: translateY(-15px) rotate(-5deg); }
+}
+
+@media (max-width: 992px) {
+    .actor-strawberry-arc,
+    .actor-choco-chunks,
+    .actor-strawberry-cascade,
+    .actor-blueberry-cluster,
+    .actor-corner-strawberry,
+    .actor-corner-raspberry {
+        display: none;
+    }
+}
+
+/* Dải 3 Hoạt Cảnh Nguyên Liệu Tươi 3D (3-Scene Storyboard Strip) ngay dưới Hero */
+.ingredient-scene-card {
+    border-radius: 34px;
+    padding: 1.45rem 1.6rem;
+    position: relative;
+    overflow: hidden;
+    min-height: 158px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 2px solid #ffffff;
+    box-shadow: 0 16px 38px rgba(38, 20, 12, 0.06);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+.ingredient-scene-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px rgba(38, 20, 12, 0.13);
+}
+.scene-berry-orchard {
+    background: linear-gradient(135deg, #fff5f7 0%, #ffe4e8 100%);
+}
+.scene-choco-atelier {
+    background: linear-gradient(135deg, #fdf6ee 0%, #f1dec9 100%);
+    color: var(--crumbo-espresso);
+}
+.scene-fresh-morning {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef0c7 100%);
+}
+.scene-oreo-atelier {
+    background: linear-gradient(135deg, #fdfaf6 0%, #ebe0d4 100%);
+}
+.scene-stage-visual {
+    position: relative;
+    width: 145px;
+    height: 128px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.scene-stage-visual img {
+    position: absolute;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+/* =========================================================================
+   CÁC PHẦN BỔ SUNG TRANG CHỦ: DANH MỤC 3D, BANNER KHUYẾN MÃI, MÓN MỚI,
+   GIỚI THIỆU THƯƠNG HIỆU, ĐĂNG KÝ NHẬN ƯU ĐÃI & FOOTER 4 CỘT
+   ========================================================================= */
+
+/* 1. Thẻ Danh mục sản phẩm 3D (Category Showcase Card) */
+.home-category-card {
+    background: linear-gradient(180deg, #ffffff 0%, #fbf4eb 100%);
+    border-radius: 30px;
+    padding: 1.35rem 1.15rem 1.3rem;
+    text-align: center;
+    text-decoration: none;
+    color: var(--crumbo-espresso);
+    border: 2px solid #efe2d3;
+    box-shadow: 0 12px 28px rgba(38, 20, 12, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    position: relative;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.home-category-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--crumbo-caramel);
+    box-shadow: 0 22px 42px rgba(38, 20, 12, 0.12);
+    color: var(--crumbo-espresso);
+}
+.home-category-thumb {
+    width: 132px;
+    height: 122px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.65rem;
+    position: relative;
+}
+.home-category-thumb::before {
+    content: "";
+    position: absolute;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 227, 71, 0.38) 0%, rgba(229, 152, 102, 0.12) 70%);
+    transition: transform 0.35s ease;
+}
+.home-category-thumb img {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 14px 16px rgba(38, 20, 12, 0.2));
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.home-category-card:hover .home-category-thumb img {
+    transform: scale(1.16) translateY(-6px) rotate(-2deg);
+}
+.home-category-card:hover .home-category-thumb::before {
+    transform: scale(1.18);
+}
+
+/* 2. Nhãn MỚI RA LÒ (New Arrival Badge) */
+.sticker-new {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    z-index: 50 !important;
+    letter-spacing: 0.04em;
+    box-shadow: 0 6px 16px rgba(22, 163, 74, 0.32);
+    border: 2px solid #ffffff;
+    pointer-events: none;
+}
+
+/* 3. Banner Khuyến Mãi 3D & Săn Deal Giờ Vàng */
+.crumbo-promo-banner {
+    background: linear-gradient(135deg, #26140c 0%, #432315 55%, #5c301c 100%);
+    border-radius: 46px;
+    padding: 2.8rem 3rem;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(38, 20, 12, 0.18);
+    margin-bottom: 2.4rem;
+    border: 2px solid rgba(255, 227, 71, 0.3);
+}
+.promo-countdown-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+.promo-time-unit {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(255, 227, 71, 0.45);
+    border-radius: 18px;
+    padding: 0.55rem 0.9rem;
+    min-width: 68px;
+    text-align: center;
+}
+.promo-time-unit .num {
+    font-family: 'Fraunces', serif;
+    font-size: 1.55rem;
+    font-weight: 900;
+    color: var(--crumbo-yellow);
+    line-height: 1;
+    display: block;
+}
+.promo-time-unit .lbl {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    color: #f6efe8;
+    opacity: 0.85;
+    font-weight: 700;
+}
+.coupon-ticket-card {
+    background: #fffdf9;
+    color: var(--crumbo-espresso);
+    border-radius: 22px;
+    padding: 1rem 1.15rem;
+    border: 2px dashed var(--crumbo-caramel);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.coupon-ticket-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22);
+}
+
+/* 4. Giới thiệu thương hiệu (Brand Story Collage) */
+.brand-pillar-box {
+    background: #fbf5ee;
+    border-radius: 22px;
+    padding: 1.05rem 1.2rem;
+    border: 1.5px solid #efe0cf;
+    height: 100%;
+    transition: transform 0.25s ease;
+}
+.brand-pillar-box:hover {
+    transform: translateY(-4px);
+    border-color: var(--crumbo-caramel);
+}
+.brand-collage-stage {
+    position: relative;
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 5. Khối Đăng ký nhận ưu đãi (Newsletter & Birthday Voucher) */
+.crumbo-newsletter-card {
+    background: linear-gradient(135deg, #ffe347 0%, #ffd230 55%, #f7b733 100%);
+    border-radius: 44px;
+    padding: 2.8rem 3.2rem;
+    position: relative;
+    overflow: hidden;
+    color: var(--crumbo-espresso);
+    box-shadow: 0 22px 54px rgba(246, 135, 31, 0.2);
+    border: 3px solid #ffffff;
+    margin-bottom: 1.5rem;
+}
+
+/* 6. Footer 4 cột chuyên nghiệp */
+.crumbo-footer {
+    background: #26140c;
+    color: #f6efe8;
+    padding: 3.8rem 0 2rem;
+    margin-top: 3.5rem;
+    border-top: 4px solid var(--crumbo-caramel);
+    position: relative;
+}
+.crumbo-footer-link {
+    color: rgba(246, 239, 232, 0.76);
+    text-decoration: none;
+    font-size: 0.86rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 0.55rem;
+    transition: color 0.2s, transform 0.2s;
+}
+.crumbo-footer-link:hover {
+    color: var(--crumbo-yellow);
+    transform: translateX(4px);
+}
+.footer-social-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+.footer-social-btn:hover {
+    background: var(--crumbo-yellow);
+    color: var(--crumbo-espresso);
+    transform: translateY(-3px);
+}
+
+
+
+/* =========================================================================
+   7. BỘ SƯU TẬP 6 VIDEO REELS THỰC TẾ (ARTISAN PATISSERIE VIDEO REELS)
+   ========================================================================= */
+.crumbo-video-reel-card {
+    position: relative;
+    border-radius: 30px;
+    overflow: hidden;
+    height: 430px;
+    background: #1c0f09;
+    border: 3px solid #ffffff;
+    box-shadow: 0 18px 42px rgba(38, 20, 12, 0.14);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.crumbo-video-reel-card:hover {
+    transform: translateY(-8px) scale(1.015);
+    box-shadow: 0 28px 58px rgba(38, 20, 12, 0.24);
+    border-color: var(--crumbo-yellow);
+}
+.crumbo-video-reel-card video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+.crumbo-video-reel-card:hover video {
+    transform: scale(1.04);
+}
+.reel-top-controls {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+}
+.reel-live-badge {
+    background: rgba(38, 20, 12, 0.72);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 0.28rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    letter-spacing: 0.04em;
+}
+.reel-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ef4444;
+    box-shadow: 0 0 8px #ef4444;
+    animation: liveDotBlink 1.4s ease-in-out infinite;
+}
+@keyframes liveDotBlink {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.8); }
+}
+.reel-ctrl-btn {
+    pointer-events: auto;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(38, 20, 12, 0.68);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.reel-ctrl-btn:hover {
+    background: var(--crumbo-yellow);
+    color: var(--crumbo-espresso);
+    border-color: var(--crumbo-yellow);
+    transform: scale(1.1);
+}
+.reel-bottom-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 2.2rem 0.85rem 0.85rem;
+    background: linear-gradient(180deg, rgba(20, 10, 5, 0) 0%, rgba(20, 10, 5, 0.78) 45%, rgba(20, 10, 5, 0.94) 100%);
+    color: #fff;
+    z-index: 4;
+}
+.reel-product-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--crumbo-espresso);
+    border-radius: 16px;
+    padding: 0.42rem 0.55rem;
+    text-decoration: none;
+    margin-top: 0.5rem;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s, background 0.2s;
+}
+.reel-product-pill:hover {
+    background: var(--crumbo-yellow);
+    color: var(--crumbo-espresso);
+    transform: translateY(-2px);
+}
+.reel-product-pill img {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    object-fit: contain;
+    background: #fbf4eb;
+    flex-shrink: 0;
+}
+
+/* =========================================================================
+   8. BỐ CỤC ĐỘC BẢN CHO TỪNG PHẦN TRANG CHỦ (KHÔNG LẶP LẠI BỐ CỤC)
+   ========================================================================= */
+
+/* --- BỐ CỤC PHẦN 1: ATELIER PATISSERIE COUTURE MOSAIC (KHÔNG KHUNG NỀN HỘP • CHỈ ĐỂ MÀU LOANG OMBRÉ MỀM MẠI) --- */
+.patisserie-couture-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: minmax(215px, auto);
+    gap: 1.5rem;
+    position: relative;
+}
+.couture-cat-card {
+    position: relative;
+    text-decoration: none;
+    color: var(--crumbo-espresso);
+    padding: 1.65rem 1.75rem;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    display: flex;
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    isolation: isolate;
+    --wash-core: rgba(251, 113, 133, 0.42);
+    --wash-mid: rgba(253, 164, 175, 0.22);
+    --wash-pos: 50% 55%;
+}
+/* Quầng màu loang Ombré (Soft Color Wash) tự nhiên phía sau mỗi dòng bánh — hoàn toàn không có viền khung */
+.couture-cat-card::before {
+    content: "";
+    position: absolute;
+    inset: -14px -18px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at var(--wash-pos), var(--wash-core) 0%, var(--wash-mid) 44%, rgba(255, 255, 255, 0) 74%);
+    filter: blur(18px);
+    z-index: -1;
+    pointer-events: none;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+.couture-cat-card:hover {
+    transform: translateY(-7px);
+    color: var(--crumbo-espresso);
+    z-index: 5;
+}
+.couture-cat-card:hover::before {
+    transform: scale(1.1);
+}
+/* Số thứ tự Nghệ Thuật (Editorial Number Watermark) */
+.couture-num-watermark {
+    position: absolute;
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 5.2rem;
+    line-height: 0.85;
+    opacity: 0.08;
+    pointer-events: none;
+    z-index: 0;
+    transition: transform 0.45s ease, opacity 0.45s ease;
+}
+.couture-cat-card:hover .couture-num-watermark {
+    transform: scale(1.12) rotate(-4deg);
+    opacity: 0.15;
+}
+/* Hào quang loang tròn mềm trực tiếp sau lưng mỗi chiếc bánh */
+.couture-cake-halo {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--wash-core) 0%, rgba(255,255,255,0.68) 42%, rgba(255,255,255,0) 74%);
+    filter: blur(10px);
+    z-index: 1;
+    pointer-events: none;
+    transition: transform 0.45s ease;
+}
+.couture-cat-card:hover .couture-cake-halo {
+    transform: scale(1.22);
+}
+/* Ảnh bánh 3D tách nền đổ bóng sâu */
+.couture-cake-img {
+    object-fit: contain;
+    position: relative;
+    z-index: 3;
+    filter: drop-shadow(0 22px 26px rgba(38, 20, 12, 0.3));
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+}
+.couture-cat-card:hover .couture-cake-img {
+    transform: scale(1.15) translateY(-6px) rotate(-3deg);
+    filter: drop-shadow(0 30px 32px rgba(38, 20, 12, 0.38));
+}
+/* Nguyên liệu hoa quả phụ trợ bay lơ lửng trên thẻ danh mục */
+.couture-mini-fruit {
+    position: absolute;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 2;
+    filter: drop-shadow(0 10px 14px rgba(38, 20, 12, 0.24));
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.couture-cat-card:hover .couture-mini-fruit {
+    transform: translateY(-8px) scale(1.15) rotate(10deg);
+}
+/* Nút mũi tên tròn sang trọng trên mỗi thẻ */
+.couture-explore-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 800;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.48rem 1rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--crumbo-espresso);
+    box-shadow: 0 8px 18px rgba(38, 20, 12, 0.08);
+    transition: all 0.28s ease;
+}
+.couture-cat-card:hover .couture-explore-pill {
+    background: var(--crumbo-espresso);
+    color: var(--crumbo-yellow);
+    transform: translateX(4px);
+}
+
+/* 8 Tông Màu Loang Ombré & Vị Trí Bất Đối Xứng cho 8 Dòng Bánh (Không có nền hộp) */
+/* #01: Loang Hồng Dâu & Quả Mọng (Chiếm 4 cột dọc × 2 hàng bên trái) */
+.couture-pos-1 {
+    grid-column: span 4;
+    grid-row: span 2;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    padding: 2.1rem 1.6rem 1.8rem;
+    --wash-core: rgba(251, 113, 133, 0.48);
+    --wash-mid: rgba(255, 205, 218, 0.32);
+    --wash-pos: 50% 56%;
+}
+/* #02: Loang Kem Cacao & Caramel Ấm (Chiếm 5 cột hàng 1) */
+.couture-pos-2 {
+    grid-column: span 5;
+    align-items: center;
+    justify-content: space-between;
+    --wash-core: rgba(210, 148, 96, 0.44);
+    --wash-mid: rgba(238, 212, 186, 0.28);
+    --wash-pos: 66% 52%;
+}
+/* #03: Loang Cam Đào Bơ Mật Ong (Chiếm 3 cột hàng 1) */
+.couture-pos-3 {
+    grid-column: span 3;
+    flex-direction: column;
+    justify-content: space-between;
+    --wash-core: rgba(251, 146, 60, 0.46);
+    --wash-mid: rgba(254, 215, 170, 0.3);
+    --wash-pos: 60% 62%;
+}
+/* #04: Loang Hồng Phấn Mâm Xôi (Chiếm 4 cột hàng 2) */
+.couture-pos-4 {
+    grid-column: span 4;
+    align-items: center;
+    justify-content: space-between;
+    --wash-core: rgba(244, 114, 182, 0.44);
+    --wash-mid: rgba(251, 207, 232, 0.3);
+    --wash-pos: 64% 52%;
+}
+/* #05: Loang Tím Oải Hương & Việt Quất (Chiếm 4 cột hàng 2) */
+.couture-pos-5 {
+    grid-column: span 4;
+    align-items: center;
+    justify-content: space-between;
+    --wash-core: rgba(167, 139, 250, 0.5);
+    --wash-mid: rgba(221, 214, 254, 0.32);
+    --wash-pos: 64% 52%;
+}
+/* #06: Loang Vàng Bơ Pháp Croissant (Chiếm 4 cột hàng 3) */
+.couture-pos-6 {
+    grid-column: span 4;
+    align-items: center;
+    justify-content: space-between;
+    --wash-core: rgba(250, 204, 21, 0.48);
+    --wash-mid: rgba(254, 240, 138, 0.32);
+    --wash-pos: 64% 52%;
+}
+/* #07: Loang Xanh Ngọc Hạt Dẻ Cười Pistachio (Chiếm 4 cột hàng 3) */
+.couture-pos-7 {
+    grid-column: span 4;
+    align-items: center;
+    justify-content: space-between;
+    --wash-core: rgba(52, 211, 153, 0.45);
+    --wash-mid: rgba(167, 243, 208, 0.3);
+    --wash-pos: 64% 52%;
+}
+/* #08: Loang Xanh Băng Thanh Macaron Pháp (Chiếm 4 cột hàng 3) */
+.couture-pos-8 {
+    grid-column: span 4;
+    align-items: center;
+    justify-content: space-between;
+    --wash-core: rgba(56, 189, 248, 0.46);
+    --wash-mid: rgba(186, 230, 253, 0.3);
+    --wash-pos: 64% 52%;
+}
+
+@media (max-width: 1199.98px) {
+    .couture-pos-1,
+    .couture-pos-2,
+    .couture-pos-3,
+    .couture-pos-4,
+    .couture-pos-5,
+    .couture-pos-6,
+    .couture-pos-7,
+    .couture-pos-8 {
+        grid-column: span 6;
+        grid-row: span 1;
+    }
+}
+@media (max-width: 767.98px) {
+    .couture-pos-1,
+    .couture-pos-2,
+    .couture-pos-3,
+    .couture-pos-4,
+    .couture-pos-5,
+    .couture-pos-6,
+    .couture-pos-7,
+    .couture-pos-8 {
+        grid-column: span 12;
+    }
+}
+
+/* --- BỐ CỤC PHẦN 2: TOP BÁNH BÁN CHẠY — VÒNG QUAY NỬA HÌNH TRÒN KHÔNG KHUNG + MÀU LOANG OMBRÉ HÀI HÒA --- */
+.bestseller-wheel-showcase {
+    position: relative;
+    overflow: visible !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 1.5rem 0 2.8rem;
+    margin-bottom: 2.2rem;
+    isolation: isolate;
+    --wheel-aura-core: rgba(251, 113, 133, 0.42);
+    --wheel-aura-mid: rgba(255, 228, 234, 0.28);
+}
+/* Quầng màu loang Ombré mềm mại phía sau vòng quay & chữ (Không dùng khung hộp) */
+.bestseller-wheel-showcase::before {
+    content: "";
+    position: absolute;
+    inset: 10px -20px -10px -20px;
+    background:
+        radial-gradient(ellipse 46% 62% at 28% 54%, var(--wheel-aura-core) 0%, var(--wheel-aura-mid) 46%, rgba(255, 255, 255, 0) 76%),
+        radial-gradient(ellipse 44% 56% at 74% 52%, var(--wheel-aura-mid) 0%, rgba(255, 245, 230, 0.22) 52%, rgba(255, 255, 255, 0) 78%);
+    filter: blur(22px);
+    z-index: -1;
+    pointer-events: none;
+    transition: background 0.6s ease;
+}
+
+/* Nửa Trái: Sân khấu Nửa Hình Tròn Xoay 3D Tự Do (Không Khung Viền) */
+.bestseller-semicircle-stage {
+    position: relative;
+    height: 550px;
+    display: flex;
+    align-items: center;
+    overflow: visible;
+    --wheel-deg: 0deg;
+}
+/* Vòng cung quỹ đạo nửa hình tròn nét đứt thanh thoát (Chỉ hiển thị nửa bên phải) */
+.semicircle-orbit-track {
+    position: absolute;
+    left: -235px;
+    top: 50%;
+    width: 510px;
+    height: 510px;
+    margin-top: -255px;
+    border-radius: 50%;
+    border: 2.5px dashed rgba(201, 115, 59, 0.48);
+    background: radial-gradient(circle, var(--wheel-aura-mid) 0%, rgba(255, 255, 255, 0) 70%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 45%, #000 54%);
+    mask-image: linear-gradient(90deg, transparent 45%, #000 54%);
+    pointer-events: none;
+    z-index: 1;
+}
+/* Bánh xe xoay tròn chứa 6 chiếc bánh trên vành quỹ đạo bán kính 255px */
+.bestseller-orbit-wheel {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    width: 0;
+    height: 0;
+    transform: rotate(var(--wheel-deg));
+    transition: transform 0.88s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 6;
+}
+.wheel-cake-spoke {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    transform: rotate(var(--spoke-deg)) translateX(255px);
+    transition: opacity 0.55s ease, transform 0.88s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Ẩn mượt 3 chiếc bánh khi xoay ra nửa vòng sau bên trái để không bị cắt hình */
+.wheel-cake-spoke.back-spoke {
+    opacity: 0;
+    pointer-events: none;
+}
+.wheel-cake-spoke.neighbor-spoke {
+    opacity: 0.92;
+    z-index: 5;
+}
+/* Giữ chiếc bánh luôn đứng thẳng khi vòng tròn quay */
+.wheel-cake-upright {
+    position: absolute;
+    left: -100px;
+    top: -100px;
+    width: 200px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transform: rotate(calc(-1 * var(--spoke-deg) - var(--wheel-deg)));
+    transition: transform 0.88s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Đĩa hào quang loang mềm dưới bánh (Không có viền khung trắng cứng) */
+.wheel-cake-plate {
+    position: relative;
+    width: 156px;
+    height: 156px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.86) 0%, rgba(255, 236, 212, 0.45) 54%, rgba(255, 255, 255, 0) 76%);
+    border: none !important;
+    box-shadow: none !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wheel-cake-plate img {
+    width: 144px;
+    height: 144px;
+    object-fit: contain;
+    filter: drop-shadow(0 16px 20px rgba(38, 20, 12, 0.26));
+    transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wheel-cake-spoke.neighbor-spoke:hover .wheel-cake-plate img {
+    transform: scale(1.1);
+}
+.wheel-rank-mini-pill {
+    position: absolute;
+    top: 2px;
+    left: 6px;
+    background: var(--crumbo-espresso);
+    color: var(--crumbo-yellow);
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 0.78rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+    transition: all 0.4s ease;
+    z-index: 4;
+}
+/* Chiếc bánh đang dừng ở tâm điểm phải (0 độ - Active Cake) phóng đại 3D tự do trên quầng sáng Ombré */
+.wheel-cake-spoke.active-spoke {
+    opacity: 1;
+    z-index: 25;
+}
+.wheel-cake-spoke.active-spoke .wheel-cake-plate {
+    width: 370px;
+    height: 370px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.94) 0%, var(--wheel-aura-core) 45%, rgba(255, 255, 255, 0) 74%);
+    border: none !important;
+    box-shadow: none !important;
+    transform: scale(1.04);
+}
+.wheel-cake-spoke.active-spoke .wheel-cake-plate img {
+    width: 355px;
+    height: 355px;
+    transform: scale(1.18) translateY(-6px);
+    filter: drop-shadow(0 32px 36px rgba(38, 20, 12, 0.38));
+}
+.wheel-cake-spoke.active-spoke .wheel-rank-mini-pill {
+    background: #be123c;
+    color: #ffffff;
+    font-size: 0.96rem;
+    padding: 6px 16px;
+    top: 18px;
+    left: 18px;
+}
+
+/* =========================================================================
+   TAG GIÁ NHƯ TAG QUẦN ÁO ĐẶT HÀI HÒA TRONG VÙNG NỘI DUNG BÊN PHẢI
+   ========================================================================= */
+.bestseller-action-hangtag-row {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding-top: 0.5rem;
+}
+.clothing-hangtag-anchor {
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    margin-top: 8px;
+    z-index: 15;
+    pointer-events: none;
+    transform-origin: 50% 8px;
+    animation: hangTagGentleSwing 4.2s ease-in-out infinite;
+}
+@keyframes hangTagGentleSwing {
+    0%, 100% { transform: rotate(-4.5deg); }
+    50% { transform: rotate(-1deg) translateY(3px); }
+}
+.clothing-hangtag-anchor.tag-FilterBounce {
+    animation: hangTagSnap 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes hangTagSnap {
+    0% { transform: rotate(-18deg) scale(0.88); }
+    60% { transform: rotate(2.5deg) scale(1.05); }
+    100% { transform: rotate(-4.5deg) scale(1); }
+}
+/* Sợi dây móc kim loại uốn cong móc xuyên qua lỗ khuyên tag */
+.hangtag-hook-svg {
+    position: absolute;
+    top: -34px;
+    left: -28px;
+    width: 92px;
+    height: 64px;
+    overflow: visible;
+    z-index: 32;
+    filter: drop-shadow(0 4px 6px rgba(38, 20, 12, 0.25));
+}
+/* Thân Tag Quần Áo vạt góc 2 vai trên + lỗ khuyên đồng + vạch xé + mã vạch */
+.clothing-price-tag-body {
+    position: relative;
+    width: 162px;
+    background: linear-gradient(165deg, #ffe96b 0%, #ffd230 58%, #f4b718 100%);
+    color: var(--crumbo-espresso);
+    padding: 26px 14px 12px;
+    text-align: center;
+    clip-path: polygon(24% 0%, 76% 0%, 100% 15%, 100% 100%, 0% 100%, 0% 15%);
+    box-shadow: 0 20px 36px rgba(38, 20, 12, 0.22);
+    border-bottom: 4.5px solid var(--crumbo-espresso);
+}
+/* Lỗ khuyên kim loại (Metallic Grommet Eyelet) trên đỉnh Tag */
+.hangtag-grommet-hole {
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fdf6ec;
+    border: 3.5px solid #92400e;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.35), 0 1px 2px rgba(255,255,255,0.8);
+}
+.hangtag-stitch-divider {
+    border-top: 1.5px dashed rgba(38, 20, 12, 0.35);
+    margin: 6px 0 6px;
+}
+.hangtag-price-main {
+    font-family: 'DynaPuff', 'Coiny', 'Fraunces', cursive, sans-serif;
+    font-weight: 700;
+    font-size: 1.55rem;
+    line-height: 1.05;
+    color: var(--crumbo-espresso);
+    text-shadow: 0 2px 0 rgba(255, 255, 255, 0.85);
+}
+.hangtag-barcode {
+    height: 15px;
+    margin-top: 6px;
+    opacity: 0.72;
+    background: repeating-linear-gradient(
+        90deg,
+        #26140c 0px,
+        #26140c 2px,
+        transparent 2px,
+        transparent 4px,
+        #26140c 4px,
+        #26140c 5px,
+        transparent 5px,
+        transparent 8px,
+        #26140c 8px,
+        #26140c 11px,
+        transparent 11px,
+        transparent 13px
+    );
+}
+
+/* Nút bấm xoay Vòng Quay Lên / Xuống */
+.wheel-spin-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1.5px solid #e7d4c0;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--crumbo-espresso);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 18px rgba(38, 20, 12, 0.08);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    z-index: 28;
+}
+.wheel-spin-btn:hover {
+    background: var(--crumbo-espresso);
+    color: var(--crumbo-yellow);
+    border-color: var(--crumbo-espresso);
+    transform: scale(1.1);
+}
+
+/* Nửa Phải: Nội Dung Bánh Tự Do Không Khung Hộp */
+.bestseller-info-panel {
+    position: relative;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    border-radius: 0 !important;
+    padding: 0.5rem 0 0.5rem 0.5rem;
+    border: none !important;
+    box-shadow: none !important;
+    transition: opacity 0.26s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wheel-meta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.38rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(226, 203, 176, 0.65);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--crumbo-espresso);
+}
+.wheel-quick-Selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.wheel-quick-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px 4px 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1.5px solid #ead8c5;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--crumbo-espresso);
+}
+.wheel-quick-pill img {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: contain;
+    background: #fff;
+}
+.wheel-quick-pill.active,
+.wheel-quick-pill:hover {
+    background: var(--crumbo-espresso);
+    color: var(--crumbo-yellow);
+    border-color: var(--crumbo-espresso);
+    transform: translateY(-2px);
+}
+@media (max-width: 991.98px) {
+    .bestseller-semicircle-stage {
+        height: 430px;
+    }
+    .bestseller-action-hangtag-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* --- BỐ CỤC PHẦN 3: BANNER KHUYẾN MÃI DẠNG TẤM VÉ HOÀNG GIA ĐỤC LỖ (PERFORATED TICKET) --- */
+.promo-perforated-divider {
+    position: relative;
+    border-left: 3px dashed rgba(255, 227, 71, 0.45);
+    padding-left: 2rem;
+}
+.promo-perforated-divider::before,
+.promo-perforated-divider::after {
+    content: "";
+    position: absolute;
+    left: -18px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--crumbo-page-bg);
+}
+.promo-perforated-divider::before {
+    top: -54px;
+}
+.promo-perforated-divider::after {
+    bottom: -54px;
+}
+@media (max-width: 991px) {
+    .promo-perforated-divider {
+        border-left: none;
+        border-top: 3px dashed rgba(255, 227, 71, 0.45);
+        padding-left: 0;
+        padding-top: 1.5rem;
+    }
+    .promo-perforated-divider::before,
+    .promo-perforated-divider::after {
+        display: none;
+    }
+}
+
+/* --- BỐ CỤC PHẦN 4: SẢN PHẨM MỚI RA LÒ — BỤC HÀO QUANG SO LE TRÊN NỀN KEM BƠ PISTACHIO --- */
+.new-arrivals-atelier-section {
+    background: linear-gradient(145deg, #f6f1e7 0%, #ede4d4 52%, #e6ecd9 100%);
+    border-radius: 48px;
+    padding: 3rem 3.2rem 3.4rem;
+    margin-bottom: 2.2rem;
+    border: 3px solid #ffffff;
+    box-shadow: 0 20px 52px rgba(38, 20, 12, 0.06);
+    position: relative;
+    overflow: hidden;
+}
+.new-halo-card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border-radius: 36px;
+    padding: 1.35rem 1.3rem 1.3rem;
+    border: 2px solid #ffffff;
+    box-shadow: 0 16px 36px rgba(38, 20, 12, 0.06);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.new-halo-card:hover {
+    transform: translateY(-8px);
+    border-color: #16a34a;
+    box-shadow: 0 24px 48px rgba(22, 101, 52, 0.14);
+}
+.new-halo-circle {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    margin: 0.4rem auto 0.9rem;
+    background: radial-gradient(circle, #ffffff 0%, #fbf3e8 68%, #f2e2ce 100%);
+    border: 2px dashed #e2cbb0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: visible;
+}
+.new-halo-circle img {
+    width: 158px;
+    height: 158px;
+    object-fit: contain;
+    filter: drop-shadow(0 16px 18px rgba(38, 20, 12, 0.2));
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.new-halo-card:hover .new-halo-circle img {
+    transform: scale(1.15) rotate(3deg);
+}
+@media (min-width: 992px) {
+    .stagger-col-even {
+        margin-top: 26px;
+    }
+}
+
+/* --- BỐ CỤC PHẦN 5: GIỚI THIỆU THƯƠNG HIỆU — DẢI TIMELINE 4 KHUNG GIỜ NƯỚNG BÁNH --- */
+.baking-timeline-ribbon {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 2rem;
+}
+@media (max-width: 991px) {
+    .baking-timeline-ribbon {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 575px) {
+    .baking-timeline-ribbon {
+        grid-template-columns: 1fr;
+    }
+}
+.timeline-step-card {
+    background: linear-gradient(180deg, #fffcf9 0%, #f9efe2 100%);
+    border: 1.5px solid #ead8c5;
+    border-radius: 26px;
+    padding: 1.1rem 1.2rem;
+    position: relative;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.timeline-step-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--crumbo-caramel);
+}
+.timeline-hour-pill {
+    display: inline-block;
+    background: var(--crumbo-espresso);
+    color: var(--crumbo-yellow);
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 0.78rem;
+    padding: 0.22rem 0.7rem;
+    border-radius: 999px;
+    margin-bottom: 0.45rem;
+}
+
+/* Nhóm nguyên liệu bay quanh đĩa bánh & mép sóng hữu cơ — Tách biệt translate GPU và float keyframe */
+.cake-ingredient-group {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(0.9) rotate(-4deg);
+    will-change: transform, opacity;
+    transition: opacity 0.85s cubic-bezier(0.38, 0.04, 0.2, 1),
+                transform 1.15s cubic-bezier(0.38, 0.04, 0.2, 1);
+    z-index: 7;
+}
+.cake-ingredient-group.active-group {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+}
+.hero-fruit-actor {
+    position: absolute;
+    object-fit: contain;
+    pointer-events: none;
+    will-change: transform, translate;
+    translate: calc(var(--px, 0px) * var(--sp, 1)) calc(var(--py, 0px) * var(--sp, 1)) 0;
+}
+/* Nhãn thông tin nguyên liệu 3D bay lơ lửng quanh từng hoạt cảnh bánh */
+.hero-scene-tag-pill {
+    position: absolute;
+    z-index: 9;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(255, 255, 255, 0.98);
+    border-radius: 999px;
+    padding: 0.36rem 0.85rem 0.36rem 0.45rem;
+    box-shadow: 0 14px 28px rgba(38, 20, 12, 0.16),
+                0 0 18px var(--bowl-wave-glow);
+    color: var(--crumbo-espresso);
+    font-size: 0.74rem;
+    font-weight: 800;
+    white-space: nowrap;
+    pointer-events: none;
+    will-change: transform, translate;
+    translate: calc(var(--px, 0px) * var(--sp, 0.8)) calc(var(--py, 0px) * var(--sp, 0.8)) 0;
+}
+.hero-scene-tag-pill img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.22));
+}
+@media (max-width: 767px) {
+    .hero-scene-tag-pill {
+        display: none;
+    }
+}
+.ingredient-scene-card.scene-waffle-cascades {
+    background: linear-gradient(135deg, #fff6ec 0%, #ffe0c2 55%, #ffc796 100%);
+    border: 1.5px solid #fdba74;
+}
+.ingredient-scene-card.scene-blueberry-macaron {
+    background: linear-gradient(135deg, #f0f9ff 0%, #dbeafe 55%, #bfdbfe 100%);
+    border: 1.5px solid #93c5fd;
+}
+.ingredient-scene-card.active-scene-card {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 38px rgba(38, 20, 12, 0.16), 0 0 0 2.5px var(--crumbo-orange);
+}
+
+/* =========================================================================
+   10. ẢNH NỀN BÁNH MÌ BAGUETTE CỐ ĐỊNH BÊN TRÁI DƯỚI PHẦN BANNER
+       (Sát vào bên trái, chỉ hiển thị 2/3 ảnh dọc, 1/3 còn lại bị lấp,
+        cố định làm nền và cách phần Content đúng 10px)
+   ========================================================================= */
+:root {
+    --baguette-full-w: min(265px, 43vh);
+    --baguette-visible-w: calc(var(--baguette-full-w) * 0.6667);
+}
+.crumbo-hero-card,
+.crumbo-bowl-hero,
+.crumbo-footer {
+    position: relative;
+    z-index: 6;
+}
+.ingredient-scene-card,
+.crumbo-section-card,
+.cat-bento-hero-card,
+.cat-archway-card,
+.new-arrivals-atelier-section,
+.cinema-studio-section,
+.crumbo-promo-banner,
+.crumbo-story-section,
+.crumbo-newsletter-card {
+    position: relative;
+    z-index: 2;
+}
+.crumbo-left-baguette-bg {
+    position: fixed;
+    left: 0;
+    top: 92px;
+    width: var(--baguette-full-w);
+    z-index: 1;
+    pointer-events: none;
+    user-select: none;
+    /* Sát vào bên trái: đẩy 1/3 chiều ngang sang trái để lấp 1/3 và chỉ hiển thị đúng 2/3 ảnh dọc */
+    transform: translate3d(-33.333%, 0, 0);
+    will-change: transform, top;
+}
+.crumbo-left-baguette-bg img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(14px 20px 30px rgba(38, 20, 12, 0.2));
+}
+@media (min-width: 992px) {
+    /* Phần Content dưới banner cách mép phải của phần 2/3 ảnh bánh mì đúng 10px */
+    .crumbo-below-banner-content {
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        margin-right: calc(50% - 50vw);
+        padding-left: calc(var(--baguette-visible-w) + 10px);
+        padding-right: clamp(20px, 2.5vw, 42px);
+        box-sizing: border-box;
+    }
+}
+@media (max-width: 991px) {
+    .crumbo-left-baguette-bg {
+        width: 195px;
+        opacity: 0.45;
+    }
+}
