@@ -4,12 +4,13 @@ Website đặt bánh ngọt thủ công và điều phối bếp trực tuyến 
 
 - **Địa chỉ triển khai HTTPS (Live):** https://crumbo-web-production.up.railway.app
 - **Hồ sơ phân công & báo cáo cá nhân:** [docs/Phan_Cong_Va_Bao_Cao_Ca_Nhan_CRUMBO.md](docs/Phan_Cong_Va_Bao_Cao_Ca_Nhan_CRUMBO.md)
+- **Phiếu đánh giá mức độ hoàn thành công việc (PDF):** [docs/Phieu_Danh_Gia_Hoan_Thanh_Cong_Viec_Nhom_01.pdf](docs/Phieu_Danh_Gia_Hoan_Thanh_Cong_Viec_Nhom_01.pdf)
 - **Lược đồ & dữ liệu mẫu CSDL (18 bảng):** `database/food_ordering.sql`
 
 ## Cấu trúc thư mục
 - `food-ordering/` — Mã nguồn chính Laravel 9 (18 Controllers, 17 Models, 3 Middleware RBAC/Bảo mật, 55 PHPUnit tests, `Dockerfile` + `docker/start.sh`).
 - `database/` — File SQL chuẩn 18 bảng (`food_ordering.sql`).
-- `docs/` — Hồ sơ phân công nhiệm vụ và báo cáo cá nhân của nhóm (`Phan_Cong_Va_Bao_Cao_Ca_Nhan_CRUMBO.md`).
+- `docs/` — Hồ sơ phân công, báo cáo cá nhân (`Phan_Cong_Va_Bao_Cao_Ca_Nhan_CRUMBO.md`) và phiếu đánh giá hoàn thành công việc (`Phieu_Danh_Gia_Hoan_Thanh_Cong_Viec_Nhom_01.pdf`).
 
 ## Tính năng cốt lõi
 - **Phân quyền 3 vai trò (RBAC):** `customer` (Khách hàng), `staff` (Nhân viên bếp — Kanban, Đơn hàng, In hóa đơn, Tồn kho), `admin` (Chủ tiệm — Toàn quyền, Dashboard/CSV, Hoàn tiền, Nhân sự, Coupon, Cấu hình) + `Guest`.
