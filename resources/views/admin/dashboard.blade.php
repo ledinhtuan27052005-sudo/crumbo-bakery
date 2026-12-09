@@ -43,7 +43,7 @@
         <div class="bento-dash-card bento-theme-espresso shadow">
             <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
                 <div>
-                    <span class="badge rounded-pill mb-2" style="background:rgba(255,227,71,0.2);color:#ffe347;font-weight:800;">
+                    <span class="badge rounded-pill mb-2 text-wrap text-start lh-sm" style="background:rgba(255,227,71,0.2);color:#ffe347;font-weight:800;">
                         <i class="bi bi-stars me-1"></i> BÁO CÁO TÀI CHÍNH THỰC THU (COMPLETED)
                     </span>
                     <div class="crumbo-display bento-revenue-value" style="font-size:2.4rem;line-height:1.05;color:#ffffff !important;">

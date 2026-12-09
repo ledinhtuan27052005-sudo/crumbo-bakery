@@ -20,7 +20,7 @@
 </div>
 
 <div class="crumbo-hero-card">
-    <div class="row g-5 align-items-start">
+    <div class="row g-3 g-lg-5 align-items-start">
         <!-- Cột trái: Ảnh chính + Thư viện ảnh của chính sản phẩm này (tối đa 3 ảnh) -->
         @php
             $galleryItems = collect([
