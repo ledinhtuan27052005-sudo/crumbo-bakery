@@ -304,15 +304,15 @@
 }
 @media (max-width: 520px) {
     .fb-dark-stage {
-        height: 360px !important;
+        height: min(340px, 65vw) !important;
     }
     .fb-crop-aperture {
-        width: 300px !important;
-        height: 225px !important;
+        width: min(280px, 80vw) !important;
+        height: min(210px, 60vw) !important;
     }
     .fb-crop-aperture.is-circle-aperture {
-        width: 300px !important;
-        height: 300px !important;
+        width: min(260px, 76vw) !important;
+        height: min(260px, 76vw) !important;
     }
 }
 .fb-crop-aperture::after {

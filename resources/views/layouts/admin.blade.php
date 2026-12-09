@@ -190,7 +190,31 @@
             .crumbo-admin-main {
                 width: 100% !important;
                 max-width: 100% !important;
-                padding: 0.85rem 0.9rem 2rem !important;
+                padding: 0.75rem 0.7rem 2rem !important;
+            }
+            .crumbo-admin-topbar {
+                padding: 0.55rem 0.75rem !important;
+                margin-bottom: 0.9rem !important;
+                gap: 0.5rem !important;
+            }
+            .crumbo-admin-main h1.crumbo-display {
+                font-size: 0.9rem !important;
+            }
+            .crumbo-admin-main .crumbo-section-card,
+            .crumbo-admin-main .bento-dash-card {
+                padding: 0.9rem 0.85rem !important;
+            }
+        }
+        @media (max-width: 575.98px) {
+            .crumbo-admin-main .table-responsive {
+                margin-left: -0.25rem;
+                margin-right: -0.25rem;
+                padding-bottom: 0.25rem;
+            }
+            .crumbo-admin-main .table thead th,
+            .crumbo-admin-main .table tbody td {
+                padding: 0.42rem 0.4rem !important;
+                font-size: 0.76rem !important;
             }
         }
 
@@ -478,17 +502,17 @@
              VÙNG NỘI DUNG CHÍNH BÊN PHẢI (TOPBAR + MAIN CONTENT)
              ============================================================= -->
         <div class="crumbo-admin-main">
-            <header class="crumbo-admin-topbar d-flex flex-wrap align-items-center justify-content-between gap-3 d-print-none">
-                <div class="d-flex align-items-center gap-2">
-                    <button type="button" onclick="toggleAdminSidebar()" class="crumbo-sidebar-toggle-btn d-inline-flex d-lg-none" title="Đóng / Mở thanh Sidebar">
+            <header class="crumbo-admin-topbar d-flex align-items-center justify-content-between gap-2 d-print-none">
+                <div class="d-flex align-items-center gap-2 min-w-0 flex-grow-1">
+                    <button type="button" onclick="toggleAdminSidebar()" class="crumbo-sidebar-toggle-btn d-inline-flex d-lg-none flex-shrink-0" title="Đóng / Mở thanh Sidebar" aria-label="Mở menu quản trị">
                         <i class="bi bi-layout-sidebar-inset"></i>
                     </button>
-                    <h1 class="crumbo-display mb-0">@yield('title', 'Hệ Thống Quản Trị Tiệm Bánh CRUMBO')</h1>
+                    <h1 class="crumbo-display mb-0 text-truncate">@yield('title', 'Hệ Thống Quản Trị Tiệm Bánh CRUMBO')</h1>
                 </div>
 
-                <div class="d-flex align-items-center gap-2">
-                    <a href="{{ url('/') }}" class="btn-crumbo-outline py-1 px-3">
-                        <i class="bi bi-shop"></i> Cửa hàng
+                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                    <a href="{{ url('/') }}" class="btn-crumbo-outline py-1 px-2 px-sm-3 text-nowrap" title="Về Cửa hàng">
+                        <i class="bi bi-shop"></i> <span class="d-none d-sm-inline">Cửa hàng</span>
                     </a>
 
                     @auth
@@ -606,6 +630,7 @@
             if (sb) {
                 const isOpen = sb.classList.toggle('show-mobile');
                 if (backdrop) backdrop.classList.toggle('show', isOpen);
+                document.body.style.overflow = isOpen ? 'hidden' : '';
             }
         } else if (layout) {
             const isCollapsed = layout.classList.toggle('sidebar-collapsed');

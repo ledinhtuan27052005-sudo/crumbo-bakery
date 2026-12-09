@@ -3178,3 +3178,383 @@ select::picker-icon {
         opacity: 0.45;
     }
 }
+
+
+/* =========================================================================
+   11. RESPONSIVE ADAPTIVE ENGINE — MỌI KÍCH THƯỚC MÀN HÌNH (MOBILE / TABLET / LAPTOP)
+   ========================================================================= */
+html, body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+.crumbo-avt-menu {
+    width: min(305px, calc(100vw - 20px));
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+}
+.table-responsive {
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Laptop nhỏ & Tablet ngang (<= 1199.98px) */
+@media (max-width: 1199.98px) {
+    .crumbo-wide-container {
+        width: 96%;
+    }
+    .hero-3d-stage {
+        min-height: 410px;
+    }
+    .hero-3d-glow {
+        width: min(460px, 82vw);
+    }
+    .hero-3d-pedestal {
+        width: min(370px, 72vw);
+    }
+    .hero-3d-cake-img {
+        max-width: min(390px, 78vw);
+    }
+}
+
+/* Tablet dọc & Mobile ngang (<= 991.98px) */
+@media (max-width: 991.98px) {
+    .crumbo-left-baguette-bg {
+        display: none !important;
+    }
+    .crumbo-below-banner-content {
+        width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+    /* Hero 3D gọn gàng trên tablet/mobile, ẩn các nguyên liệu bay vượt biên */
+    .crumbo-hero-card {
+        padding: 1rem 0.65rem 1.6rem !important;
+        margin-bottom: 1.4rem;
+    }
+    .crumbo-hero-card .cake-ingredient-group .hero-fruit-actor {
+        display: none !important;
+    }
+    .hero-3d-stage {
+        min-height: 330px;
+        margin: 0 auto;
+    }
+    .hero-3d-glow {
+        width: min(380px, 85vw);
+        height: min(380px, 85vw);
+    }
+    .hero-3d-pedestal {
+        width: min(320px, 74vw);
+    }
+    .hero-3d-cake-img {
+        max-width: min(330px, 76vw);
+        max-height: 310px;
+    }
+    /* Khối section & banner giảm padding hợp lý */
+    .crumbo-section-card {
+        padding: 1.5rem 1.35rem;
+        border-radius: 28px;
+        margin-bottom: 1.6rem;
+    }
+    .crumbo-promo-banner {
+        padding: 2rem 1.75rem;
+        border-radius: 32px;
+        margin-bottom: 1.8rem;
+    }
+    .new-arrivals-atelier-section {
+        padding: 2rem 1.5rem 2.2rem;
+        border-radius: 32px;
+        margin-bottom: 1.8rem;
+    }
+    .crumbo-newsletter-card {
+        padding: 2rem 1.6rem;
+        border-radius: 32px;
+    }
+    .detail-3d-stage {
+        height: 340px;
+        border-radius: 28px;
+    }
+    .detail-3d-stage img.is-3d-cutout {
+        height: 295px;
+        max-width: 90%;
+    }
+    .brand-collage-stage {
+        min-height: 310px;
+    }
+    /* Vòng quay Bestseller cân đối trên tablet */
+    .bestseller-semicircle-stage {
+        height: 350px !important;
+        overflow: hidden;
+    }
+    .semicircle-orbit-track {
+        width: 320px;
+        height: 320px;
+        left: -155px;
+        margin-top: -160px;
+    }
+    .wheel-cake-spoke {
+        transform: rotate(var(--spoke-deg)) translateX(160px);
+    }
+    .wheel-cake-upright {
+        width: 140px;
+        height: 140px;
+        left: -70px;
+        top: -70px;
+    }
+    .wheel-cake-plate {
+        width: 96px;
+        height: 96px;
+    }
+    .wheel-cake-plate img {
+        width: 84px;
+        height: 84px;
+    }
+    .wheel-cake-spoke.active-spoke .wheel-cake-plate {
+        width: 215px;
+        height: 215px;
+    }
+    .wheel-cake-spoke.active-spoke .wheel-cake-plate img {
+        width: 195px;
+        height: 195px;
+    }
+    .bestseller-info-panel {
+        padding: 0.75rem 0.25rem;
+    }
+}
+
+/* Điện thoại ngang & Phablet (<= 767.98px) */
+@media (max-width: 767.98px) {
+    .crumbo-wide-container {
+        width: 100%;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+    .crumbo-section-card {
+        padding: 1.15rem 1rem !important;
+        border-radius: 22px !important;
+        margin-bottom: 1.25rem;
+    }
+    .crumbo-promo-banner {
+        padding: 1.45rem 1.15rem !important;
+        border-radius: 24px !important;
+        margin-bottom: 1.4rem;
+    }
+    .new-arrivals-atelier-section {
+        padding: 1.45rem 1rem 1.7rem !important;
+        border-radius: 24px !important;
+        margin-bottom: 1.4rem;
+    }
+    .crumbo-newsletter-card {
+        padding: 1.45rem 1.15rem !important;
+        border-radius: 24px !important;
+    }
+    .crumbo-footer {
+        padding: 2.2rem 0 1.4rem;
+        margin-top: 2rem;
+    }
+    .crumbo-video-reel-card {
+        height: 330px;
+        border-radius: 22px;
+    }
+    .brand-collage-stage {
+        min-height: 240px;
+    }
+    /* Couture 8 danh mục: xếp gọn không chồng ảnh/chữ */
+    .patisserie-couture-grid {
+        gap: 0.9rem;
+        grid-auto-rows: auto;
+    }
+    .couture-cat-card {
+        padding: 1.1rem 1rem !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 0.65rem;
+        background: rgba(255, 255, 255, 0.72) !important;
+        border: 1.5px solid #efe2d3 !important;
+        border-radius: 24px !important;
+    }
+    .couture-cat-card::before {
+        inset: 0;
+        border-radius: 24px;
+    }
+    .couture-num-watermark {
+        font-size: 3rem !important;
+    }
+    .couture-cake-img {
+        max-width: 150px !important;
+        max-height: 140px !important;
+        width: auto !important;
+        height: auto !important;
+    }
+    .couture-cake-halo {
+        max-width: 155px;
+        max-height: 155px;
+    }
+    .couture-mini-fruit {
+        display: none !important;
+    }
+    /* Chi tiết sản phẩm */
+    .detail-3d-stage {
+        height: 280px;
+        border-radius: 22px;
+        padding: 1rem;
+    }
+    .detail-3d-stage img.is-3d-cutout {
+        height: 235px;
+    }
+    .crumbo-product-card {
+        border-radius: 24px;
+        padding: 0.75rem 1rem 1.2rem;
+    }
+    .crumbo-product-img-normal {
+        height: 190px;
+        border-radius: 18px;
+    }
+    .new-halo-card {
+        border-radius: 24px;
+        padding: 1.1rem;
+    }
+    .new-halo-circle {
+        width: 140px;
+        height: 140px;
+    }
+    .new-halo-circle img {
+        width: 128px;
+        height: 128px;
+    }
+    /* Bảng Bento Dashboard trên mobile */
+    .bento-dash-card {
+        padding: 1.1rem !important;
+        border-radius: 18px !important;
+    }
+    .bento-revenue-value {
+        font-size: 1.7rem !important;
+    }
+}
+
+/* Điện thoại dọc (<= 575.98px — 360px đến 430px) */
+@media (max-width: 575.98px) {
+    .crumbo-hero-card {
+        padding: 0.65rem 0.25rem 1.2rem !important;
+    }
+    .hero-title-interleaved-wrap {
+        padding-right: 0;
+    }
+    .title-inline-fruit {
+        display: none !important;
+    }
+    .hero-cake-display-name {
+        font-size: clamp(1.55rem, 7vw, 2.15rem) !important;
+        -webkit-text-stroke: 1.5px #ffffff;
+    }
+    .hero-3d-stage {
+        min-height: 255px;
+    }
+    .hero-3d-glow {
+        width: min(290px, 84vw);
+        height: min(290px, 84vw);
+    }
+    .hero-3d-pedestal {
+        width: min(240px, 72vw);
+    }
+    .hero-3d-cake-img {
+        max-width: min(255px, 76vw);
+        max-height: 240px;
+    }
+    /* Vòng quay Bestseller vừa khít màn 360px */
+    .bestseller-semicircle-stage {
+        height: 270px !important;
+    }
+    .semicircle-orbit-track {
+        width: 240px;
+        height: 240px;
+        left: -116px;
+        margin-top: -120px;
+    }
+    .wheel-cake-spoke {
+        transform: rotate(var(--spoke-deg)) translateX(120px);
+    }
+    .wheel-cake-upright {
+        width: 112px;
+        height: 112px;
+        left: -56px;
+        top: -56px;
+    }
+    .wheel-cake-plate {
+        width: 78px;
+        height: 78px;
+    }
+    .wheel-cake-plate img {
+        width: 68px;
+        height: 68px;
+    }
+    .wheel-cake-spoke.active-spoke .wheel-cake-plate {
+        width: 168px;
+        height: 168px;
+    }
+    .wheel-cake-spoke.active-spoke .wheel-cake-plate img {
+        width: 152px;
+        height: 152px;
+    }
+    .clothing-price-tag-body {
+        width: 142px;
+        padding: 22px 10px 10px;
+    }
+    .hangtag-price-main {
+        font-size: 1.3rem;
+    }
+    .bestseller-action-hangtag-row {
+        gap: 1rem;
+    }
+    /* Countdown & Coupon tickets */
+    .promo-countdown-box {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    .promo-time-unit {
+        min-width: 56px;
+        padding: 0.42rem 0.55rem;
+        border-radius: 13px;
+    }
+    .promo-time-unit .num {
+        font-size: 1.2rem;
+    }
+    .coupon-ticket-card {
+        flex-wrap: wrap;
+        padding: 0.85rem 0.9rem;
+        gap: 8px;
+    }
+    /* Dải 3 hoạt cảnh nguyên liệu */
+    .ingredient-scene-card {
+        padding: 1.05rem 1rem;
+        border-radius: 22px;
+        min-height: 128px;
+        gap: 0.65rem;
+    }
+    .scene-stage-visual {
+        width: 100px;
+        height: 92px;
+    }
+    /* Stepper 7 bước theo dõi đơn hàng */
+    .crumbo-stepper {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+    }
+    .crumbo-step {
+        padding: 0.65rem 0.35rem;
+        border-radius: 14px;
+        font-size: 0.72rem;
+    }
+    /* Thu gọn ảnh thumb giỏ hàng/checkout */
+    .thumb-3d-badge {
+        width: 60px;
+        height: 60px;
+    }
+    /* Nút & Form cảm ứng thoải mái trên điện thoại */
+    .btn-crumbo-caramel,
+    .btn-crumbo-dark,
+    .btn-crumbo-outline {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+    }
+}

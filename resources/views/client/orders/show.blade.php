@@ -93,10 +93,10 @@
                 @endif
             </div>
             @foreach($order->items as $item)
-                <div class="d-flex align-items-center justify-content-between p-3 rounded-4 mb-2" style="background:#fbf5ee;">
-                    <div class="d-flex align-items-center gap-3">
-                        <img src="{{ asset($item->food->image ?? 'images/cakes/IMG_REMOVE/0c8367b272c977aa14fee33ef6012410-removebg-preview.png') }}" class="rounded-3 object-fit-contain p-1" style="width:68px;height:68px;" alt="{{ $item->food_name }}">
-                        <div>
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 p-3 rounded-4 mb-2" style="background:#fbf5ee;">
+                    <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+                        <img src="{{ asset($item->food->image ?? 'images/cakes/IMG_REMOVE/0c8367b272c977aa14fee33ef6012410-removebg-preview.png') }}" class="rounded-3 object-fit-contain p-1 flex-shrink-0" style="width:62px;height:62px;" alt="{{ $item->food_name }}">
+                        <div class="min-w-0">
                             <div class="fw-bold">{{ $item->quantity }}x {{ $item->food_name }}</div>
                             @if($item->options && $item->options->count() > 0)
                                 <div class="d-flex flex-wrap gap-1 mt-1">
@@ -128,14 +128,14 @@
         <div class="crumbo-section-card mb-0">
             <h4 class="crumbo-display fs-5 mb-3">NHẬT KÝ THAY ĐỔI TRẠNG THÁI</h4>
             @foreach($order->statusHistories as $his)
-                <div class="d-flex justify-content-between align-items-center py-2 border-bottom small">
-                    <div>
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-1 py-2 border-bottom small">
+                    <div class="min-w-0">
                         <span class="badge bg-secondary">{{ $his->from_status ?? 'khởi tạo' }}</span>
                         <i class="bi bi-arrow-right mx-1"></i>
                         <span class="badge bg-success">{{ $his->to_status }}</span>
-                        <span class="ms-2">{{ $his->note }}</span>
+                        <span class="ms-1 ms-sm-2 d-inline-block">{{ $his->note }}</span>
                     </div>
-                    <span class="text-muted">{{ $his->created_at }}</span>
+                    <span class="text-muted text-nowrap">{{ $his->created_at }}</span>
                 </div>
             @endforeach
         </div>

@@ -114,12 +114,12 @@
                             }
                             $lineTotal = (($food ? $food->effectivePrice() : 0) + $extra) * $item->quantity;
                         @endphp
-                        <div class="d-flex align-items-center gap-3 pb-3 mb-3 border-bottom">
-                            <div class="thumb-3d-badge" style="width:68px;height:68px;">
+                        <div class="d-flex align-items-center gap-2 gap-sm-3 pb-3 mb-3 border-bottom">
+                            <div class="thumb-3d-badge flex-shrink-0" style="width:60px;height:60px;">
                                 <img src="{{ asset($food->image ?? 'images/cakes/IMG_REMOVE/0c8367b272c977aa14fee33ef6012410-removebg-preview.png') }}" alt="{{ $food->name ?? 'Cake' }}">
                             </div>
-                            <div class="flex-grow-1 small">
-                                <div class="fw-bold">{{ $item->quantity }}x {{ $food->name ?? 'Bánh CRUMBO' }}</div>
+                            <div class="flex-grow-1 min-w-0 small">
+                                <div class="fw-bold text-break">{{ $item->quantity }}x {{ $food->name ?? 'Bánh CRUMBO' }}</div>
                                 @if(!empty($item->selected_options) && is_array($item->selected_options))
                                     <div class="d-flex flex-wrap gap-1 mt-1">
                                         @foreach($item->selected_options as $opt)
@@ -128,10 +128,10 @@
                                     </div>
                                 @endif
                                 @if($item->item_note)
-                                    <div class="text-muted mt-1">Ghi chú: {{ $item->item_note }}</div>
+                                    <div class="text-muted mt-1 text-break">Ghi chú: {{ $item->item_note }}</div>
                                 @endif
                             </div>
-                            <div class="fw-bold small">{{ number_format($lineTotal, 0, ',', '.') }}đ</div>
+                            <div class="fw-bold small text-nowrap flex-shrink-0">{{ number_format($lineTotal, 0, ',', '.') }}đ</div>
                         </div>
                     @endforeach
                 @endif

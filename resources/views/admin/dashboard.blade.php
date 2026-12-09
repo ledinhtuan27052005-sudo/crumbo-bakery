@@ -29,7 +29,7 @@
                     <i class="bi bi-arrow-counterclockwise"></i> Xem tất cả
                 </a>
             @endif
-            <a href="{{ route('admin.dashboard', array_filter(['export' => 'csv', 'from_date' => $fromDate ?? null, 'to_date' => $toDate ?? null])) }}" class="btn btn-sm rounded-3 fw-bold px-3 py-2 ms-auto" style="background:#ffe347;color:#26140c;">
+            <a href="{{ route('admin.dashboard', array_filter(['export' => 'csv', 'from_date' => $fromDate ?? null, 'to_date' => $toDate ?? null])) }}" class="btn btn-sm rounded-3 fw-bold px-3 py-2 ms-sm-auto" style="background:#ffe347;color:#26140c;">
                 <i class="bi bi-file-earmark-spreadsheet-fill me-1"></i> Xuất báo cáo CSV
             </a>
         </div>
@@ -83,7 +83,7 @@
         <div class="row g-3 h-100">
             <!-- Ô Vừa Ngang (12 cột con): Cảnh báo Đơn chờ hoàn tiền & Điều phối Kanban -->
             <div class="col-12">
-                <div class="bento-dash-card bento-theme-yellow d-flex align-items-center justify-content-between">
+                <div class="bento-dash-card bento-theme-yellow d-flex flex-wrap align-items-center justify-content-between gap-2">
                     <div class="pe-3">
                         <span class="badge rounded-pill bg-dark text-white mb-1">CẦN XỬ LÝ NGAY</span>
                         <h4 class="crumbo-display fs-5 mb-1">
