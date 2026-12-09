@@ -5,7 +5,7 @@
 
 ## PHẦN A: PHÂN CÔNG VÀ ĐÁNH GIÁ CÔNG VIỆC CỦA NHÓM *(Chèn vào Mục 3 — trang `i, ii`)*
 
-**Tên đề tài:** Xây dựng hệ thống Hỗ trợ Đặt Bánh và Quản lý Đơn hàng Trực tuyến — CRUMBO Patisserie  
+**Tên đề tài:** Xây dựng hệ thống Hỗ trợ Đặt Bánh và Quản lý Đơn hàng Trực tuyến — CRUMBO Artisan Bakery & Patisserie  
 **Nhóm/lớp:** `[Điền tên nhóm / lớp học phần]`  
 **Ngày chốt đánh giá:** `[Điền ngày/tháng/năm]`  
 **Kho mã nguồn hoặc nơi lưu minh chứng:** https://github.com/ledinhtuan27052005-sudo/crumbo-bakery  
@@ -13,27 +13,28 @@
 
 | STT | Họ tên, mã sinh viên | Công việc được giao và sản phẩm chính | Kết quả thực tế; trạng thái | Minh chứng / Mã nhiệm vụ | Tự đánh giá* | Giảng viên đánh giá* |
 | :---: | :--- | :--- | :--- | :--- | :---: | :---: |
-| 1 | **Duy Đại**<br>MSV: `[Điền MSV]` | **Module 1 (20%):** Xác thực tài khoản (Đăng nhập, Đăng ký + CAPTCHA, Đăng xuất), Hồ sơ cá nhân, Sổ địa chỉ nhận bánh; Phân quyền RBAC 3 vai trò (`customer`/`staff`/`admin`), Middleware khóa tài khoản tức thì & Bảo mật HTTP Headers (`RoleMiddleware`, `EnsureUserIsActive`, `SecurityHeaders`); Trang Quản lý nhân sự Staff & tài khoản (`/admin/users`). | Hoàn thành đầy đủ chức năng, điều hướng đúng theo 3 vai trò, chặn tài khoản bị khóa ngay trong phiên đang chạy.<br>**Trạng thái: HT** | Nhánh `feature/dai-auth-rbac`<br>Tests: `Module1AuthProfileAddressTest`, `StaffRoleRbacTest`, `SecurityHeadersTest` (PASS 100%)<br>Commit: `[Dán mã commit]` | `[VD: 9.0]` | |
-| 2 | **Thu Phương**<br>MSV: `[Điền MSV]` | **Module 2 (20%):** Trang chủ (Banner, danh mục, bánh nổi bật, đăng ký nhận tin `newsletter_subscribers`), Thực đơn bánh ngọt & bộ lọc giá/danh mục/tìm kiếm (`/menu`), Chi tiết bánh kèm ảnh/video & chọn tùy chọn kích cỡ (`/menu/{slug}`); Admin CRUD Danh mục, Món bánh, Ảnh & Tùy chọn; Staff/Admin đổi nhanh trạng thái tồn kho (`available`/`out_of_stock`/`inactive`). | Hoàn thành đầy đủ giao diện khách & quản trị danh mục/sản phẩm, đồng bộ kiểm tra tồn kho và bảng `newsletter_subscribers`.<br>**Trạng thái: HT** | Nhánh `feature/phuong-home-menu`<br>Tests: `Module2MenuAndCatalogTest`, `BugFixesRegressionTest` (PASS 100%)<br>Commit: `[Dán mã commit]` | `[VD: 9.0]` | |
-| 3 | **Lê Đình Tuấn**<br>MSV: `[Điền MSV]` | **Module 3 (20%):** Giỏ hàng (`Cart`, `CartItem`, ghi chú món & tách dòng theo tùy chọn), Đặt hàng an toàn với `DB::transaction()` & Snapshot giá (`OrderItem`, `OrderItemOption`), tái kiểm tra tồn kho & giờ mở cửa, xác thực mã giảm giá nhập tay & chống dùng trùng (`Coupon`, `CouponUsage`), gửi Email HTML xác nhận bọc `try-catch`, luồng thanh toán COD / VNPay / MoMo và Admin quản lý Coupon. | Hoàn thành đầy đủ luồng Checkout an toàn giao dịch, chống race-condition/lệch giá, chống lạm dụng mã giảm giá.<br>**Trạng thái: HT** | Nhánh `feature/tuan-cart-checkout`<br>Tests: `Module3CartCouponCheckoutTest`, `BugFixesRegressionTest` (PASS 100%)<br>Commit: `[Dán mã commit]` | `[VD: 9.0]` | |
-| 4 | **Đinh Chi**<br>MSV: `[Điền MSV]` | **Module 4 (20%):** Theo dõi đơn hàng 7 trạng thái phía khách (`/my-orders`), Khách hủy đơn khi `pending` (tự động hoàn `used_count` + xóa `coupon_usages` + kích hoạt `refund_pending` nếu đã thanh toán); Bảng điều phối bếp **Kanban 4 cột** & danh sách đơn dùng chung cho **Staff & Admin**, chuyển trạng thái tiến không cho đi lùi, cửa hàng hủy đơn có lý do, và trang In hóa đơn động theo `store_settings`. | Hoàn thành đầy đủ quy trình 7 trạng thái, Kanban bếp vận hành mượt cho cả Staff và Admin, lịch sử `order_status_history` đầy đủ.<br>**Trạng thái: HT** | Nhánh `feature/chi-orders-kanban`<br>Tests: `Module4And5OrdersVnpayRefundTest`, `StaffRoleRbacTest` (PASS 100%)<br>Commit: `[Dán mã commit]` | `[VD: 9.0]` | |
-| 5 | **Xuân Hoan**<br>MSV: `[Điền MSV]` | **Module 5 & 6 (20%):** Đối soát thanh toán & xác nhận hoàn tiền (`Admin\PaymentController`, độc quyền Admin — chặn Staff `403`), Khách đánh giá 1–5 sao khi đơn `completed` (ràng buộc `food_id` thuộc đơn), Admin kiểm duyệt đánh giá, Cấu hình cửa hàng (`store_settings`), Dashboard thống kê doanh thu & xuất CSV chống Formula Injection; Tích hợp kiểm thử hồi quy toàn hệ thống & Cấu hình triển khai HTTPS (`Dockerfile`, `TrustProxies`). | Hoàn thành đầy đủ đối soát hoàn tiền, đánh giá, cấu hình, báo cáo CSV an toàn và gói triển khai Hosting HTTPS; tổng bộ kiểm thử đạt **50/50 PASS (511 assertions)**.<br>**Trạng thái: HT** | Nhánh `feature/hoan-payment-dashboard`<br>Tests: `Module6ReviewsDashboardSettingsTest`, `BugFixesRegressionTest` (PASS 100%)<br>Commit: `[Dán mã commit]` | `[VD: 9.0]` | |
+| 1 | **Đinh Thị Huệ Chi**<br>MSV: **20230990** | **1. Xây dựng toàn bộ Cơ sở dữ liệu:** Thiết kế 18 bảng MySQL chuẩn hóa (PK, FK, ràng buộc `restrictOnDelete`/`cascadeOnDelete`), viết Migration, Seeder tự động nạp dữ liệu mẫu và bộ Eloquent Models.<br>**2. Hoàn thiện các chức năng dành cho Admin (và điều phối Staff):** Dashboard thống kê doanh thu & xuất CSV chống Formula Injection; Cấu hình cửa hàng (`store_settings`); CRUD Danh mục, Món bánh, Ảnh, Tùy chọn & đổi nhanh 3 trạng thái tồn kho; Quản lý Đơn hàng 7 trạng thái, Bảng điều phối Kanban 4 cột & In hóa đơn; Đối soát Thanh toán & Xác nhận Hoàn tiền; CRUD Mã giảm giá; Kiểm duyệt Đánh giá; Quản lý Tài khoản & Nhân sự Staff. | Hoàn thành đầy đủ CSDL 18 bảng liên kết chặt chẽ và toàn bộ 10 màn hình cổng quản trị Admin/Staff vận hành mượt.<br>**Trạng thái: HT** | GitHub `@Chee2110` — PR `#1` (`b609b4a`), commit `b3ec22b`<br>CSDL: `database/food_ordering.sql`, `database/migrations/*`, `app/Models/*`<br>Admin: `app/Http/Controllers/Admin/*`<br>Tests: `Module4OrdersKanbanTest`, `Module4And5OrdersVnpayRefundTest`, `Module6ReviewsDashboardSettingsTest` (PASS 100%) | `[Điền điểm]` | |
+| 2 | **Đỗ Duy Đại**<br>MSV: **20233652** | **Hoàn thiện chức năng Đăng nhập & Đăng ký:** Xây dựng luồng Đăng nhập (kiểm tra trạng thái hoạt động, điều hướng theo 3 vai trò `admin`/`staff`/`customer`, tái tạo Session chống Session Fixation), Đăng ký thành viên kèm mã bảo mật CAPTCHA lưu Session & băm mật khẩu Bcrypt, Đăng xuất; xây dựng tầng phân quyền RBAC (`RoleMiddleware`), khóa tài khoản tức thì (`EnsureUserIsActive`) và HTTP Security Headers (`SecurityHeaders`). | Hoàn thành đầy đủ xác thực, CAPTCHA, điều hướng 3 vai trò và chặn truy cập trái phép `403` / tài khoản bị khóa tức thì.<br>**Trạng thái: HT** | Controllers: `AuthController.php`<br>Middleware: `RoleMiddleware.php`, `EnsureUserIsActive.php`, `SecurityHeaders.php`<br>Views: `client/auth/login.blade.php`, `register.blade.php`<br>Tests: `Module1AuthProfileAddressTest`, `StaffRoleRbacTest`, `SecurityHeadersTest` (PASS 100%) | `[Điền điểm]` | |
+| 3 | **Lê Đình Tuấn**<br>MSV: **20230714** | **1. Xây dựng các chức năng dành cho Khách vãng lai:** Trang chủ CRUMBO 7 phân khu (Hero 3D, 8 danh mục, vòng quay bánh bán chạy, vé khuyến mãi, bánh mới, video HD, đăng ký nhận tin `newsletter_subscribers`), Thực đơn bánh ngọt kèm tìm kiếm, lọc danh mục/khoảng giá (`COALESCE(sale_price, price)`), sắp xếp & phân trang; Chi tiết món bánh (`/menu/{slug}`) kèm ảnh phụ, tùy chọn kích cỡ, đánh giá đã duyệt và hiển thị trạng thái mở/đóng cửa quán.<br>**2. Vẽ toàn bộ sơ đồ Phân tích & Thiết kế hệ thống:** Đủ 9 nhóm sơ đồ UML Hướng Đối tượng (14 sơ đồ SVG + 7 kịch bản UC + 2 giải thuật giả mã).<br>**3. Phối hợp tích hợp hệ thống:** Tối ưu Responsive đa màn hình, kiểm thử tổng thể **55/55 PHPUnit PASS** và triển khai Hosting HTTPS trên Railway. | Hoàn thành trọn vẹn phân hệ Khách vãng lai, bộ 9 nhóm sơ đồ PTTKHT chuẩn hóa và triển khai HTTPS live ổn định.<br>**Trạng thái: HT** | GitHub `@ledinhtuan27052005-sudo` — commits `ef1e182`, `43fda0d`<br>Code: `HomeController.php`, `MenuController.php`, `client/home.blade.php`, `client/menu/*`, `public/css/crumbo.css`, `Dockerfile`<br>Sơ đồ: `docs/Tong_Hop_So_Do_PTTKHT_CRUMBO.html`<br>Tests: `Module2MenuAndCatalogTest`, `BugFixesRegressionTest` (PASS 100%) | `[Điền điểm]` | |
+| 4 | **Vũ Thị Thu Phương**<br>MSV: **20230550** | **Xây dựng các chức năng dành cho Khách đã đăng nhập (Nhóm 1–4):**<br>1. Quản lý Hồ sơ cá nhân & Đổi mật khẩu (`ProfileController`).<br>2. Quản lý Sổ địa chỉ nhận bánh & chọn địa chỉ mặc định (`AddressController`).<br>3. Giỏ hàng & Ghi chú chế biến riêng từng món, tách dòng theo tùy chọn kích cỡ (`CartController`).<br>4. Đặt hàng an toàn với `DB::transaction()`, Snapshot giá vào `order_items`/`order_item_options`, kiểm tra giờ mở cửa & tồn kho, áp mã giảm giá (`Coupon`/`CouponUsage`) và tính phí giao hàng (`CheckoutController`). | Hoàn thành đầy đủ 4 chức năng cốt lõi từ hồ sơ, địa chỉ, giỏ bánh đến đặt hàng an toàn giao dịch chống lệch giá/trùng mã.<br>**Trạng thái: HT** | Controllers: `ProfileController.php`, `AddressController.php`, `CartController.php`, `CheckoutController.php`<br>Views: `client/profile/edit.blade.php`, `client/cart/index.blade.php`, `client/checkout/create.blade.php`<br>Tests: `Module1AuthProfileAddressTest`, `Module3CartCouponCheckoutTest` (PASS 100%) | `[Điền điểm]` | |
+| 5 | **Nguyễn Xuân Hoan**<br>MSV: **20230271** | **Xây dựng các chức năng dành cho Khách đã đăng nhập (Nhóm 5–9):**<br>5. Thanh toán COD & trực tuyến VNPay / MoMo (`CheckoutController@vnpayGateway`, `vnpayReturn`, `payments`).<br>6. Trang Đặt hàng thành công (`orders/success`) & gửi Email xác nhận đơn hàng HTML (`OrderPlacedMail`).<br>7. Lịch sử & Theo dõi tiến trình 7 trạng thái đơn hàng cá nhân + chống xem chéo IDOR (`Client\OrderController`).<br>8. Hủy đơn hàng hợp lệ khi `pending` (lý do hủy, hoàn `used_count`, xóa `coupon_usages`, chuyển `refund_pending` nếu đã thanh toán).<br>9. Đánh giá 1–5 sao & nhận xét món bánh sau khi đơn hoàn thành (`Client\ReviewController`). | Hoàn thành đầy đủ 5 chức năng sau đặt hàng: thanh toán, xác nhận đơn/email, theo dõi 7 bước, hủy đơn có điều kiện và đánh giá sao.<br>**Trạng thái: HT** | Controllers: `Client\OrderController.php`, `Client\ReviewController.php`, `CheckoutController.php` (luồng VNPay/MoMo & Success), `Mail/OrderPlacedMail.php`<br>Views: `client/orders/vnpay.blade.php`, `success.blade.php`, `index.blade.php`, `show.blade.php`<br>Tests: `Module4And5OrdersVnpayRefundTest`, `Module6ReviewsDashboardSettingsTest` (PASS 100%) | `[Điền điểm]` | |
 
 *\* Ghi điểm hoặc mức đánh giá theo thang do giảng viên công bố. Cột của giảng viên để trống khi nhóm nộp.*  
 **Quy ước trạng thái:** HT = hoàn thành; MP = hoàn thành một phần; CHT = chưa hoàn thành.
 
 **Công việc phối hợp hoặc thay đổi phân công đáng chú ý:**  
-- Toàn nhóm thống nhất bổ sung vai trò **Nhân viên bếp (`staff`)** ở giai đoạn hoàn thiện để phân tách rõ quyền vận hành bếp (xử lý đơn, Kanban, in hóa đơn, cập nhật tồn kho) với quyền quản trị cấp cao của Chủ tiệm (`admin`); **Duy Đại** phụ trách tầng phân quyền & quản lý nhân sự Staff, **Thu Phương** & **Đinh Chi** phối hợp mở đúng tuyến vận hành cho Staff, **Xuân Hoan** kiểm tra chặn `403` các tuyến nhạy cảm và chạy hồi quy toàn hệ thống.
+- Nhóm thống nhất mở rộng thêm vai trò **Nhân viên bếp (`staff`)** bên cạnh `admin` và `customer` để tách rõ quyền vận hành bếp (Kanban 4 cột, cập nhật trạng thái đơn, in hóa đơn, đổi tồn kho món) khỏi quyền quản trị nhạy cảm (Dashboard doanh thu, hoàn tiền, quản lý tài khoản, cấu hình tiệm).
+- **Đinh Thị Huệ Chi** (`20230990`) phối hợp với **Đỗ Duy Đại** (`20233652`) cấu hình phân quyền cổng quản trị `Admin`/`Staff`; **Vũ Thị Thu Phương** (`20230550`) bàn giao đơn mới tạo sang luồng thanh toán, theo dõi 7 bước và đánh giá của **Nguyễn Xuân Hoan** (`20230271`); **Lê Đình Tuấn** (`20230714`) đảm nhiệm tích hợp chung toàn bộ mã nguồn, chuẩn hóa giao diện Responsive, hoàn thiện bộ 55 test tự động PHPUnit và triển khai HTTPS lên Railway.
 
 **Ý kiến khác nhau hoặc nội dung cần giảng viên xem xét, nếu có:** Không có.
 
 **Xác nhận đã đọc và có cơ hội phản hồi nội dung phân công:**
-- Thành viên 1 (Duy Đại): ..........................
-- Thành viên 2 (Thu Phương): ......................
-- Thành viên 3 (Lê Đình Tuấn): ....................
-- Thành viên 4 (Đinh Chi): ..........................
-- Thành viên 5 (Xuân Hoan): .......................
-- Nhóm trưởng: ........................................
+- Thành viên 1 (Đinh Thị Huệ Chi — 20230990): ..........................
+- Thành viên 2 (Đỗ Duy Đại — 20233652): ................................
+- Thành viên 3 (Lê Đình Tuấn — 20230714): .............................
+- Thành viên 4 (Vũ Thị Thu Phương — 20230550): ....................
+- Thành viên 5 (Nguyễn Xuân Hoan — 20230271): .....................
+- Nhóm trưởng: .......................................................................
 
 *Chữ ký xác nhận việc đã đọc, không thay thế đánh giá độc lập của giảng viên. Nếu có ý kiến khác nhau, ghi nhận và cung cấp minh chứng; không ép thành viên ký xác nhận nội dung không đồng ý.*
 
@@ -44,70 +45,68 @@
 
 ---
 
-### BÁO CÁO CÔNG VIỆC CÁ NHÂN — THÀNH VIÊN 1: DUY ĐẠI
+### BÁO CÁO CÔNG VIỆC CÁ NHÂN — THÀNH VIÊN 1: ĐINH THỊ HUỆ CHI
 
-**Họ và tên:** Duy Đại &nbsp;&nbsp;&nbsp;&nbsp; **Mã sinh viên:** `[Điền MSV]`  
+**Họ và tên:** Đinh Thị Huệ Chi &nbsp;&nbsp;&nbsp;&nbsp; **Mã sinh viên:** 20230990  
 **Lớp/nhóm:** `[Điền lớp/nhóm]` &nbsp;&nbsp;&nbsp;&nbsp; **Tên đề tài:** Website Đặt Bánh & Quản lý Đơn hàng CRUMBO  
 **Thời gian báo cáo:** Từ `[dd/mm/yyyy]` đến `[dd/mm/yyyy]`
 
 #### 1. Công việc và kết quả
 | Mã nhiệm vụ | Công việc được giao; vai trò của tôi | Sản phẩm/kết quả thực tế | Trạng thái | Minh chứng và vị trí cụ thể |
 | :---: | :--- | :--- | :---: | :--- |
-| M1-01 | Xây dựng luồng Đăng nhập, Đăng ký kèm CAPTCHA, Đăng xuất & điều hướng theo 3 vai trò (`customer`, `staff`, `admin`) | Hoàn thiện trang đăng nhập/đăng ký, xác thực CAPTCHA lưu Session, băm mật khẩu Bcrypt, điều hướng Staff → Kanban, Admin → Dashboard | HT | `app/Http/Controllers/Auth/AuthController.php`, `resources/views/client/auth/login.blade.php`, `register.blade.php` |
-| M1-02 | Xây dựng quản lý Hồ sơ cá nhân, Đổi mật khẩu & Sổ địa chỉ nhận bánh mặc định | Khách cập nhật thông tin, thêm/sửa/xóa nhiều địa chỉ và chọn 1 địa chỉ mặc định | HT | `app/Http/Controllers/Client/ProfileController.php`, `AddressController.php`, `app/Models/Address.php` |
-| M1-03 | Thiết kế phân quyền RBAC đa vai trò, khóa tài khoản tức thì và HTTP Security Headers | Tạo `RoleMiddleware` hỗ trợ `role:admin,staff` và `role:admin`; `EnsureUserIsActive` tự đăng xuất tài khoản vừa bị khóa; `SecurityHeaders` chuẩn OWASP | HT | `app/Http/Middleware/RoleMiddleware.php`, `EnsureUserIsActive.php`, `SecurityHeaders.php`, `app/Http/Kernel.php` |
-| M1-04 | Xây dựng trang Admin Quản lý tài khoản & nhân sự Staff | Admin tạo mới tài khoản `staff`, chuyển đổi vai trò `customer ↔ staff`, khóa/mở khóa tài khoản (chặn tự khóa chính mình) | HT | `app/Http/Controllers/Admin/UserController.php`, `resources/views/admin/users/index.blade.php` |
+| NV1-01 | Xây dựng toàn bộ Cơ sở dữ liệu (18 bảng MySQL), Migrations, Seeder & Eloquent Models | Hoàn thiện CSDL `food_ordering` đủ PK/FK (`restrictOnDelete`, `cascadeOnDelete`), seeder idempotent nạp 64 sản phẩm & dữ liệu mẫu, 16 Eloquent Models | HT | `database/food_ordering.sql`, `database/migrations/*`, `database/seeders/DatabaseSeeder.php`, `app/Models/*.php` |
+| NV1-02 | Xây dựng Admin quản lý Danh mục, Món bánh, Ảnh, Tùy chọn & Đổi nhanh trạng thái tồn kho | CRUD đầy đủ danh mục (chặn xóa khi còn món), món bánh, ảnh phụ, tùy chọn kích cỡ; route `PATCH /admin/foods/{food}/status` cho Staff/Admin | HT | `app/Http/Controllers/Admin/CategoryController.php`, `FoodController.php`, `resources/views/admin/categories/*`, `admin/foods/*` |
+| NV1-03 | Xây dựng Admin/Staff quản lý Đơn hàng 7 trạng thái, Bảng Kanban 4 cột & In hóa đơn | Kanban 4 cột trực quan, chặn lùi trạng thái, hủy đơn có lý do + hoàn lượt mã giảm giá + ghi `order_status_history`, in hóa đơn theo `store_settings` | HT | `app/Http/Controllers/Admin/OrderController.php`, `resources/views/admin/orders/*`, PR `#1` (`b3ec22b`, `b609b4a`), `tests/Feature/Module4OrdersKanbanTest.php` |
+| NV1-04 | Xây dựng Admin Dashboard, Đối soát thanh toán/hoàn tiền, Mã giảm giá, Đánh giá, Tài khoản & Cấu hình quán | Dashboard lọc ngày + xuất CSV chống Formula Injection; xác nhận COD/hoàn tiền; CRUD coupon; duyệt/phản hồi đánh giá; quản lý user/staff; cấu hình quán | HT | `app/Http/Controllers/Admin/DashboardController.php`, `PaymentController.php`, `CouponController.php`, `ReviewController.php`, `UserController.php`, `SettingController.php` |
 
 #### 2. Mô tả phần đóng góp có thể kiểm chứng
-- **Một xử lý hoặc quyết định kỹ thuật do tôi thực hiện:** Thiết kế middleware `EnsureUserIsActive` chạy trên mọi request nhóm `web` để kiểm tra cột `users.status === 'locked'`; khi Admin khóa một tài khoản đang đăng nhập ở phiên khác, hệ thống lập tức hủy phiên (`Auth::logout()`, `invalidate()`, `regenerateToken()`) thay vì chờ hết hạn session. Đồng thời nâng cấp `RoleMiddleware` nhận tham số biến thiên `...$roles` để phân tách chính xác quyền giữa `staff` và `admin`.
+- **Một xử lý hoặc quyết định kỹ thuật do tôi thực hiện:** Thiết kế cấu trúc CSDL tách biệt hoàn toàn 7 trạng thái đơn hàng (`order_status`) và 4 trạng thái thanh toán (`payment_status`), bổ sung bảng `order_items` & `order_item_options` lưu cứng dữ liệu giá tại thời điểm đặt và khóa ngoại `restrictOnDelete()` trên `categories -> foods`. Ở cổng quản trị, cài đặt máy trạng thái đơn hàng chỉ cho tiến một chiều (`$targetRank > $currentRank`) trong `Admin\OrderController::updateStatus()` và hàm làm sạch xuất CSV chống Formula Injection trong `DashboardController`.
 - **Tệp/lớp/hàm hoặc tài liệu liên quan; mã phiên bản hoặc liên kết:**
-  - `app/Models/User.php` (`isAdmin()`, `isStaff()`, `isCustomer()`, `canOperateOrders()`, `addresses()`, `orders()`)
-  - `app/Models/Address.php`, `app/Http/Controllers/Auth/AuthController.php` (`showLogin`, `login`, `showRegister`, `register`, `logout`)
-  - `app/Http/Controllers/Client/ProfileController.php`, `AddressController.php`, `app/Http/Controllers/Admin/UserController.php` (`index`, `store`, `updateRole`, `toggleStatus`)
-  - `app/Http/Middleware/RoleMiddleware.php`, `EnsureUserIsActive.php`, `SecurityHeaders.php`
-  - Link commit / nhánh GitHub: `[Dán link nhánh feature/dai-auth-rbac hoặc commit hash]`
-- **Cách kiểm tra hoặc chạy thử phần việc của tôi:** Chạy `.\vendor\bin\phpunit tests/Feature/Module1AuthProfileAddressTest.php tests/Feature/StaffRoleRbacTest.php tests/Feature/SecurityHeadersTest.php` (100% PASS); hoặc đăng nhập thử 3 tài khoản `admin@crumbo.vn`, `staff@crumbo.vn`, `hoangnam@gmail.com` (bị khóa) để kiểm chứng luồng điều hướng và chặn `403`.
-- **Phần phối hợp với người khác và ranh giới đóng góp của tôi:** Cung cấp dữ liệu Sổ địa chỉ (`addresses`) sang trang Checkout của **Lê Đình Tuấn**; phối hợp **Đinh Chi** và **Thu Phương** gắn middleware `role:admin,staff` cho Kanban/Đơn hàng/Tồn kho; phối hợp **Xuân Hoan** khóa chặt các route Dashboard/Hoàn tiền chỉ cho `role:admin`.
-- **Công việc chưa hoàn thành, khó khăn hoặc lỗi còn tồn tại:** Đã hoàn thành toàn bộ; lưu ý chưa tích hợp đăng nhập OAuth bên thứ 3 (Google/Facebook) — ghi nhận làm hướng phát triển sau.
+  - `database/food_ordering.sql`, `food-ordering/database/migrations/2026_11_13_000001_create_food_ordering_tables.php`, `2026_12_10_000001_add_admin_reply_to_reviews_table.php`
+  - `food-ordering/app/Models/*.php` & toàn bộ `food-ordering/app/Http/Controllers/Admin/*.php`
+  - `food-ordering/tests/Feature/Module4OrdersKanbanTest.php`
+  - Minh chứng GitHub: Tài khoản **`@Chee2110`** — Pull Request `#1` (`b609b4a`), commit `b3ec22b` trên nhánh `feature/chi-orders-kanban`.
+- **Cách kiểm tra hoặc chạy thử phần việc của tôi:** Chạy `php artisan migrate --seed` để kiểm chứng khởi tạo 18 bảng CSDL không lỗi; chạy `.\vendor\bin\phpunit tests/Feature/Module4OrdersKanbanTest.php tests/Feature/Module4And5OrdersVnpayRefundTest.php tests/Feature/Module6ReviewsDashboardSettingsTest.php` (100% PASS); đăng nhập `admin@crumbo.vn` và `staff@crumbo.vn` kiểm tra toàn bộ cổng quản trị và Kanban.
+- **Phần phối hợp với người khác và ranh giới đóng góp của tôi:** Cung cấp lược đồ 18 bảng và bộ Models nền tảng cho cả 4 thành viên; phối hợp **Đỗ Duy Đại** áp middleware phân quyền `role:admin` và `role:admin,staff` cho các route quản trị; nhận dữ liệu đơn hàng/đánh giá từ **Vũ Thị Thu Phương** và **Nguyễn Xuân Hoan**; phối hợp **Lê Đình Tuấn** đồng bộ ERD và tích hợp triển khai MySQL trên Railway.
+- **Công việc chưa hoàn thành, khó khăn hoặc lỗi còn tồn tại:** Đã bổ sung migration `admin_reply` cho bảng `reviews` và chỉnh `DatabaseSeeder` nạp dữ liệu theo từng bảng để chạy ổn định trên môi trường Docker/Railway.
 
 #### 3. Tự đánh giá và cam kết
 **Tự đánh giá theo thang giảng viên công bố:** `[Điền điểm]`  
-**Lý do và đề xuất giảng viên xem xét, nếu có:** Hoàn thành đầy đủ 100% chức năng phân công, bổ sung vai trò `staff` và kiểm thử tự động bảo mật vượt yêu cầu ban đầu.
+**Lý do và đề xuất giảng viên xem xét, nếu có:** Hoàn thành trọn vẹn toàn bộ nền tảng Cơ sở dữ liệu 18 bảng và hệ thống chức năng quản trị Admin/Staff, có minh chứng PR `#1` và kiểm thử tự động PASS 100%.
 
 *Tôi cam kết thông tin trên phản ánh đúng phần việc của mình; các sản phẩm phối hợp và nội dung sử dụng từ nguồn khác đã được nêu rõ.*  
 **Ngày:** `[dd/mm/yyyy]` &nbsp;&nbsp;&nbsp;&nbsp; **Sinh viên ký và ghi rõ họ tên:** ........................................
 
 ---
 
-### BÁO CÁO CÔNG VIỆC CÁ NHÂN — THÀNH VIÊN 2: THU PHƯƠNG
+### BÁO CÁO CÔNG VIỆC CÁ NHÂN — THÀNH VIÊN 2: ĐỖ DUY ĐẠI
 
-**Họ và tên:** Thu Phương &nbsp;&nbsp;&nbsp;&nbsp; **Mã sinh viên:** `[Điền MSV]`  
+**Họ và tên:** Đỗ Duy Đại &nbsp;&nbsp;&nbsp;&nbsp; **Mã sinh viên:** 20233652  
 **Lớp/nhóm:** `[Điền lớp/nhóm]` &nbsp;&nbsp;&nbsp;&nbsp; **Tên đề tài:** Website Đặt Bánh & Quản lý Đơn hàng CRUMBO  
 **Thời gian báo cáo:** Từ `[dd/mm/yyyy]` đến `[dd/mm/yyyy]`
 
 #### 1. Công việc và kết quả
 | Mã nhiệm vụ | Công việc được giao; vai trò của tôi | Sản phẩm/kết quả thực tế | Trạng thái | Minh chứng và vị trí cụ thể |
 | :---: | :--- | :--- | :---: | :--- |
-| M2-01 | Xây dựng Trang chủ CRUMBO & chức năng đăng ký nhận tin khuyến mãi (`newsletter_subscribers`) | Giao diện Trang chủ đầy đủ danh mục, món nổi bật, mã giảm giá còn hiệu lực, video showcase và form đăng ký nhận tin chống trùng `contact` | HT | `app/Http/Controllers/Client/HomeController.php` (`index`, `subscribeNewsletter`), `resources/views/client/home.blade.php` |
-| M2-02 | Xây dựng Thực đơn bánh ngọt, bộ lọc đa tiêu chí & Chi tiết sản phẩm | Lọc theo danh mục, khoảng giá (dùng `COALESCE(sale_price, price)`), từ khóa, sắp xếp; trang chi tiết hiển thị thư viện ảnh phụ, tùy chọn kích cỡ và đánh giá | HT | `app/Http/Controllers/Client/MenuController.php` (`index`, `show`), `resources/views/client/menu/index.blade.php`, `show.blade.php` |
-| M2-03 | Xây dựng Admin CRUD Danh mục & Món bánh, Tùy chọn kích cỡ (`FoodOption`) | Quản lý thêm/sửa/xóa danh mục, sản phẩm, ảnh sản phẩm (`FoodImage`) và nhóm tùy chọn (kích cỡ/giá cộng thêm) | HT | `app/Http/Controllers/Admin/CategoryController.php`, `FoodController.php`, `resources/views/admin/categories/index.blade.php`, `admin/foods/*` |
-| M2-04 | Hỗ trợ Staff & Admin cập nhật nhanh trạng thái tồn kho món | Route `PATCH /admin/foods/{food}/status` cho phép Staff & Admin chuyển nhanh `available` / `out_of_stock` / `inactive` | HT | `app/Http/Controllers/Admin/FoodController.php` (`index`, `updateStatus`), `resources/views/admin/foods/index.blade.php` |
+| NV2-01 | Xây dựng chức năng Đăng nhập & Đăng xuất | Xác thực email/mật khẩu Bcrypt, kiểm tra tài khoản không bị khóa (`status = active`), tái tạo Session (`regenerate`), điều hướng đúng 3 vai trò (`admin → dashboard`, `staff → kanban`, `customer → home`) | HT | `app/Http/Controllers/Auth/AuthController.php` (`showLogin`, `login`, `logout`), `resources/views/client/auth/login.blade.php` |
+| NV2-02 | Xây dựng chức năng Đăng ký tài khoản kèm CAPTCHA | Sinh mã CAPTCHA lưu Session, kiểm tra email duy nhất (`Rule::unique`), định dạng SĐT, xác nhận mật khẩu, mã hóa `Hash::make()` và tự động đăng nhập sau đăng ký | HT | `app/Http/Controllers/Auth/AuthController.php` (`showRegister`, `register`), `resources/views/client/auth/register.blade.php` |
+| NV2-03 | Xây dựng tầng Phân quyền RBAC 3 vai trò & Bảo mật phiên làm việc | Xây dựng `RoleMiddleware` (`role:admin`, `role:admin,staff`), `EnsureUserIsActive` (đăng xuất tức thì khi tài khoản bị khóa) và `SecurityHeaders` (5 header chuẩn OWASP) | HT | `app/Http/Middleware/RoleMiddleware.php`, `EnsureUserIsActive.php`, `SecurityHeaders.php`, `app/Http/Kernel.php` |
 
 #### 2. Mô tả phần đóng góp có thể kiểm chứng
-- **Một xử lý hoặc quyết định kỹ thuật do tôi thực hiện:** Áp dụng biểu thức giá hiệu lực `COALESCE(sale_price, price)` khi lọc và sắp xếp giá trên thực đơn để khách tìm đúng mức giá thực tế đang giảm; đồng thời chuẩn hóa cột `food_status` (`available`, `out_of_stock`, `inactive`) kết hợp ràng buộc độ dài chuỗi ở `FoodOption` và `newsletter_subscribers` nhằm đồng bộ trạng thái còn hàng giữa bếp (`staff`) và trang đặt bánh.
+- **Một xử lý hoặc quyết định kỹ thuật do tôi thực hiện:** Kết hợp kiểm tra CAPTCHA phía máy chủ trong Session khi đăng ký để chống spam tài khoản tự động; đồng thời viết middleware `EnsureUserIsActive` chạy toàn cục trên nhóm `web` nhằm lập tức hủy phiên (`Auth::logout()`, `invalidate()`, `regenerateToken()`) ngay ở request kế tiếp nếu Admin khóa tài khoản đó, không để phiên cũ tiếp tục thao tác.
 - **Tệp/lớp/hàm hoặc tài liệu liên quan; mã phiên bản hoặc liên kết:**
-  - `app/Models/Category.php`, `app/Models/Food.php`, `app/Models/FoodImage.php`, `app/Models/FoodOption.php`
-  - `app/Http/Controllers/Client/HomeController.php`, `MenuController.php`
-  - `app/Http/Controllers/Admin/CategoryController.php`, `Admin/FoodController.php`
-  - `resources/views/client/home.blade.php`, `menu/index.blade.php`, `menu/show.blade.php`, `resources/views/admin/categories/*`, `admin/foods/*`
-  - Link commit / nhánh GitHub: `[Dán link nhánh feature/phuong-home-menu hoặc commit hash]`
-- **Cách kiểm tra hoặc chạy thử phần việc của tôi:** Chạy `.\vendor\bin\phpunit tests/Feature/Module2MenuAndCatalogTest.php` (100% PASS); truy cập `/`, `/menu`, `/menu/{slug}` và `/admin/foods` bằng tài khoản Staff và Admin để kiểm tra quyền CRUD vs quyền đổi tồn kho.
-- **Phần phối hợp với người khác và ranh giới đóng góp của tôi:** Gửi dữ liệu `food_id`, `selected_options`, `quantity`, `item_note` từ trang Chi tiết bánh sang `CartController` của **Lê Đình Tuấn**; nhận danh sách đánh giá đã duyệt (`visible`) từ **Xuân Hoan** để hiển thị sao trung bình; phối hợp **Duy Đại** phân quyền Staff chỉ đổi trạng thái tồn kho, không tạo/xóa món.
-- **Công việc chưa hoàn thành, khó khăn hoặc lỗi còn tồn tại:** Đã khắc phục lỗi thiếu bảng `newsletter_subscribers` và lỗi z-index modal video bị thanh điều hướng che khuất trong quá trình kiểm thử E2E.
+  - `food-ordering/app/Http/Controllers/Auth/AuthController.php`
+  - `food-ordering/app/Http/Middleware/RoleMiddleware.php`, `EnsureUserIsActive.php`, `SecurityHeaders.php`
+  - `food-ordering/resources/views/client/auth/login.blade.php`, `register.blade.php`
+  - `food-ordering/tests/Feature/Module1AuthProfileAddressTest.php`, `StaffRoleRbacTest.php`, `SecurityHeadersTest.php`
+  - Link commit / nhánh GitHub: `[Cập nhật sau khi push/PR của Đỗ Duy Đại]`
+- **Cách kiểm tra hoặc chạy thử phần việc của tôi:** Chạy `.\vendor\bin\phpunit tests/Feature/Module1AuthProfileAddressTest.php tests/Feature/StaffRoleRbacTest.php tests/Feature/SecurityHeadersTest.php` (100% PASS); thử đăng ký sai CAPTCHA (bị từ chối), đăng nhập tài khoản bị khóa `hoangnam@gmail.com` (bị chặn), và thử truy cập `/admin/dashboard` bằng tài khoản `customer`/`staff` (trả `403`).
+- **Phần phối hợp với người khác và ranh giới đóng góp của tôi:** Dùng bảng `users` do **Đinh Thị Huệ Chi** thiết kế; cung cấp phiên đăng nhập đã xác thực cho phân hệ Khách đã đăng nhập của **Vũ Thị Thu Phương** và **Nguyễn Xuân Hoan**; phối hợp **Đinh Thị Huệ Chi** bảo vệ toàn bộ route `/admin/*`.
+- **Công việc chưa hoàn thành, khó khăn hoặc lỗi còn tồn tại:** Đã hoàn thành toàn bộ luồng xác thực nội bộ; chưa tích hợp đăng nhập mạng xã hội OAuth (Google/Facebook) — ghi nhận vào hướng phát triển tương lai.
 
 #### 3. Tự đánh giá và cam kết
 **Tự đánh giá theo thang giảng viên công bố:** `[Điền điểm]`  
-**Lý do và đề xuất giảng viên xem xét, nếu có:** Hoàn thiện trọn vẹn trải nghiệm giao diện mặt tiền (Storefront) và quản trị thực đơn, dữ liệu hiển thị chính xác.
+**Lý do và đề xuất giảng viên xem xét, nếu có:** Hoàn thành đầy đủ chức năng đăng nhập, đăng ký kèm CAPTCHA, phân quyền RBAC 3 vai trò và bảo mật phiên/HTTP headers, vượt qua 100% test tự động.
 
 *Tôi cam kết thông tin trên phản ánh đúng phần việc của mình; các sản phẩm phối hợp và nội dung sử dụng từ nguồn khác đã được nêu rõ.*  
 **Ngày:** `[dd/mm/yyyy]` &nbsp;&nbsp;&nbsp;&nbsp; **Sinh viên ký và ghi rõ họ tên:** ........................................
@@ -116,101 +115,102 @@
 
 ### BÁO CÁO CÔNG VIỆC CÁ NHÂN — THÀNH VIÊN 3: LÊ ĐÌNH TUẤN
 
-**Họ và tên:** Lê Đình Tuấn &nbsp;&nbsp;&nbsp;&nbsp; **Mã sinh viên:** `[Điền MSV]`  
+**Họ và tên:** Lê Đình Tuấn &nbsp;&nbsp;&nbsp;&nbsp; **Mã sinh viên:** 20230714  
 **Lớp/nhóm:** `[Điền lớp/nhóm]` &nbsp;&nbsp;&nbsp;&nbsp; **Tên đề tài:** Website Đặt Bánh & Quản lý Đơn hàng CRUMBO  
 **Thời gian báo cáo:** Từ `[dd/mm/yyyy]` đến `[dd/mm/yyyy]`
 
 #### 1. Công việc và kết quả
 | Mã nhiệm vụ | Công việc được giao; vai trò của tôi | Sản phẩm/kết quả thực tế | Trạng thái | Minh chứng và vị trí cụ thể |
 | :---: | :--- | :--- | :---: | :--- |
-| M3-01 | Xây dựng Giỏ hàng (`Cart`, `CartItem`) hỗ trợ chọn kích cỡ & ghi chú riêng từng món | Thêm món, cập nhật hàng loạt số lượng/ghi chú, tách dòng khi khác tùy chọn, xóa món/xóa giỏ, chặn ID phi số (`whereNumber`) | HT | `app/Http/Controllers/Client/CartController.php`, `app/Models/Cart.php`, `CartItem.php`, `resources/views/client/cart/index.blade.php` |
-| M3-02 | Xây dựng luồng Đặt bánh an toàn với `DB::transaction()` & Snapshot giá | Tái kiểm tra giờ mở cửa, trạng thái `food_status === 'available'`, xác thực coupon nhập tay, chụp cứng giá món & tùy chọn vào `order_items` + `order_item_options`, tạo `payments` và gửi Email HTML bọc `try-catch` | HT | `app/Http/Controllers/Client/CheckoutController.php` (`create`, `store`, `applyCoupon`, `vnpayGateway`, `vnpayReturn`, `success`) |
-| M3-03 | Xây dựng quản lý Mã giảm giá (`Coupon`) & kiểm soát lượt dùng từng khách (`CouponUsage`) | Admin tạo/bật-tắt/xóa mã giảm giá; kiểm tra hạn dùng, đơn tối thiểu, tổng lượt và giới hạn mỗi tài khoản chỉ dùng 1 lần | HT | `app/Http/Controllers/Admin/CouponController.php`, `app/Models/Coupon.php`, `CouponUsage.php`, `resources/views/admin/coupons/index.blade.php` |
+| NV3-01 | Xây dựng các chức năng dành cho Khách vãng lai (Trang chủ, Thực đơn, Tìm kiếm/Lọc, Chi tiết bánh) | Trang chủ 7 phân khu + form đăng ký nhận tin `newsletter_subscribers`; Thực đơn lọc đa tiêu chí (từ khóa, danh mục, khoảng giá hiệu lực, sắp xếp, phân trang); Chi tiết món `/menu/{slug}` hiển thị ảnh phụ, tùy chọn kích cỡ, đánh giá đã duyệt và trạng thái mở/đóng cửa quán | HT | `app/Http/Controllers/Client/HomeController.php`, `MenuController.php`, `resources/views/client/home.blade.php`, `client/menu/index.blade.php`, `show.blade.php`, `layouts/client.blade.php`, `partials/navigation.blade.php` |
+| NV3-02 | Vẽ toàn bộ sơ đồ Phân tích & Thiết kế hệ thống theo Hướng Đối tượng | Hoàn thiện đủ 9 nhóm sơ đồ chuẩn UML (14 sơ đồ SVG: Activity, Use Case tổng quát & 5 phân rã, Sequence, Class chuẩn hóa, ERD Logic & Vật lý, UI Navigation Map + 7 kịch bản UC + 2 giải thuật giả mã) | HT | `docs/Tong_Hop_So_Do_PTTKHT_CRUMBO.html` |
+| NV3-03 | Phối hợp tích hợp giao diện Responsive, QA hồi quy & Triển khai Hosting HTTPS | Chuẩn hóa responsive Mobile/Tablet/Desktop (`0` tràn ngang), sửa 13 lỗi QA hồi quy (**55/55 PHPUnit — 537 assertions PASS**), đóng gói Docker & triển khai HTTPS live trên Railway | HT | `public/css/crumbo.css`, `Dockerfile`, `docker/start.sh`, `tests/Feature/BugFixesRegressionTest.php`, commits `ef1e182`, `43fda0d` |
 
 #### 2. Mô tả phần đóng góp có thể kiểm chứng
-- **Một xử lý hoặc quyết định kỹ thuật do tôi thực hiện:** Thiết kế toàn bộ quá trình tạo đơn hàng trong `CheckoutController::store()` nằm gọn trong `DB::transaction()` kết hợp **Snapshot Pattern** (sao chép tên món, giá hiệu lực, tên nhóm tùy chọn và giá cộng thêm sang `order_items` & `order_item_options`) để mọi thay đổi giá sau này của Admin không bao giờ làm sai lệch hóa đơn lịch sử. Ngoài ra, Server tự tính lại toàn bộ `subtotal`, `shipping_fee`, `discount_amount`, `total_amount` và xác thực lại mã giảm giá nhập trực tiếp + tình trạng `available` của từng món trước khi ghi CSDL.
+- **Một xử lý hoặc quyết định kỹ thuật do tôi thực hiện:** Sử dụng biểu thức SQL `COALESCE(sale_price, price)` trong `MenuController::index()` để bộ lọc khoảng giá và sắp xếp giá luôn phản ánh đúng giá bán thực tế đang khuyến mãi; đồng thời đồng bộ hóa hoàn toàn 9 nhóm sơ đồ UML trong `Tong_Hop_So_Do_PTTKHT_CRUMBO.html` khớp 1-1 với 18 bảng CSDL và luồng Controller thực tế, cũng như cấu hình `TrustProxies` + `URL::forceScheme('https')` + Docker để ứng dụng chạy HTTPS ổn định trên Railway.
 - **Tệp/lớp/hàm hoặc tài liệu liên quan; mã phiên bản hoặc liên kết:**
-  - `app/Models/Cart.php`, `CartItem.php`, `Coupon.php`, `CouponUsage.php`, `OrderItemOption.php`
-  - `app/Http/Controllers/Client/CartController.php`, `CheckoutController.php`
-  - `app/Http/Controllers/Admin/CouponController.php`
-  - `resources/views/client/cart/index.blade.php`, `checkout/create.blade.php`, `orders/success.blade.php`, `orders/vnpay.blade.php`, `admin/coupons/index.blade.php`
-  - Link commit / nhánh GitHub: `[Dán link nhánh feature/tuan-cart-checkout hoặc commit hash]`
-- **Cách kiểm tra hoặc chạy thử phần việc của tôi:** Chạy `.\vendor\bin\phpunit tests/Feature/Module3CartCouponCheckoutTest.php tests/Feature/BugFixesRegressionTest.php` (100% PASS); thử đặt đơn COD và VNPay/MoMo, thử nhập mã giảm giá sai/hết hạn/đã dùng hoặc món vừa đổi sang `out_of_stock` để kiểm chứng hệ thống từ chối an toàn.
-- **Phần phối hợp với người khác và ranh giới đóng góp của tôi:** Nhận Sổ địa chỉ từ **Duy Đại**, nhận món/tùy chọn từ **Thu Phương**, đọc cấu hình giờ mở cửa & phí giao hàng từ **Xuân Hoan**, và bàn giao đơn mới tạo sang luồng theo dõi 7 trạng thái/Kanban của **Đinh Chi**.
-- **Công việc chưa hoàn thành, khó khăn hoặc lỗi còn tồn tại:** Đã xử lý triệt để lỗi không tái kiểm tra tồn kho và lỗi bỏ qua mã coupon nhập tay chưa bấm áp dụng trong đợt QA hồi quy.
+  - `food-ordering/app/Http/Controllers/Client/HomeController.php`, `MenuController.php`
+  - `food-ordering/resources/views/client/home.blade.php`, `menu/index.blade.php`, `menu/show.blade.php`, `public/css/crumbo.css`
+  - `docs/Tong_Hop_So_Do_PTTKHT_CRUMBO.html`, `docs/Huong_Dan_GitHub_Va_Deploy_HTTPS.md`
+  - `food-ordering/Dockerfile`, `docker/start.sh`, `tests/Feature/Module2MenuAndCatalogTest.php`, `BugFixesRegressionTest.php`
+  - Minh chứng GitHub: Tài khoản **`@ledinhtuan27052005-sudo`** — commits `ef1e182`, `43fda0d` trên nhánh `main` (đã bật bảo vệ `Protect main`).
+- **Cách kiểm tra hoặc chạy thử phần việc của tôi:** Mở trực tiếp https://crumbo-web-production.up.railway.app trên máy tính và điện thoại để kiểm tra Trang chủ, Thực đơn, Tìm kiếm/Lọc giá, Chi tiết bánh; mở file `docs/Tong_Hop_So_Do_PTTKHT_CRUMBO.html` để xem đủ 9 nhóm sơ đồ; chạy `.\vendor\bin\phpunit` đạt **55/55 tests (537 assertions) PASS**.
+- **Phần phối hợp với người khác và ranh giới đóng góp của tôi:** Đọc danh mục, món bánh và cấu hình giờ mở cửa từ phần CSDL/Admin của **Đinh Thị Huệ Chi**; chuyển dữ liệu chọn món/kích cỡ/ghi chú sang Giỏ hàng của **Vũ Thị Thu Phương**; hiển thị điểm sao & nhận xét từ phần Đánh giá của **Nguyễn Xuân Hoan**; kiểm duyệt PR và tích hợp toàn dự án.
+- **Công việc chưa hoàn thành, khó khăn hoặc lỗi còn tồn tại:** Đã xử lý xong lỗi tràn ngang trên màn hình mobile `375px`, lỗi z-index video modal và lỗi tạo thư mục `storage/framework/*` trong Docker.
 
 #### 3. Tự đánh giá và cam kết
 **Tự đánh giá theo thang giảng viên công bố:** `[Điền điểm]`  
-**Lý do và đề xuất giảng viên xem xét, nếu có:** Xử lý trọn vẹn nghiệp vụ lõi phức tạp nhất của hệ thống (Transaction + Snapshot + Coupon), vượt qua 100% ca kiểm thử tự động.
+**Lý do và đề xuất giảng viên xem xét, nếu có:** Hoàn thành trọn vẹn phân hệ Khách vãng lai, toàn bộ 9 nhóm sơ đồ PTTKHT chuẩn hóa, tối ưu Responsive, kiểm thử hồi quy và triển khai HTTPS live thành công.
 
 *Tôi cam kết thông tin trên phản ánh đúng phần việc của mình; các sản phẩm phối hợp và nội dung sử dụng từ nguồn khác đã được nêu rõ.*  
 **Ngày:** `[dd/mm/yyyy]` &nbsp;&nbsp;&nbsp;&nbsp; **Sinh viên ký và ghi rõ họ tên:** ........................................
 
 ---
 
-### BÁO CÁO CÔNG VIỆC CÁ NHÂN — THÀNH VIÊN 4: ĐINH CHI
+### BÁO CÁO CÔNG VIỆC CÁ NHÂN — THÀNH VIÊN 4: VŨ THỊ THU PHƯƠNG
 
-**Họ và tên:** Đinh Chi &nbsp;&nbsp;&nbsp;&nbsp; **Mã sinh viên:** `[Điền MSV]`  
+**Họ và tên:** Vũ Thị Thu Phương &nbsp;&nbsp;&nbsp;&nbsp; **Mã sinh viên:** 20230550  
 **Lớp/nhóm:** `[Điền lớp/nhóm]` &nbsp;&nbsp;&nbsp;&nbsp; **Tên đề tài:** Website Đặt Bánh & Quản lý Đơn hàng CRUMBO  
 **Thời gian báo cáo:** Từ `[dd/mm/yyyy]` đến `[dd/mm/yyyy]`
 
 #### 1. Công việc và kết quả
 | Mã nhiệm vụ | Công việc được giao; vai trò của tôi | Sản phẩm/kết quả thực tế | Trạng thái | Minh chứng và vị trí cụ thể |
 | :---: | :--- | :--- | :---: | :--- |
-| M4-01 | Xây dựng trang Lịch sử & Theo dõi tiến trình 7 bước của Khách hàng (`/my-orders`) | Lọc đơn theo trạng thái, tìm theo mã đơn, hiển thị thanh tiến trình 7 bước, chi tiết món/tùy chọn và nhật ký `order_status_history`; chống xem chéo IDOR | HT | `app/Http/Controllers/Client/OrderController.php` (`index`, `show`), `resources/views/client/orders/index.blade.php`, `show.blade.php` |
-| M4-02 | Xây dựng nghiệp vụ Khách hủy đơn có điều kiện & hoàn lượt mã giảm giá | Chỉ cho phép khách hủy khi `pending`, bắt buộc lý do, tự động giảm `coupons.used_count`, xóa `coupon_usages` và chuyển `refund_pending` nếu đã `paid` | HT | `app/Http/Controllers/Client/OrderController.php` (`cancel`), `app/Models/Order.php` (`canCustomerCancel()`) |
-| M4-03 | Xây dựng Bảng Kanban 4 cột & điều phối 7 trạng thái cho Staff & Admin | Hiển thị 4 cột Kanban trực quan, chặn đi lùi trạng thái hoặc sửa đơn `completed`/`cancelled`, cửa hàng hủy đơn có lý do + hoàn mã + ghi lịch sử | HT | `app/Http/Controllers/Admin/OrderController.php` (`kanban`, `index`, `show`, `updateStatus`), `resources/views/admin/orders/*` |
-| M4-04 | Xây dựng trang In hóa đơn bếp/giao hàng động theo cấu hình tiệm | Trang in khổ nhiệt rõ ràng mã đơn, ghi chú món, tùy chọn, thông tin tiệm đồng bộ từ `store_settings` | HT | `app/Http/Controllers/Admin/OrderController.php` (`invoice`), `resources/views/admin/orders/invoice.blade.php` |
+| NV4-01 | Chức năng 1: Quản lý Hồ sơ cá nhân & Đổi mật khẩu | Khách cập nhật họ tên, SĐT; đổi mật khẩu bắt buộc xác nhận đúng mật khẩu hiện tại, thông báo qua Flash Session | HT | `app/Http/Controllers/Client/ProfileController.php`, `resources/views/client/profile/edit.blade.php` |
+| NV4-02 | Chức năng 2: Quản lý Sổ địa chỉ nhận bánh | Thêm, xóa nhiều địa chỉ giao hàng và đặt 1 địa chỉ mặc định (`is_default = 1`) tự động nạp sang trang đặt bánh | HT | `app/Http/Controllers/Client/AddressController.php`, `app/Models/Address.php`, `resources/views/client/profile/edit.blade.php` |
+| NV4-03 | Chức năng 3: Giỏ hàng & Ghi chú chế biến riêng từng món | Thêm/sửa số lượng/cập nhật ghi chú riêng từng món, tách dòng theo tùy chọn kích cỡ, xóa món/xóa giỏ, tự đồng bộ giá & chặn ID phi số (`whereNumber`) | HT | `app/Http/Controllers/Client/CartController.php`, `app/Models/Cart.php`, `CartItem.php`, `resources/views/client/cart/index.blade.php` |
+| NV4-04 | Chức năng 4: Đặt hàng an toàn (`DB::transaction`), Áp mã giảm giá & Tính phí giao hàng | Kiểm tra giờ mở cửa & trạng thái `available` của từng món, kiểm tra mã giảm giá (`Coupon`, `CouponUsage`), tính tiền phía Server, chụp cứng giá vào `order_items` & `order_item_options` trong `DB::transaction()` | HT | `app/Http/Controllers/Client/CheckoutController.php` (`create`, `applyCoupon`, `removeCoupon`, `store`), `resources/views/client/checkout/create.blade.php` |
 
 #### 2. Mô tả phần đóng góp có thể kiểm chứng
-- **Một xử lý hoặc quyết định kỹ thuật do tôi thực hiện:** Cài đặt máy trạng thái 7 bước có xếp hạng (`pending → confirmed → preparing → ready_to_ship → shipping → completed` và nhánh `cancelled`) trong `Admin\OrderController::updateStatus()` đảm bảo chỉ tiến lên (`$targetRank > $currentRank`), tuyệt đối không cho lùi trạng thái hay mở lại đơn đã kết thúc. Khi hủy đơn (cả từ phía khách lẫn Staff/Admin), toàn bộ thao tác đổi trạng thái, chuyển `payment_status` sang `refund_pending` (nếu đã `paid`), giảm `used_count` và xóa `coupon_usages` đều bọc trong `DB::transaction()`.
+- **Một xử lý hoặc quyết định kỹ thuật do tôi thực hiện:** Cài đặt toàn bộ quy trình đặt hàng trong `CheckoutController::store()` bằng `DB::transaction()` kết hợp **Snapshot Pattern** (chụp cứng tên bánh, đơn giá hiệu lực và tùy chọn kích cỡ sang `order_items`/`order_item_options`) để mọi thay đổi giá sau này không ảnh hưởng hóa đơn lịch sử; đồng thời bắt buộc tái kiểm tra tồn kho (`food_status === 'available'`), giờ mở cửa quán và xác thực mã giảm giá nhập trực tiếp (chặn 1 khách dùng trùng qua bảng `coupon_usages`) ở phía Server.
 - **Tệp/lớp/hàm hoặc tài liệu liên quan; mã phiên bản hoặc liên kết:**
-  - `app/Models/Order.php`, `OrderItem.php`, `OrderStatusHistory.php`
-  - `app/Http/Controllers/Client/OrderController.php`, `app/Http/Controllers/Admin/OrderController.php`
-  - `resources/views/client/orders/index.blade.php`, `show.blade.php`, `resources/views/admin/orders/kanban.blade.php`, `index.blade.php`, `show.blade.php`, `invoice.blade.php`
-  - Link commit / nhánh GitHub: `[Dán link nhánh feature/chi-orders-kanban hoặc commit hash]`
-- **Cách kiểm tra hoặc chạy thử phần việc của tôi:** Chạy `.\vendor\bin\phpunit tests/Feature/Module4And5OrdersVnpayRefundTest.php tests/Feature/StaffRoleRbacTest.php` (100% PASS); đăng nhập bằng `staff@crumbo.vn` vào `/admin/orders/kanban` để kéo/chuyển trạng thái và in hóa đơn, đồng thời kiểm chứng khách 2 không thể xem/hủy đơn của khách 1.
-- **Phần phối hợp với người khác và ranh giới đóng góp của tôi:** Nhận đơn mới từ **Lê Đình Tuấn**; khi đơn hủy đã `paid` tự động đẩy sang trạng thái `refund_pending` cho luồng đối soát hoàn tiền của **Xuân Hoan**; khi đơn đạt `completed` tự động mở khóa khung đánh giá của **Xuân Hoan**; đồng bộ tiêu đề hóa đơn từ `store_settings` của **Xuân Hoan**.
-- **Công việc chưa hoàn thành, khó khăn hoặc lỗi còn tồn tại:** Đã sửa triệt để lỗi chưa xóa `coupon_usages` khi cửa hàng hủy đơn và đồng bộ địa chỉ/hotline hóa đơn theo `store_settings`.
+  - `food-ordering/app/Http/Controllers/Client/ProfileController.php`, `AddressController.php`, `CartController.php`, `CheckoutController.php`
+  - `food-ordering/resources/views/client/profile/edit.blade.php`, `cart/index.blade.php`, `checkout/create.blade.php`
+  - `food-ordering/tests/Feature/Module1AuthProfileAddressTest.php`, `Module3CartCouponCheckoutTest.php`
+  - Link commit / nhánh GitHub: `[Cập nhật sau khi push/PR của Vũ Thị Thu Phương]`
+- **Cách kiểm tra hoặc chạy thử phần việc của tôi:** Chạy `.\vendor\bin\phpunit tests/Feature/Module3CartCouponCheckoutTest.php tests/Feature/Module1AuthProfileAddressTest.php` (100% PASS); đăng nhập `minhanh@gmail.com` để thử sửa hồ sơ, thêm địa chỉ mặc định, thêm bánh kèm ghi chú vào giỏ, áp mã `CRUMBO20` và đặt đơn.
+- **Phần phối hợp với người khác và ranh giới đóng góp của tôi:** Nhận món bánh/tùy chọn từ trang Thực đơn của **Lê Đình Tuấn**; đọc dữ liệu mã giảm giá & cấu hình phí ship/giờ mở cửa từ phần Admin/CSDL của **Đinh Thị Huệ Chi**; bàn giao đơn vừa tạo sang bước thanh toán trực tuyến, trang thành công và theo dõi đơn hàng của **Nguyễn Xuân Hoan**.
+- **Công việc chưa hoàn thành, khó khăn hoặc lỗi còn tồn tại:** Đã xử lý triệt để trường hợp khách nhập tay mã giảm giá chưa bấm "Áp dụng" và trường hợp món chuyển sang hết hàng ngay trước lúc bấm đặt đơn.
 
 #### 3. Tự đánh giá và cam kết
 **Tự đánh giá theo thang giảng viên công bố:** `[Điền điểm]`  
-**Lý do và đề xuất giảng viên xem xét, nếu có:** Hoàn thành trọn vẹn quy trình vận hành xuyên suốt 7 trạng thái và bảng Kanban bếp cho cả Staff lẫn Admin.
+**Lý do và đề xuất giảng viên xem xét, nếu có:** Hoàn thành trọn vẹn nhóm chức năng 1–4 phía khách hàng đã đăng nhập, đảm bảo tính toàn vẹn giao dịch đặt hàng và vượt qua 100% ca kiểm thử tự động.
 
 *Tôi cam kết thông tin trên phản ánh đúng phần việc của mình; các sản phẩm phối hợp và nội dung sử dụng từ nguồn khác đã được nêu rõ.*  
 **Ngày:** `[dd/mm/yyyy]` &nbsp;&nbsp;&nbsp;&nbsp; **Sinh viên ký và ghi rõ họ tên:** ........................................
 
 ---
 
-### BÁO CÁO CÔNG VIỆC CÁ NHÂN — THÀNH VIÊN 5: XUÂN HOAN
+### BÁO CÁO CÔNG VIỆC CÁ NHÂN — THÀNH VIÊN 5: NGUYỄN XUÂN HOAN
 
-**Họ và tên:** Xuân Hoan &nbsp;&nbsp;&nbsp;&nbsp; **Mã sinh viên:** `[Điền MSV]`  
+**Họ và tên:** Nguyễn Xuân Hoan &nbsp;&nbsp;&nbsp;&nbsp; **Mã sinh viên:** 20230271  
 **Lớp/nhóm:** `[Điền lớp/nhóm]` &nbsp;&nbsp;&nbsp;&nbsp; **Tên đề tài:** Website Đặt Bánh & Quản lý Đơn hàng CRUMBO  
 **Thời gian báo cáo:** Từ `[dd/mm/yyyy]` đến `[dd/mm/yyyy]`
 
 #### 1. Công việc và kết quả
 | Mã nhiệm vụ | Công việc được giao; vai trò của tôi | Sản phẩm/kết quả thực tế | Trạng thái | Minh chứng và vị trí cụ thể |
 | :---: | :--- | :--- | :---: | :--- |
-| M5-01 | Xây dựng Đối soát thanh toán & Xác nhận hoàn tiền (độc quyền Admin) | Admin xác nhận thu tiền COD (`unpaid → paid` khi đơn chưa hủy) hoặc xác nhận đã hoàn tiền (`refund_pending → refunded`), lưu `refund_note ≤ 255` & ghi `OrderStatusHistory`; chặn Staff `403` | HT | `app/Http/Controllers/Admin/PaymentController.php` (`confirmRefund`), `app/Models/Payment.php` |
-| M6-01 | Xây dựng Đánh giá sản phẩm 1–5 sao & Kiểm duyệt đánh giá | Khách chỉ đánh giá khi đơn `completed` và `food_id` thực sự thuộc đơn đó; Admin ẩn/hiện (`visible`/`hidden`) hoặc xóa nhận xét | HT | `app/Http/Controllers/Client/ReviewController.php`, `Admin/ReviewController.php`, `app/Models/Review.php` |
-| M6-02 | Xây dựng Cấu hình quán (`store_settings`), Dashboard thống kê & Xuất CSV an toàn | Quản lý giờ mở/đóng cửa, tạm nghỉ nhận đơn, phí giao hàng, địa chỉ/hotline; Dashboard lọc theo ngày, thống kê doanh thu và xuất CSV chống Formula Injection | HT | `app/Http/Controllers/Admin/SettingController.php`, `DashboardController.php`, `app/Models/StoreSetting.php`, `resources/views/admin/dashboard.blade.php`, `settings.blade.php` |
-| M6-03 | Tích hợp kiểm thử hồi quy toàn hệ thống & Đóng gói triển khai HTTPS | Xây dựng bộ kiểm thử hồi quy 13 nhóm lỗi QA (`50/50 tests — 511 assertions PASS`), cấu hình `TrustProxies`, ép HTTPS production và `Dockerfile`/`start.sh` | HT | `tests/Feature/BugFixesRegressionTest.php`, `Module6ReviewsDashboardSettingsTest.php`, `Dockerfile`, `docker/start.sh`, `AppServiceProvider.php` |
+| NV5-01 | Chức năng 5: Thanh toán COD & trực tuyến VNPay / MoMo | Xử lý phương thức COD (`unpaid`), cổng thanh toán trực tuyến VNPay/MoMo, cập nhật bản ghi bảng `payments` và trạng thái `payment_status = 'paid'` | HT | `app/Http/Controllers/Client/CheckoutController.php` (`vnpayGateway`, `vnpayReturn`), `resources/views/client/orders/vnpay.blade.php` |
+| NV5-02 | Chức năng 6: Trang Đặt hàng thành công & Gửi Email xác nhận đơn hàng | Hiển thị mã đơn (`order_code`), chi tiết thanh toán; gửi Email HTML xác nhận đơn bọc `try-catch` chống sập giao dịch khi lỗi SMTP | HT | `app/Http/Controllers/Client/CheckoutController.php` (`success`), `app/Mail/OrderPlacedMail.php`, `resources/views/client/orders/success.blade.php` |
+| NV5-03 | Chức năng 7: Lịch sử & Theo dõi tiến trình 7 trạng thái đơn hàng | Lọc đơn theo trạng thái, tìm theo mã đơn, hiển thị thanh tiến trình 7 bước & nhật ký `order_status_history`, chặn xem chéo đơn người khác (chống IDOR `403`) | HT | `app/Http/Controllers/Client/OrderController.php` (`index`, `show`), `resources/views/client/orders/index.blade.php`, `show.blade.php` |
+| NV5-04 | Chức năng 8: Hủy đơn hàng hợp lệ theo điều kiện | Chỉ cho khách hủy khi đơn đang `pending` (`Order::canCustomerCancel()`), bắt buộc lý do, tự động hoàn `coupons.used_count`, xóa `coupon_usages` và chuyển `refund_pending` nếu đã thanh toán | HT | `app/Http/Controllers/Client/OrderController.php` (`cancel`), `app/Models/Order.php` |
+| NV5-05 | Chức năng 9: Đánh giá 1–5 sao & nhận xét món bánh | Chỉ mở đánh giá khi đơn đạt `completed`, ràng buộc `food_id` thực sự nằm trong `order_items` của đơn và mỗi món chỉ đánh giá 1 lần trên 1 đơn | HT | `app/Http/Controllers/Client/ReviewController.php` (`store`), `app/Models/Review.php`, `resources/views/client/orders/show.blade.php` |
 
 #### 2. Mô tả phần đóng góp có thể kiểm chứng
-- **Một xử lý hoặc quyết định kỹ thuật do tôi thực hiện:** Cài đặt hàm làm sạch ô xuất CSV chống **CSV Formula Injection** (chặn các ký tự đầu dòng `=`, `+`, `-`, `@`, tab/CR bằng tiền tố an toàn) trong `DashboardController`; ràng buộc ở `Client\ReviewController::store()` kiểm tra `OrderItem::where('order_id', $order->id)->where('food_id', $foodId)->exists()` nhằm chống giả mạo đánh giá món không mua; đồng thời cấu hình `TrustProxies` + `URL::forceScheme('https')` + `Dockerfile` để ứng dụng sẵn sàng chạy HTTPS trên môi trường Hosting.
+- **Một xử lý hoặc quyết định kỹ thuật do tôi thực hiện:** Ràng buộc bảo mật chống IDOR (`$order->user_id === Auth::id()`) trên toàn bộ hành động xem chi tiết, hủy đơn, thanh toán và đánh giá; khi khách hủy đơn `pending`, bọc toàn bộ thao tác đổi trạng thái, hoàn lượt mã giảm giá (`used_count`, xóa `coupon_usages`) và chuyển `payment_status` sang `refund_pending` (nếu đã `paid`) trong `DB::transaction()`. Đồng thời ở `Client\ReviewController::store()` kiểm tra `OrderItem::where('order_id', $order->id)->where('food_id', $foodId)->exists()` nhằm chống giả mạo đánh giá món không thuộc đơn.
 - **Tệp/lớp/hàm hoặc tài liệu liên quan; mã phiên bản hoặc liên kết:**
-  - `app/Models/Payment.php`, `Review.php`, `StoreSetting.php`
-  - `app/Http/Controllers/Admin/PaymentController.php`, `ReviewController.php`, `SettingController.php`, `DashboardController.php`
-  - `app/Http/Controllers/Client/ReviewController.php`, `app/Providers/AppServiceProvider.php`, `Dockerfile`, `docker/start.sh`
-  - `tests/Feature/Module6ReviewsDashboardSettingsTest.php`, `BugFixesRegressionTest.php`
-  - Link commit / nhánh GitHub: `[Dán link nhánh feature/hoan-payment-dashboard hoặc commit hash]`
-- **Cách kiểm tra hoặc chạy thử phần việc của tôi:** Chạy `.\vendor\bin\phpunit` toàn dự án đạt **50/50 tests (511 assertions) PASS**; truy cập `/admin/dashboard` (lọc ngày & xuất CSV), `/admin/settings`, `/admin/reviews` bằng tài khoản Admin và thử truy cập bằng Staff để xác nhận trả `403 Forbidden`.
-- **Phần phối hợp với người khác và ranh giới đóng góp của tôi:** Cung cấp cấu hình `store_settings` cho Checkout (**Lê Đình Tuấn**) và In hóa đơn (**Đinh Chi**); tiếp nhận đơn `refund_pending` từ **Đinh Chi** để đối soát hoàn tiền; cung cấp đánh giá `visible` hiển thị tại trang Chi tiết bánh của **Thu Phương**; tổng hợp kiểm thử toàn hệ thống với cả 4 thành viên.
-- **Công việc chưa hoàn thành, khó khăn hoặc lỗi còn tồn tại:** Đã xử lý xong toàn bộ lỗi QA và nâng cấp cấu hình triển khai; cần hoàn tất thao tác gắn biến môi trường DB trên Hosting thực tế sau khi đẩy mã nguồn lên GitHub.
+  - `food-ordering/app/Http/Controllers/Client/OrderController.php`, `ReviewController.php`
+  - `food-ordering/app/Http/Controllers/Client/CheckoutController.php` (`vnpayGateway`, `vnpayReturn`, `success`), `app/Mail/OrderPlacedMail.php`
+  - `food-ordering/resources/views/client/orders/vnpay.blade.php`, `success.blade.php`, `index.blade.php`, `show.blade.php`
+  - `food-ordering/tests/Feature/Module4And5OrdersVnpayRefundTest.php`, `Module6ReviewsDashboardSettingsTest.php`
+  - Link commit / nhánh GitHub: `[Cập nhật sau khi push/PR của Nguyễn Xuân Hoan]`
+- **Cách kiểm tra hoặc chạy thử phần việc của tôi:** Chạy `.\vendor\bin\phpunit tests/Feature/Module4And5OrdersVnpayRefundTest.php tests/Feature/Module6ReviewsDashboardSettingsTest.php` (100% PASS); đăng nhập `baongoc@gmail.com` thử truy cập URL đơn hàng của `minhanh@gmail.com` để xác nhận bị chặn `403`; thử hủy đơn `pending` đã thanh toán để xác nhận chuyển sang `refund_pending` và hoàn lượt mã giảm giá.
+- **Phần phối hợp với người khác và ranh giới đóng góp của tôi:** Tiếp nhận đơn hàng mới tạo từ bước Checkout của **Vũ Thị Thu Phương**; gửi đơn hủy đã thanh toán (`refund_pending`) sang màn hình đối soát hoàn tiền của **Đinh Thị Huệ Chi**; đồng bộ đánh giá đã duyệt hiển thị lên trang Chi tiết món của **Lê Đình Tuấn**.
+- **Công việc chưa hoàn thành, khó khăn hoặc lỗi còn tồn tại:** Đã xử lý đầy đủ nghiệp vụ sau đặt hàng và bảo mật chống IDOR; cổng thanh toán VNPay/MoMo đang ở mức luồng tích hợp thử nghiệm nội bộ, sẵn sàng nối API Sandbox chính thức ở giai đoạn mở rộng.
 
 #### 3. Tự đánh giá và cam kết
 **Tự đánh giá theo thang giảng viên công bố:** `[Điền điểm]`  
-**Lý do và đề xuất giảng viên xem xét, nếu có:** Hoàn thành trọn vẹn 2 mô-đun đối soát/quản trị, kiểm thử tự động toàn hệ thống và chuẩn hóa gói triển khai HTTPS.
+**Lý do và đề xuất giảng viên xem xét, nếu có:** Hoàn thành trọn vẹn nhóm chức năng 5–9 phía khách hàng đã đăng nhập (thanh toán, xác nhận đơn, theo dõi 7 bước, hủy đơn hoàn mã và đánh giá sao), vượt qua 100% kiểm thử tự động.
 
 *Tôi cam kết thông tin trên phản ánh đúng phần việc của mình; các sản phẩm phối hợp và nội dung sử dụng từ nguồn khác đã được nêu rõ.*  
 **Ngày:** `[dd/mm/yyyy]` &nbsp;&nbsp;&nbsp;&nbsp; **Sinh viên ký và ghi rõ họ tên:** ........................................
