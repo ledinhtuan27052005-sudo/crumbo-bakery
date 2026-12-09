@@ -32,8 +32,13 @@ RUN composer install --no-dev --optimize-autoloader --no-interaction --no-script
 # Sao chép toàn bộ mã nguồn dự án
 COPY . .
 
-# Cấp quyền ghi cho storage và bootstrap/cache
-RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache \
+# Tạo thư mục cache/session/view/log và cấp quyền ghi cho storage và bootstrap/cache
+RUN mkdir -p /var/www/html/storage/framework/cache/data \
+        /var/www/html/storage/framework/sessions \
+        /var/www/html/storage/framework/views \
+        /var/www/html/storage/logs \
+        /var/www/html/bootstrap/cache \
+    && chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache \
     && chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache \
     && chmod +x /var/www/html/docker/start.sh
 
