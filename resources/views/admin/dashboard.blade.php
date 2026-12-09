@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Admin Bento Dashboard & Thống Kê Doanh Thu — CRUMBO')
+@section('title', 'Tổng Quan & Thống Kê Doanh Thu — CRUMBO Quản Trị')
 
 @section('content')
 @if(session('error'))
@@ -44,14 +44,14 @@
             <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
                 <div>
                     <span class="badge rounded-pill mb-2 text-wrap text-start lh-sm" style="background:rgba(255,227,71,0.2);color:#ffe347;font-weight:800;">
-                        <i class="bi bi-stars me-1"></i> BÁO CÁO TÀI CHÍNH THỰC THU (COMPLETED)
+                        <i class="bi bi-stars me-1"></i> BÁO CÁO TÀI CHÍNH THỰC THU (ĐƠN HOÀN THÀNH)
                     </span>
                     <div class="crumbo-display bento-revenue-value" style="font-size:2.4rem;line-height:1.05;color:#ffffff !important;">
                         {{ number_format($totalRevenue ?? 0, 0, ',', '.') }} đ
                     </div>
                     <div class="small text-warning mt-1 fw-semibold">
                         <i class="bi bi-graph-up-arrow me-1"></i>
-                        {{ $completedOrdersCount ?? 0 }} đơn hoàn thành • Đã trừ chiết khấu Coupon
+                        {{ $completedOrdersCount ?? 0 }} đơn hoàn thành • Đã trừ chiết khấu mã giảm giá
                         @if(!empty($fromDate) || !empty($toDate))
                             ({{ $fromDate ? \Carbon\Carbon::parse($fromDate)->format('d/m/Y') : '...' }} – {{ $toDate ? \Carbon\Carbon::parse($toDate)->format('d/m/Y') : '...' }})
                         @endif
@@ -98,14 +98,14 @@
                                     <i class="bi bi-arrow-repeat me-1"></i> Xác nhận hoàn đơn {{ $pendingRefundOrders->first()->order_code }}
                                 </a>
                                 <a href="{{ url('/admin/orders/kanban') }}" class="btn btn-sm btn-outline-dark rounded-pill px-3 fw-bold">
-                                    Mở Kanban 4 cột
+                                    Mở bảng điều phối 4 cột
                                 </a>
                             </div>
                         @else
                             <p class="small mb-2 opacity-75">Toàn bộ giao dịch thanh toán đã được đối soát hoàn tất. Không có đơn chờ hoàn tiền.</p>
                             <div class="d-flex flex-wrap gap-2">
                                 <a href="{{ url('/admin/orders/kanban') }}" class="btn btn-sm btn-dark rounded-pill px-3 fw-bold">
-                                    Mở Kanban 4 cột
+                                    Mở bảng điều phối 4 cột
                                 </a>
                             </div>
                         @endif
@@ -153,7 +153,7 @@
         <div class="bento-dash-card bento-theme-white">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <div>
-                    <span class="badge rounded-pill px-2 py-1 mb-1" style="background:#fbf5ee;color:#c9733b;font-weight:800;">BEST SELLERS</span>
+                    <span class="badge rounded-pill px-2 py-1 mb-1" style="background:#fbf5ee;color:#c9733b;font-weight:800;">BÁN CHẠY NHẤT</span>
                     <h4 class="crumbo-display fs-5 mb-0">TOP 5 BÁNH BÁN CHẠY</h4>
                 </div>
                 <a href="{{ url('/admin/foods') }}" class="btn-crumbo-outline py-1 px-3">Kho bánh</a>
@@ -170,7 +170,7 @@
                         </div>
                         <div>
                             <div class="fw-bold small">{{ \Illuminate\Support\Str::limit($f->name, 26) }}</div>
-                            <div class="text-muted" style="font-size:0.72rem;">{{ $f->category->name ?? 'Artisan Cake' }}</div>
+                            <div class="text-muted" style="font-size:0.72rem;">{{ $f->category->name ?? 'Bánh ngọt thủ công' }}</div>
                         </div>
                     </div>
                     <div class="text-end">
@@ -192,12 +192,12 @@
         <div class="bento-dash-card bento-theme-white">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                 <div>
-                    <span class="badge rounded-pill px-2 py-1 mb-1" style="background:#ffe347;color:#26140c;font-weight:800;">REAL-TIME ORDERS</span>
+                    <span class="badge rounded-pill px-2 py-1 mb-1" style="background:#ffe347;color:#26140c;font-weight:800;">ĐƠN HÀNG TRỰC TIẾP</span>
                     <h4 class="crumbo-display fs-5 mb-0">ĐƠN ĐẶT BÁNH MỚI NHẤT (7 BƯỚC)</h4>
                 </div>
                 <div class="d-flex gap-2">
                     <a href="{{ url('/admin/orders/kanban') }}" class="btn-crumbo-outline py-1 px-3">
-                        <i class="bi bi-kanban"></i> Bảng Kanban
+                        <i class="bi bi-kanban"></i> Bảng điều phối
                     </a>
                     <a href="{{ url('/admin/orders') }}" class="btn-crumbo-outline py-1 px-3" style="background:#26140c;color:#fff;">
                         Tất cả đơn
@@ -219,6 +219,7 @@
                         </tr>
                     </thead>
                     <tbody>
+                        @php $dashOrderStatusLabels = config('food_ordering.order_statuses', []); @endphp
                         @forelse($orders as $o)
                             <tr>
                                 <td class="px-1 fw-bold text-nowrap" style="font-size:0.74rem;">#{{ $loop->iteration }}</td>
@@ -231,7 +232,7 @@
                                     <span class="badge rounded-pill bg-light text-dark border" style="font-size:0.66rem;">{{ strtoupper($o->payment_method) }}</span>
                                 </td>
                                 <td class="px-1 text-nowrap">
-                                    <span class="badge rounded-pill bg-warning text-dark fw-bold" style="font-size:0.66rem;">{{ $o->order_status }}</span>
+                                    <span class="badge rounded-pill {{ $o->order_status === 'completed' ? 'bg-success text-white' : ($o->order_status === 'cancelled' ? 'bg-danger text-white' : 'bg-warning text-dark') }} fw-bold" style="font-size:0.66rem;">{{ $dashOrderStatusLabels[$o->order_status] ?? $o->order_status }}</span>
                                 </td>
                                 <td class="px-1 text-end fw-bold text-nowrap" style="color:#c9733b;font-size:0.75rem;">
                                     {{ number_format($o->total_amount, 0, ',', '.') }} đ

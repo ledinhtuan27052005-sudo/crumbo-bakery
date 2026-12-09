@@ -1,6 +1,6 @@
 @extends('layouts.client')
 
-@section('title', 'Đặt Bánh Thành Công — CRUMBO Patisserie')
+@section('title', 'Đặt Bánh Thành Công — Tiệm Bánh CRUMBO')
 
 @section('content')
 <div class="row justify-content-center py-4">

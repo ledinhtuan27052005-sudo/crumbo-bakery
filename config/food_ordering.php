@@ -50,8 +50,8 @@ return [
     */
     'payment_methods' => [
         'cod'   => 'Thanh toán khi nhận hàng (COD)',
-        'vnpay' => 'Thanh toán trực tuyến VNPay Sandbox',
-        'momo'  => 'Ví điện tử MoMo Sandbox',
+        'vnpay' => 'Thanh toán trực tuyến VNPay',
+        'momo'  => 'Ví điện tử MoMo',
     ],
 
     /*

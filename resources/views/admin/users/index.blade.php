@@ -1,11 +1,11 @@
 @extends('layouts.admin')
 
-@section('title', 'Quản Lý Tài Khoản & Nhân Sự — CRUMBO Admin')
+@section('title', 'Quản Lý Tài Khoản & Nhân Sự — CRUMBO Quản Trị')
 
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <div>
-        <span class="badge bg-warning text-dark fw-bold mb-1">MODULE 1 — PHÂN QUYỀN 3 VAI TRÒ (ADMIN / STAFF / CUSTOMER)</span>
+        <span class="badge bg-warning text-dark fw-bold mb-1">PHÂN QUYỀN TÀI KHOẢN (QUẢN TRỊ VIÊN / NHÂN VIÊN / KHÁCH HÀNG)</span>
         <h2 class="crumbo-display fs-3 mb-0">QUẢN LÝ TÀI KHOẢN &amp; NHÂN SỰ ({{ $users->count() }})</h2>
     </div>
 </div>
@@ -36,7 +36,7 @@
 {{-- Form tạo nhanh tài khoản Nhân viên (Staff) --}}
 <div class="crumbo-section-card mb-3">
     <h5 class="crumbo-display fs-6 mb-3">
-        <i class="bi bi-person-plus-fill text-primary me-1"></i> THÊM TÀI KHOẢN NHÂN VIÊN BẾP / BÁN HÀNG (STAFF)
+        <i class="bi bi-person-plus-fill text-primary me-1"></i> THÊM TÀI KHOẢN NHÂN VIÊN BẾP / BÁN HÀNG
     </h5>
     <form action="{{ route('admin.users.store') }}" method="POST" class="row g-2 align-items-end">
         @csrf
@@ -58,7 +58,7 @@
         </div>
         <div class="col-md-2">
             <button type="submit" class="btn-crumbo-caramel w-100 justify-content-center py-2">
-                <i class="bi bi-plus-circle-fill"></i> Tạo Staff
+                <i class="bi bi-plus-circle-fill"></i> Tạo nhân viên
             </button>
         </div>
     </form>
@@ -72,9 +72,9 @@
         <div class="col-md-3">
             <select name="role" class="form-select form-select-sm" onchange="this.form.submit()">
                 <option value="">Tất cả vai trò</option>
-                <option value="admin" {{ request('role') === 'admin' ? 'selected' : '' }}>Quản trị viên (Admin)</option>
-                <option value="staff" {{ request('role') === 'staff' ? 'selected' : '' }}>Nhân viên bếp (Staff)</option>
-                <option value="customer" {{ request('role') === 'customer' ? 'selected' : '' }}>Khách hàng (Customer)</option>
+                <option value="admin" {{ request('role') === 'admin' ? 'selected' : '' }}>Quản trị viên</option>
+                <option value="staff" {{ request('role') === 'staff' ? 'selected' : '' }}>Nhân viên bếp</option>
+                <option value="customer" {{ request('role') === 'customer' ? 'selected' : '' }}>Khách hàng</option>
             </select>
         </div>
         <div class="col-md-3">
@@ -122,11 +122,11 @@
                         </td>
                         <td>
                             @if($u->role === 'admin')
-                                <span class="badge bg-danger">ADMIN</span>
+                                <span class="badge bg-danger">QUẢN TRỊ VIÊN</span>
                             @elseif($u->role === 'staff')
-                                <span class="badge bg-primary">STAFF</span>
+                                <span class="badge bg-primary">NHÂN VIÊN</span>
                             @else
-                                <span class="badge bg-dark">CUSTOMER</span>
+                                <span class="badge bg-dark">KHÁCH HÀNG</span>
                             @endif
                         </td>
                         <td>
@@ -142,8 +142,8 @@
                                     @csrf
                                     @method('PATCH')
                                     <input type="hidden" name="role" value="{{ $u->role === 'staff' ? 'customer' : 'staff' }}">
-                                    <button type="submit" class="btn btn-sm btn-outline-primary rounded-pill" title="{{ $u->role === 'staff' ? 'Chuyển về Khách hàng' : 'Nâng lên Nhân viên (Staff)' }}">
-                                        <i class="bi bi-arrow-left-right"></i> {{ $u->role === 'staff' ? 'Về Customer' : 'Lên Staff' }}
+                                    <button type="submit" class="btn btn-sm btn-outline-primary rounded-pill" title="{{ $u->role === 'staff' ? 'Chuyển về Khách hàng' : 'Nâng lên Nhân viên' }}">
+                                        <i class="bi bi-arrow-left-right"></i> {{ $u->role === 'staff' ? 'Về Khách hàng' : 'Lên Nhân viên' }}
                                     </button>
                                 </form>
                                 <form action="{{ route('admin.users.toggle', $u->id) }}" method="POST" class="d-inline">

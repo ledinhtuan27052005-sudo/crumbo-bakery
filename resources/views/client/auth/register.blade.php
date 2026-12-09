@@ -1,6 +1,6 @@
 @extends('layouts.client')
 
-@section('title', 'Đăng Ký Thành Viên — CRUMBO Bakery')
+@section('title', 'Đăng Ký Thành Viên — Tiệm Bánh CRUMBO')
 
 @section('content')
 <div class="row justify-content-center py-2">
@@ -19,7 +19,7 @@
                             ->first();
                     @endphp
                     @if($regCoupon)
-                        <h4 class="crumbo-display fs-5 text-center mt-2 mb-1">NHẬN NGAY VOUCHER {{ $regCoupon->code }}</h4>
+                        <h4 class="crumbo-display fs-5 text-center mt-2 mb-1">NHẬN NGAY MÃ ƯU ĐÃI {{ $regCoupon->code }}</h4>
                         <p class="small text-muted text-center mb-0">
                             Ưu đãi {{ $regCoupon->discount_type === 'percent' ? ((float) $regCoupon->discount_value . '%') : (number_format($regCoupon->discount_value, 0, ',', '.') . 'đ') }}
                             cho đơn từ {{ number_format($regCoupon->min_order_amount, 0, ',', '.') }}đ khi đăng ký thành viên hôm nay.

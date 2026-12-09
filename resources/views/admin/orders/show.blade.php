@@ -1,8 +1,12 @@
 @extends('layouts.admin')
 
-@section('title', 'Xử Lý Đơn Hàng ' . $order->order_code . ' — CRUMBO Admin')
+@section('title', 'Xử Lý Đơn Hàng ' . $order->order_code . ' — CRUMBO Quản Trị')
 
 @section('content')
+@php
+    $orderStatusLabels = config('food_ordering.order_statuses', []);
+    $paymentStatusLabels = config('food_ordering.payment_statuses', []);
+@endphp
 @if(session('success'))
     <div class="alert alert-success alert-dismissible fade show" role="alert">
         <i class="bi bi-check-circle-fill me-2"></i>{{ session('success') }}
@@ -33,7 +37,9 @@
         <div class="crumbo-section-card mb-4">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h4 class="crumbo-display fs-4 mb-0">ĐƠN HÀNG {{ $order->order_code }}</h4>
-                <span class="badge bg-warning text-dark fs-6">{{ $order->order_status }}</span>
+                <span class="badge {{ $order->order_status === 'completed' ? 'bg-success text-white' : ($order->order_status === 'cancelled' ? 'bg-danger text-white' : 'bg-warning text-dark') }} fs-6">
+                    {{ $orderStatusLabels[$order->order_status] ?? $order->order_status }}
+                </span>
             </div>
             <p class="small text-muted mb-3">
                 <strong>Người nhận:</strong> {{ $order->receiver_name }} ({{ $order->receiver_phone }}) — {{ $order->shipping_address }}<br>
@@ -44,7 +50,7 @@
                     <span class="badge bg-light text-dark border">Giao ngay</span>
                 @endif
                 <br>
-                <strong>Ghi chú đơn (<code>order_note</code>):</strong> {{ $order->order_note ?? 'Không có ghi chú chung' }}
+                <strong>Ghi chú đơn hàng:</strong> {{ $order->order_note ?? 'Không có ghi chú chung' }}
             </p>
 
             @foreach($order->items as $item)
@@ -72,7 +78,7 @@
             <div class="p-3 rounded-3 bg-light border mt-3 small">
                 <div class="d-flex justify-content-between mb-1"><span>Tạm tính:</span><strong>{{ number_format($order->subtotal, 0, ',', '.') }} đ</strong></div>
                 <div class="d-flex justify-content-between mb-1"><span>Phí giao bánh:</span><strong>{{ number_format($order->shipping_fee, 0, ',', '.') }} đ</strong></div>
-                <div class="d-flex justify-content-between mb-2 text-danger"><span>Giảm giá Coupon:</span><strong>-{{ number_format($order->discount_amount, 0, ',', '.') }} đ</strong></div>
+                <div class="d-flex justify-content-between mb-2 text-danger"><span>Giảm giá khuyến mãi:</span><strong>-{{ number_format($order->discount_amount, 0, ',', '.') }} đ</strong></div>
                 <div class="d-flex justify-content-between align-items-baseline pt-2 border-top">
                     <span class="fw-bold">Tổng thanh toán thực thu:</span>
                     <strong class="fs-5" style="color:#c9733b;">{{ number_format($order->total_amount, 0, ',', '.') }} đ</strong>
@@ -92,7 +98,7 @@
             @forelse($order->statusHistories->sortByDesc('id') as $hist)
                 <div class="d-flex justify-content-between align-items-start gap-2 py-2 border-bottom small">
                     <div>
-                        <span class="badge bg-dark me-1">{{ $hist->new_status }}</span>
+                        <span class="badge bg-dark me-1">{{ $orderStatusLabels[$hist->new_status] ?? $hist->new_status }}</span>
                         <span>{{ $hist->note }}</span>
                     </div>
                     <span class="text-muted text-nowrap">{{ $hist->created_at ? \Carbon\Carbon::parse($hist->created_at)->format('d/m/Y H:i') : '' }}</span>
@@ -113,11 +119,11 @@
                     @method('PATCH')
                     @php
                         $forwardSteps = [
-                            'confirmed'     => [2, '2. Đã xác nhận đơn (confirmed)'],
-                            'preparing'     => [3, '3. Bếp đang làm bánh (preparing)'],
-                            'ready_to_ship' => [4, '4. Sẵn sàng giao hàng (ready_to_ship)'],
-                            'shipping'      => [5, '5. Đang giao hàng (shipping)'],
-                            'completed'     => [6, '6. Hoàn tất giao bánh (completed)'],
+                            'confirmed'     => [2, '2. Đã xác nhận đơn'],
+                            'preparing'     => [3, '3. Bếp đang làm bánh'],
+                            'ready_to_ship' => [4, '4. Sẵn sàng giao hàng'],
+                            'shipping'      => [5, '5. Đang giao hàng'],
+                            'completed'     => [6, '6. Hoàn tất giao bánh'],
                         ];
                         $rankMap = ['pending' => 1, 'confirmed' => 2, 'preparing' => 3, 'ready_to_ship' => 4, 'shipping' => 5, 'completed' => 6];
                         $curRank = $rankMap[$order->order_status] ?? 1;
@@ -138,7 +144,7 @@
                         <textarea name="note" rows="2" class="form-control" placeholder="Nhập ghi chú xử lý cho bếp / khách hàng..."></textarea>
                     </div>
                     <button type="submit" class="btn-crumbo-caramel w-100 justify-content-center">
-                        <i class="bi bi-check2-square"></i> CẬP NHẬT TRẠNG THÁI &amp; GHI LOG
+                        <i class="bi bi-check2-square"></i> CẬP NHẬT TRẠNG THÁI &amp; LƯU NHẬT KÝ
                     </button>
                 </form>
             </div>
@@ -165,7 +171,7 @@
             <div class="crumbo-section-card mb-3">
                 <div class="small fw-bold {{ $order->order_status === 'completed' ? 'text-success' : 'text-danger' }}">
                     <i class="bi bi-{{ $order->order_status === 'completed' ? 'check-circle-fill' : 'x-circle-fill' }} me-1"></i>
-                    Đơn hàng đã kết thúc ở trạng thái: <strong>{{ strtoupper($order->order_status) }}</strong>.
+                    Đơn hàng đã kết thúc ở trạng thái: <strong>{{ $orderStatusLabels[$order->order_status] ?? $order->order_status }}</strong>.
                 </div>
             </div>
         @endif
@@ -178,12 +184,12 @@
             <p class="small text-muted mb-3">
                 Trạng thái thanh toán hiện tại:
                 <strong class="{{ $order->payment_status === 'refund_pending' ? 'text-danger' : ($order->payment_status === 'paid' ? 'text-success' : 'text-dark') }}">
-                    {{ strtoupper($order->payment_status) }}
+                    {{ $paymentStatusLabels[$order->payment_status] ?? $order->payment_status }}
                 </strong> ({{ strtoupper($order->payment_method) }}).
                 @if($order->payment && $order->payment->transaction_code)
                     <br>Mã giao dịch ngân hàng: <code class="fw-bold">{{ $order->payment->transaction_code }}</code>
                 @endif
-                <br>Khi đơn đã thanh toán Online bị hủy, hệ thống tự động chuyển về <code>refund_pending</code> để Admin đối soát hoàn tiền.
+                <br>Khi đơn đã thanh toán trực tuyến bị hủy, hệ thống tự động chuyển về <strong>Chờ hoàn tiền</strong> để Quản trị viên đối soát hoàn tiền.
             </p>
 
             @if($order->payment_status === 'refund_pending')
@@ -198,7 +204,7 @@
                     </form>
                 @else
                     <div class="alert alert-warning rounded-3 mb-0 small py-2">
-                        <i class="bi bi-shield-lock-fill me-1"></i> Đơn đang chờ hoàn tiền. Chỉ <strong>Chủ tiệm (Admin)</strong> mới có quyền đối soát và xác nhận hoàn tiền.
+                        <i class="bi bi-shield-lock-fill me-1"></i> Đơn đang chờ hoàn tiền. Chỉ <strong>Quản trị viên</strong> mới có quyền đối soát và xác nhận hoàn tiền.
                     </div>
                 @endif
             @elseif($order->order_status !== 'cancelled' && $order->payment_status === 'unpaid')

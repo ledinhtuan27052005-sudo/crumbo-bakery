@@ -1,6 +1,6 @@
 @extends('layouts.client')
 
-@section('title', 'Thanh Toán & Đặt Giao Bánh — CRUMBO Patisserie')
+@section('title', 'Thanh Toán & Đặt Giao Bánh — Tiệm Bánh CRUMBO')
 
 @section('content')
 <div class="mb-3">
@@ -163,7 +163,7 @@
                         @endif
                     </div>
                     <div class="d-flex justify-content-between mb-2 text-danger">
-                        <span>Giảm giá Coupon:</span>
+                        <span>Giảm giá khuyến mãi:</span>
                         <strong>-{{ number_format($discountAmount ?? 0, 0, ',', '.') }} đ</strong>
                     </div>
                     <hr class="my-2">

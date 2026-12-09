@@ -1,12 +1,12 @@
 @extends('layouts.admin')
 
-@section('title', 'Quản Lý Sản Phẩm & Thực Đơn — CRUMBO Admin')
+@section('title', 'Quản Lý Sản Phẩm & Thực Đơn — CRUMBO Quản Trị')
 
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <div>
         <span class="badge bg-warning text-dark fw-bold mb-1">QUẢN LÝ HÀNG HÓA &amp; SẢN PHẨM</span>
-        <h2 class="crumbo-display fs-3 mb-0">DANH SÁCH SẢN PHẨM TRÊN MENU ({{ $foods->count() }})</h2>
+        <h2 class="crumbo-display fs-3 mb-0">DANH SÁCH SẢN PHẨM TRÊN THỰC ĐƠN ({{ $foods->count() }})</h2>
     </div>
     @if(auth()->check() && auth()->user()->isAdmin())
         <div class="d-flex flex-wrap gap-2">
@@ -14,7 +14,7 @@
                 <i class="bi bi-tags-fill"></i> Trang Danh mục sản phẩm
             </a>
             <a href="{{ route('admin.foods.create') }}" class="btn-crumbo-caramel">
-                <i class="bi bi-plus-circle-fill"></i> Thêm hàng hóa vào Menu
+                <i class="bi bi-plus-circle-fill"></i> Thêm món vào Thực đơn
             </a>
         </div>
     @endif
@@ -111,7 +111,7 @@
                         </td>
                         <td>
                             <div class="fw-bold">{{ $f->name }}</div>
-                            <span class="badge bg-light text-dark border">{{ $f->category->name ?? 'Artisan Pastry' }}</span>
+                            <span class="badge bg-light text-dark border">{{ $f->category->name ?? 'Bánh ngọt thủ công' }}</span>
                         </td>
                         <td class="text-nowrap">
                             <div class="fw-bold" style="color:#c9733b;">{{ number_format($f->effectivePrice(), 0, ',', '.') }} đ</div>
@@ -135,7 +135,7 @@
                             </form>
                         </td>
                         <td class="text-end text-nowrap">
-                            <a href="{{ url('/menu/' . $f->slug) }}" class="btn btn-sm btn-outline-secondary rounded-pill me-1" target="_blank" title="Xem trên Menu">
+                            <a href="{{ url('/menu/' . $f->slug) }}" class="btn btn-sm btn-outline-secondary rounded-pill me-1" target="_blank" title="Xem trên Thực đơn">
                                 <i class="bi bi-eye"></i> Xem
                             </a>
                             @if(auth()->check() && auth()->user()->isAdmin())

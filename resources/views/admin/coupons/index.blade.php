@@ -1,10 +1,10 @@
 @extends('layouts.admin')
 
-@section('title', 'Quản Lý Mã Giảm Giá (Coupons) — CRUMBO Admin')
+@section('title', 'Quản Lý Mã Giảm Giá — CRUMBO Quản Trị')
 
 @section('content')
 <div class="mb-4">
-    <span class="badge bg-warning text-dark fw-bold mb-1">MODULE 4 — BẢNG COUPONS &amp; COUPON_USAGES</span>
+    <span class="badge bg-warning text-dark fw-bold mb-1">KHUYẾN MÃI &amp; MÃ GIẢM GIÁ</span>
     <h2 class="crumbo-display fs-3 mb-0">QUẢN LÝ MÃ GIẢM GIÁ KHUYẾN MÃI</h2>
 </div>
 
@@ -48,15 +48,15 @@
                     <input type="hidden" name="coupon_id" value="{{ $editingCoupon->id }}">
                 @endif
                 <div class="mb-2">
-                    <label class="form-label fw-bold small">Mã Code (<code>code</code>)</label>
+                    <label class="form-label fw-bold small">Mã giảm giá *</label>
                     <input type="text" name="code" value="{{ old('code', $editingCoupon->code ?? '') }}" class="form-control text-uppercase @error('code') is-invalid @enderror" placeholder="CRUMBO50K" required>
                     @error('code')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
                 <div class="mb-2">
-                    <label class="form-label fw-bold small">Loại giảm (<code>discount_type</code>)</label>
+                    <label class="form-label fw-bold small">Loại giảm giá</label>
                     <select name="discount_type" id="couponDiscountType" class="form-select" onchange="syncCouponDiscountBounds()">
-                        <option value="percent" {{ old('discount_type', $editingCoupon->discount_type ?? 'percent') === 'percent' ? 'selected' : '' }}>Giảm theo % (percent)</option>
-                        <option value="fixed" {{ old('discount_type', $editingCoupon->discount_type ?? '') === 'fixed' ? 'selected' : '' }}>Giảm số tiền cố định (fixed)</option>
+                        <option value="percent" {{ old('discount_type', $editingCoupon->discount_type ?? 'percent') === 'percent' ? 'selected' : '' }}>Giảm theo phần trăm (%)</option>
+                        <option value="fixed" {{ old('discount_type', $editingCoupon->discount_type ?? '') === 'fixed' ? 'selected' : '' }}>Giảm số tiền cố định (VNĐ)</option>
                     </select>
                 </div>
                 <div class="row g-2 mb-2">
@@ -101,7 +101,7 @@
 
     <div class="col-lg-8">
         <div class="crumbo-section-card mb-0">
-            <h4 class="crumbo-display fs-5 mb-3">DANH SÁCH COUPON ĐANG HOẠT ĐỘNG</h4>
+            <h4 class="crumbo-display fs-5 mb-3">DANH SÁCH MÃ GIẢM GIÁ</h4>
             <div class="table-responsive">
                 <table class="table table-compact align-middle small">
                     <thead>

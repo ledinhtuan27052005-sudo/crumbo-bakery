@@ -1,6 +1,6 @@
 @extends('layouts.client')
 
-@section('title', 'Hồ Sơ Cá Nhân & Sổ Địa Chỉ — CRUMBO Patisserie')
+@section('title', 'Hồ Sơ Cá Nhân & Sổ Địa Chỉ — Tiệm Bánh CRUMBO')
 
 @section('content')
 <div class="mb-4">

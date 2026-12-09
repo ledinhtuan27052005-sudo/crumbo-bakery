@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', $editingFood ? 'Cập Nhật Sản Phẩm: ' . $editingFood->name : 'Thêm Hàng Hóa / Sản Phẩm Vào Menu — CRUMBO Admin')
+@section('title', $editingFood ? 'Cập Nhật Sản Phẩm: ' . $editingFood->name : 'Thêm Món Vào Thực Đơn — CRUMBO Quản Trị')
 
 @section('content')
 <style>
@@ -495,7 +495,7 @@
     <div>
         <span class="badge bg-warning text-dark fw-bold mb-1">QUẢN LÝ HÀNG HÓA &amp; THỰC ĐƠN</span>
         <h2 class="crumbo-display fs-3 mb-0">
-            {{ $editingFood ? 'CẬP NHẬT SẢN PHẨM TRONG MENU' : 'THÊM HÀNG HÓA / SẢN PHẨM VÀO MENU' }}
+            {{ $editingFood ? 'CẬP NHẬT SẢN PHẨM TRONG THỰC ĐƠN' : 'THÊM SẢN PHẨM VÀO THỰC ĐƠN' }}
         </h2>
     </div>
     <div class="d-flex flex-wrap gap-2">
@@ -623,7 +623,7 @@
                 </div>
 
                 <div class="col-md-4">
-                    <label class="form-label fw-bold small">Trạng thái trên Menu *</label>
+                    <label class="form-label fw-bold small">Trạng thái trên Thực đơn *</label>
                     <select name="food_status" class="form-select" required>
                         <option value="available" {{ old('food_status', $editingFood->food_status ?? 'available') === 'available' ? 'selected' : '' }}>🟢 Đang bán (Hiển thị đặt hàng)</option>
                         <option value="out_of_stock" {{ old('food_status', $editingFood->food_status ?? '') === 'out_of_stock' ? 'selected' : '' }}>🟡 Tạm hết hàng hôm nay</option>
@@ -664,7 +664,7 @@
                                id="inputFoodFeatured"
                                {{ old('is_featured', $editingFood->is_featured ?? true) ? 'checked' : '' }}>
                         <label class="form-check-label fw-bold small" for="inputFoodFeatured">
-                            Ghim nổi bật trên Menu
+                            Ghim nổi bật trên Thực đơn
                         </label>
                     </div>
                 </div>
@@ -681,7 +681,7 @@
                 <div class="col-12 pt-2 d-flex flex-wrap gap-2">
                     <button type="submit" class="btn-crumbo-caramel px-4">
                         <i class="bi bi-{{ $editingFood ? 'check2-circle' : 'plus-circle-fill' }}"></i>
-                        {{ $editingFood ? 'LƯU CẬP NHẬT SẢN PHẨM' : 'THÊM SẢN PHẨM VÀO MENU' }}
+                        {{ $editingFood ? 'LƯU CẬP NHẬT SẢN PHẨM' : 'THÊM SẢN PHẨM VÀO THỰC ĐƠN' }}
                     </button>
                     <a href="{{ route('admin.foods.index') }}" class="btn-crumbo-outline">
                         Quay lại Danh sách sản phẩm
@@ -695,7 +695,7 @@
             <div class="crumbo-section-card mt-4 mb-0">
                 <h5 class="crumbo-display fs-6 mb-3">
                     <i class="bi bi-sliders2-vertical text-warning me-1"></i>
-                    TÙY CHỌN KÍCH CỠ / PHỤ KIỆN BÁNH (<code>food_options</code>)
+                    TÙY CHỌN KÍCH CỠ / PHỤ KIỆN BÁNH
                 </h5>
 
                 @if($editingFood->options && $editingFood->options->count() > 0)
@@ -761,7 +761,7 @@
     <div class="col-lg-4">
         <div class="crumbo-section-card mb-4">
             <div class="d-flex align-items-center justify-content-between mb-3">
-                <h5 class="crumbo-display fs-6 mb-0">XEM TRƯỚC HIỂN THỊ TRÊN MENU</h5>
+                <h5 class="crumbo-display fs-6 mb-0">XEM TRƯỚC HIỂN THỊ TRÊN THỰC ĐƠN</h5>
                 <button type="button" class="btn btn-sm btn-outline-dark rounded-pill py-1 px-3" id="btnOpenCropModal2" style="font-size:0.74rem;font-weight:700;">
                     <i class="bi bi-arrows-move me-1"></i> Chỉnh vị trí ảnh
                 </button>
@@ -833,8 +833,8 @@
                     <button type="button" class="fb-shape-btn active" id="btnShapeCircle" title="Khung tròn kiểu Facebook">
                         Hình tròn
                     </button>
-                    <button type="button" class="fb-shape-btn" id="btnShapeCard" title="Khung chữ nhật thẻ Menu">
-                        Khung Menu
+                    <button type="button" class="fb-shape-btn" id="btnShapeCard" title="Khung chữ nhật thẻ Thực đơn">
+                        Khung Thực đơn
                     </button>
                 </div>
                 <button type="button" class="fb-modal-close-btn" id="fbModalCloseBtn" title="Đóng">

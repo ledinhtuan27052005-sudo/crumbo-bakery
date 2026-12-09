@@ -1,8 +1,12 @@
 @extends('layouts.client')
 
-@section('title', 'Chi Tiết Đơn Hàng ' . $order->order_code . ' — CRUMBO Patisserie')
+@section('title', 'Chi Tiết Đơn Hàng ' . $order->order_code . ' — Tiệm Bánh CRUMBO')
 
 @section('content')
+@php
+    $orderStatusLabels = config('food_ordering.order_statuses', []);
+    $paymentStatusLabels = config('food_ordering.payment_statuses', []);
+@endphp
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <a href="{{ url('/my-orders') }}" class="btn-crumbo-outline bg-white">
         <i class="bi bi-arrow-left"></i> Danh sách đơn hàng
@@ -16,8 +20,8 @@
             <h2 class="crumbo-display fs-3 mb-0">MÃ ĐƠN: {{ $order->order_code }}</h2>
         </div>
         <div class="d-flex flex-wrap gap-2">
-            <span class="badge bg-dark px-3 py-2">Trạng thái đơn: {{ strtoupper($order->order_status) }}</span>
-            <span class="badge bg-warning text-dark px-3 py-2">Thanh toán: {{ strtoupper($order->payment_status) }}</span>
+            <span class="badge bg-dark px-3 py-2">Trạng thái đơn: {{ $orderStatusLabels[$order->order_status] ?? $order->order_status }}</span>
+            <span class="badge bg-warning text-dark px-3 py-2">Thanh toán: {{ $paymentStatusLabels[$order->payment_status] ?? $order->payment_status }}</span>
             @if($order->payment && $order->payment->transaction_code)
                 <span class="badge bg-primary px-3 py-2">Mã GD: {{ $order->payment->transaction_code }}</span>
             @endif
@@ -130,9 +134,9 @@
             @foreach($order->statusHistories as $his)
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-1 py-2 border-bottom small">
                     <div class="min-w-0">
-                        <span class="badge bg-secondary">{{ $his->from_status ?? 'khởi tạo' }}</span>
+                        <span class="badge bg-secondary">{{ $his->from_status ? ($orderStatusLabels[$his->from_status] ?? $his->from_status) : 'Khởi tạo' }}</span>
                         <i class="bi bi-arrow-right mx-1"></i>
-                        <span class="badge bg-success">{{ $his->to_status }}</span>
+                        <span class="badge bg-success">{{ $orderStatusLabels[$his->to_status] ?? $his->to_status }}</span>
                         <span class="ms-1 ms-sm-2 d-inline-block">{{ $his->note }}</span>
                     </div>
                     <span class="text-muted text-nowrap">{{ $his->created_at }}</span>
@@ -147,7 +151,7 @@
             <div class="crumbo-section-card border border-2 border-danger mb-4">
                 <h4 class="crumbo-display fs-4 mb-2">HỦY ĐƠN ĐẶT BÁNH</h4>
                 <p class="small text-muted mb-3">
-                    Đơn hàng đang ở trạng thái <strong>{{ $order->order_status }}</strong> nên bạn có thể hủy trực tiếp bên dưới.
+                    Đơn hàng đang ở trạng thái <strong>{{ $orderStatusLabels[$order->order_status] ?? $order->order_status }}</strong> nên bạn có thể hủy trực tiếp bên dưới.
                 </p>
                 <form action="{{ route('orders.cancel', $order->id) }}" method="POST">
                     @csrf

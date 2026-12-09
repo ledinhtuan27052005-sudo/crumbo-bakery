@@ -1,6 +1,6 @@
 @extends('layouts.client')
 
-@section('title', 'Giỏ Bánh Ngọt Của Bạn — CRUMBO Patisserie')
+@section('title', 'Giỏ Bánh Ngọt Của Bạn — Tiệm Bánh CRUMBO')
 
 @section('content')
 @if($errors->any())

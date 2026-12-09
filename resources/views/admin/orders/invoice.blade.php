@@ -9,9 +9,10 @@
 </div>
 
 @php
-    $invStoreName = \App\Models\StoreSetting::getValue('store_name', 'CRUMBO Artisan Bakery & Patisserie');
+    $invStoreName = \App\Models\StoreSetting::getValue('store_name', 'Tiệm Bánh Thủ Công CRUMBO');
     $invStoreAddr = \App\Models\StoreSetting::getValue('store_address', 'Số 80 Trịnh Văn Bô, Nam Từ Liêm, Hà Nội');
     $invStorePhone = \App\Models\StoreSetting::getValue('store_phone', '0901234567');
+    $paymentStatusLabels = config('food_ordering.payment_statuses', []);
 @endphp
 <div class="crumbo-section-card mx-auto" style="max-width: 720px; border: 2px solid #26140c;">
     <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 border-bottom pb-3 mb-3">
@@ -33,7 +34,7 @@
         </div>
         <div class="col-12 col-sm-6 text-sm-end">
             <strong>Phương thức TT:</strong> {{ strtoupper($order->payment_method) }}<br>
-            <strong>Trạng thái TT:</strong> {{ strtoupper($order->payment_status) }}<br>
+            <strong>Trạng thái TT:</strong> {{ $paymentStatusLabels[$order->payment_status] ?? $order->payment_status }}<br>
             <strong>Hình thức giao:</strong>
             @if($order->delivery_type === 'scheduled' && $order->delivery_time)
                 <span class="fw-bold text-danger">Hẹn giờ ({{ $order->delivery_time->format('d/m/Y H:i') }})</span>
@@ -47,7 +48,7 @@
     <table class="table table-bordered align-middle small">
         <thead class="table-light">
             <tr>
-                <th>Món bánh &amp; Ghi chú bếp bánh (<code>item_note</code>)</th>
+                <th>Món bánh &amp; Ghi chú bếp bánh</th>
                 <th class="text-center">SL</th>
                 <th class="text-end">Đơn giá</th>
                 <th class="text-end">Thành tiền</th>
@@ -79,7 +80,7 @@
     <div class="text-end small">
         <div>Tạm tính: <strong>{{ number_format($order->subtotal, 0, ',', '.') }} đ</strong></div>
         <div>Phí giao hàng: <strong>{{ number_format($order->shipping_fee, 0, ',', '.') }} đ</strong></div>
-        <div>Giảm giá Coupon: <strong>-{{ number_format($order->discount_amount, 0, ',', '.') }} đ</strong></div>
+        <div>Giảm giá khuyến mãi: <strong>-{{ number_format($order->discount_amount, 0, ',', '.') }} đ</strong></div>
         <div class="fs-5 fw-bold mt-2">TỔNG THU KHÁCH: {{ number_format($order->total_amount, 0, ',', '.') }} đ</div>
     </div>
 </div>

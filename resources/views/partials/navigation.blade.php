@@ -29,8 +29,8 @@
             </div>
 
             <ul class="nav d-none d-lg-flex align-items-center flex-nowrap mb-0">
-                <li class="nav-item"><a href="{{ url('/') }}" class="nav-link crumbo-nav-link {{ request()->is('/') ? 'active' : '' }}">Bread &amp; Home</a></li>
-                <li class="nav-item"><a href="{{ url('/menu') }}" class="nav-link crumbo-nav-link {{ request()->is('menu*') ? 'active' : '' }}">Pastry Menu</a></li>
+                <li class="nav-item"><a href="{{ url('/') }}" class="nav-link crumbo-nav-link {{ request()->is('/') ? 'active' : '' }}">Trang chủ</a></li>
+                <li class="nav-item"><a href="{{ url('/menu') }}" class="nav-link crumbo-nav-link {{ request()->is('menu*') ? 'active' : '' }}">Thực đơn bánh</a></li>
             </ul>
 
             <div class="d-flex align-items-center gap-2 flex-nowrap flex-shrink-0">
@@ -43,7 +43,7 @@
                     <i class="bi bi-list fs-5"></i>
                 </button>
                 <a href="{{ url('/menu') }}" class="btn-crumbo-outline d-none d-md-inline-flex text-nowrap" style="background: var(--crumbo-espresso); color: #fff; border-color: var(--crumbo-espresso);">
-                    Order Now
+                    Đặt bánh ngay
                 </a>
                 <a href="{{ url('/cart') }}" class="btn-crumbo-cart flex-shrink-0" title="Giỏ bánh ngọt">
                     <i class="bi bi-bag-check-fill fs-6"></i>
@@ -153,8 +153,8 @@
                                             <i class="bi bi-speedometer2"></i>
                                         </span>
                                         <span class="flex-grow-1">
-                                            <span class="d-block fw-bold">Trang Quản trị Admin</span>
-                                            <small class="text-muted" style="font-size: 0.71rem;">Dashboard doanh thu &amp; Điều hành</small>
+                                            <span class="d-block fw-bold">Trang Quản trị</span>
+                                            <small class="text-muted" style="font-size: 0.71rem;">Tổng quan doanh thu &amp; Điều hành</small>
                                         </span>
                                         <i class="bi bi-arrow-up-right-circle-fill text-danger"></i>
                                     </a>
@@ -169,7 +169,7 @@
                                         </span>
                                         <span class="flex-grow-1">
                                             <span class="d-block fw-bold">Khu vực Vận hành Bếp</span>
-                                            <small class="text-muted" style="font-size: 0.71rem;">Kanban đơn hàng &amp; Tồn kho món</small>
+                                            <small class="text-muted" style="font-size: 0.71rem;">Bảng điều phối đơn &amp; Tồn kho món</small>
                                         </span>
                                         <i class="bi bi-arrow-up-right-circle-fill text-primary"></i>
                                     </a>
@@ -178,7 +178,7 @@
 
                             <!-- Khối Menu Trang Cá Nhân -->
                             <div class="crumbo-avt-menu-section">
-                                <div class="crumbo-avt-menu-label">Menu trang cá nhân</div>
+                                <div class="crumbo-avt-menu-label">Tài khoản cá nhân</div>
                                 <a href="{{ url('/profile') }}" class="crumbo-avt-menu-item {{ request()->is('profile*') ? 'active' : '' }}">
                                     <span class="crumbo-avt-item-icon" style="background: #fbf5ee; color: #c9733b;">
                                         <i class="bi bi-person-vcard-fill"></i>
@@ -232,10 +232,10 @@
         <div id="crumboMobileNavDrawer" class="d-lg-none mt-2 p-3 rounded-4 shadow-sm border bg-white d-none" style="border-color: #e8ddd0 !important;">
             <div class="d-flex flex-column gap-2">
                 <a href="{{ url('/') }}" class="nav-link crumbo-nav-link px-3 py-2 rounded-3 {{ request()->is('/') ? 'active' : '' }}">
-                    <i class="bi bi-house-heart me-2"></i>Bread &amp; Home
+                    <i class="bi bi-house-heart me-2"></i>Trang chủ
                 </a>
                 <a href="{{ url('/menu') }}" class="nav-link crumbo-nav-link px-3 py-2 rounded-3 {{ request()->is('menu*') ? 'active' : '' }}">
-                    <i class="bi bi-cake2 me-2"></i>Pastry Menu
+                    <i class="bi bi-cake2 me-2"></i>Thực đơn bánh
                 </a>
                 <div class="pt-2 border-top d-flex align-items-center justify-content-between small">
                     @if($isClosed)
@@ -251,7 +251,7 @@
                             <i class="bi bi-clock-fill me-1"></i>MỞ CỬA: {{ $openTime }} - {{ $closeTime }}
                         </span>
                     @endif
-                    <a href="{{ url('/menu') }}" class="btn btn-sm btn-dark rounded-pill fw-bold px-3">Order Now</a>
+                    <a href="{{ url('/menu') }}" class="btn btn-sm btn-dark rounded-pill fw-bold px-3">Đặt bánh ngay</a>
                 </div>
             </div>
         </div>

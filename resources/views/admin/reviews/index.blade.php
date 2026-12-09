@@ -1,11 +1,11 @@
 @extends('layouts.admin')
 
-@section('title', 'Kiểm Duyệt Đánh Giá Sao & Phản Hồi — CRUMBO Admin')
+@section('title', 'Kiểm Duyệt Đánh Giá Sao & Phản Hồi — CRUMBO Quản Trị')
 
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <div>
-        <span class="badge bg-warning text-dark fw-bold mb-1">MODULE 6 — BẢNG REVIEWS</span>
+        <span class="badge bg-warning text-dark fw-bold mb-1">QUẢN LÝ ĐÁNH GIÁ KHÁCH HÀNG</span>
         <h2 class="crumbo-display fs-3 mb-0">KIỂM DUYỆT ĐÁNH GIÁ &amp; PHẢN HỒI KHÁCH HÀNG ({{ $reviews->count() }})</h2>
     </div>
 </div>

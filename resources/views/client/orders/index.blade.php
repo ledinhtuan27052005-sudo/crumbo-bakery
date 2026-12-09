@@ -1,6 +1,6 @@
 @extends('layouts.client')
 
-@section('title', 'Lịch Sử Đơn Đặt Bánh — CRUMBO Patisserie')
+@section('title', 'Lịch Sử Đơn Đặt Bánh — Tiệm Bánh CRUMBO')
 
 @section('content')
 <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
@@ -14,7 +14,11 @@
 </div>
 
 <!-- Bộ lọc 7 trạng thái đơn hàng -->
-@php $curSt = request('status'); @endphp
+@php
+    $curSt = request('status');
+    $orderStatusLabels = config('food_ordering.order_statuses', []);
+    $paymentStatusLabels = config('food_ordering.payment_statuses', []);
+@endphp
 <div class="d-flex flex-wrap gap-2 mb-4">
     <a href="{{ url('/my-orders') }}" class="btn-crumbo-outline {{ !$curSt ? 'active' : 'bg-white' }}">Tất cả đơn ({{ $orders->count() }})</a>
     <a href="{{ url('/my-orders?status=pending') }}" class="btn-crumbo-outline {{ $curSt === 'pending' ? 'active' : 'bg-white' }}">1. Chờ xác nhận</a>
@@ -54,12 +58,12 @@
                         </td>
                         <td class="text-nowrap">
                             <span class="badge rounded-pill px-2 py-1 {{ $ord->order_status === 'completed' ? 'bg-success' : ($ord->order_status === 'cancelled' ? 'bg-danger' : 'bg-warning text-dark') }}">
-                                {{ $ord->order_status }}
+                                {{ $orderStatusLabels[$ord->order_status] ?? $ord->order_status }}
                             </span>
                         </td>
                         <td class="text-nowrap">
                             <span class="badge rounded-pill px-2 py-1 bg-light text-dark border">
-                                {{ strtoupper($ord->payment_method) }} • {{ $ord->payment_status }}
+                                {{ strtoupper($ord->payment_method) }} • {{ $paymentStatusLabels[$ord->payment_status] ?? $ord->payment_status }}
                             </span>
                         </td>
                         <td class="text-end fw-bold small text-nowrap" style="color:#c9733b;">{{ number_format($ord->total_amount, 0, ',', '.') }} đ</td>
@@ -85,7 +89,7 @@
                 <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
                     <div class="fw-bold text-dark">{{ $ord->order_code }}</div>
                     <span class="badge rounded-pill px-2 py-1 {{ $ord->order_status === 'completed' ? 'bg-success' : ($ord->order_status === 'cancelled' ? 'bg-danger' : 'bg-warning text-dark') }}">
-                        {{ $ord->order_status }}
+                        {{ $orderStatusLabels[$ord->order_status] ?? $ord->order_status }}
                     </span>
                 </div>
                 <div class="small text-muted mb-1">
@@ -97,7 +101,7 @@
                 </div>
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2 border-top">
                     <div>
-                        <span class="badge rounded-pill bg-white text-dark border me-1">{{ strtoupper($ord->payment_method) }} • {{ $ord->payment_status }}</span>
+                        <span class="badge rounded-pill bg-white text-dark border me-1">{{ strtoupper($ord->payment_method) }} • {{ $paymentStatusLabels[$ord->payment_status] ?? $ord->payment_status }}</span>
                     </div>
                     <div class="fw-bold text-nowrap" style="color:#c9733b;">{{ number_format($ord->total_amount, 0, ',', '.') }} đ</div>
                 </div>

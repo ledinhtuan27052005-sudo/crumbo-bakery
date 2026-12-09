@@ -1,6 +1,6 @@
 @extends('layouts.client')
 
-@section('title', $food->name . ' — CRUMBO Patisserie')
+@section('title', $food->name . ' — Tiệm Bánh CRUMBO')
 
 @section('content')
 @if($errors->any())
@@ -15,7 +15,7 @@
         <i class="bi bi-arrow-left"></i> Xem tất cả {{ $food->category->name ?? 'bánh cùng loại' }}
     </a>
     <span class="badge rounded-pill px-3 py-2" style="background:#fbf5ee;color:#26140c;border:1px solid #e2d5c8;">
-        Dòng sản phẩm: <strong>{{ $food->category->name ?? 'Artisan Pastry' }}</strong>
+        Dòng sản phẩm: <strong>{{ $food->category->name ?? 'Bánh ngọt thủ công' }}</strong>
     </span>
 </div>
 

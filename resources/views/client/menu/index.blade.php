@@ -1,6 +1,6 @@
 @extends('layouts.client')
 
-@section('title', 'Thực Đơn Mua Bánh Theo Từng Loại — CRUMBO Artisan Patisserie')
+@section('title', 'Thực Đơn Mua Bánh Theo Từng Loại — Tiệm Bánh CRUMBO')
 
 @section('content')
 <div class="row g-4 align-items-start">

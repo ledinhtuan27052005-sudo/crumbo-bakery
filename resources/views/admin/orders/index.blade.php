@@ -1,15 +1,19 @@
 @extends('layouts.admin')
 
-@section('title', 'Quản Lý Đơn Đặt Bánh (7 Trạng Thái) — CRUMBO Admin')
+@section('title', 'Quản Lý Đơn Đặt Bánh (7 Trạng Thái) — CRUMBO Quản Trị')
 
 @section('content')
+@php
+    $orderStatusLabels = config('food_ordering.order_statuses', []);
+    $paymentStatusLabels = config('food_ordering.payment_statuses', []);
+@endphp
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <div>
-        <span class="badge bg-warning text-dark fw-bold mb-1">MODULE 5 — BẢNG ORDERS &amp; PAYMENTS</span>
+        <span class="badge bg-warning text-dark fw-bold mb-1">QUẢN LÝ ĐƠN HÀNG &amp; THANH TOÁN</span>
         <h2 class="crumbo-display fs-3 mb-0">QUẢN LÝ ĐƠN HÀNG &amp; ĐỐI SOÁT THANH TOÁN</h2>
     </div>
     <a href="{{ url('/admin/orders/kanban') }}" class="btn-crumbo-caramel">
-        <i class="bi bi-kanban"></i> Mở Bảng Điều Phối Kanban 4 Cột
+        <i class="bi bi-kanban"></i> Mở Bảng Điều Phối 4 Cột
     </a>
 </div>
 
@@ -68,12 +72,12 @@
                         <td class="small text-nowrap">{{ $ord->delivery_time_type === 'scheduled' ? 'Hẹn giờ' : 'Giao ngay' }}</td>
                         <td class="text-nowrap">
                             <span class="badge rounded-pill px-2 py-1 {{ $ord->order_status === 'completed' ? 'bg-success' : ($ord->order_status === 'cancelled' ? 'bg-danger' : 'bg-warning text-dark') }}">
-                                {{ $ord->order_status }}
+                                {{ $orderStatusLabels[$ord->order_status] ?? $ord->order_status }}
                             </span>
                         </td>
                         <td class="text-nowrap">
                             <span class="badge rounded-pill px-2 py-1 {{ $ord->payment_status === 'refund_pending' ? 'bg-danger' : 'bg-light text-dark border' }}">
-                                {{ strtoupper($ord->payment_method) }} • {{ $ord->payment_status }}
+                                {{ strtoupper($ord->payment_method) }} • {{ $paymentStatusLabels[$ord->payment_status] ?? $ord->payment_status }}
                             </span>
                         </td>
                         <td class="text-end fw-bold text-nowrap" style="color:#c9733b;">{{ number_format($ord->total_amount, 0, ',', '.') }} đ</td>

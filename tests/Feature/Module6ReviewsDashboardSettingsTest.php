@@ -236,8 +236,8 @@ class Module6ReviewsDashboardSettingsTest extends TestCase
         // Client navbar tinh gọn (TC 94)
         $homeGuest = $this->get('/');
         $homeGuest->assertStatus(200)
-            ->assertSee('Bread & Home')
-            ->assertSee('Pastry Menu')
+            ->assertSee('Trang chủ')
+            ->assertSee('Thực đơn bánh')
             ->assertDontSee('Xem nhanh 18 Giao diện');
 
         // Admin layout renders cleanly across all admin screens (TC 91–93)

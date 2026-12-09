@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'CRUMBO — Artisan Bread & Pastries Made With Pure Love')</title>
+    <title>@yield('title', 'CRUMBO — Tiệm Bánh Ngọt Thủ Công Tươi Mới Mỗi Ngày')</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="{{ asset('css/crumbo.css') }}?v={{ filemtime(public_path('css/crumbo.css')) }}" rel="stylesheet">
@@ -33,7 +33,7 @@
                 <div class="col-lg-4">
                     <div class="d-flex align-items-center gap-2 mb-3">
                         <a href="{{ url('/') }}" class="crumbo-logo text-white fs-3">CRUMBO</a>
-                        <span class="badge rounded-pill" style="background:var(--crumbo-yellow);color:#26140c;font-weight:800;">ARTISAN PATISSERIE</span>
+                        <span class="badge rounded-pill" style="background:var(--crumbo-yellow);color:#26140c;font-weight:800;">TIỆM BÁNH THỦ CÔNG</span>
                     </div>
                     <p class="small text-white-50 mb-3" style="max-width: 380px;">
                         Tiệm bánh kem Entremet Pháp, bánh cắt miếng, giỏ bánh quế trái cây tươi và sô-cô-la Bỉ thủ công nướng mới mỗi sáng từ 07:30.
@@ -51,7 +51,7 @@
                     <h6 class="crumbo-display text-warning fs-6 mb-3">DANH MỤC BÁNH NGỌT</h6>
                     <div class="d-flex flex-column">
                         <a href="{{ url('/menu?category=banh-sinh-nhat') }}" class="crumbo-footer-link"><i class="bi bi-chevron-right small"></i> Bánh Sinh Nhật Nguyên Chiếc</a>
-                        <a href="{{ url('/menu?category=banh-cat-mieng') }}" class="crumbo-footer-link"><i class="bi bi-chevron-right small"></i> Bánh Cắt Miếng (Slice Cake)</a>
+                        <a href="{{ url('/menu?category=banh-cat-mieng') }}" class="crumbo-footer-link"><i class="bi bi-chevron-right small"></i> Bánh Cắt Miếng</a>
                         <a href="{{ url('/menu?category=banh-tart') }}" class="crumbo-footer-link"><i class="bi bi-chevron-right small"></i> Bánh Tart &amp; Giỏ Quế Kem</a>
                         <a href="{{ url('/menu?category=banh-tren-dia') }}" class="crumbo-footer-link"><i class="bi bi-chevron-right small"></i> Bánh Thưởng Thức Trên Nĩa</a>
                         <a href="{{ url('/menu?category=banh-dac-biet') }}" class="crumbo-footer-link"><i class="bi bi-chevron-right small"></i> Bánh Ngàn Lớp &amp; Parfait</a>
@@ -67,7 +67,7 @@
                         <a href="{{ url('/cart') }}" class="crumbo-footer-link"><i class="bi bi-chevron-right small"></i> Giỏ bánh &amp; Mã giảm giá</a>
                         <a href="{{ url('/profile') }}" class="crumbo-footer-link"><i class="bi bi-chevron-right small"></i> Sổ địa chỉ nhận bánh</a>
                         @if(auth()->check() && auth()->user()->isAdmin())
-                            <a href="{{ url('/admin/dashboard') }}" class="crumbo-footer-link text-warning"><i class="bi bi-chevron-right small"></i> Cổng Quản trị Admin</a>
+                            <a href="{{ url('/admin/dashboard') }}" class="crumbo-footer-link text-warning"><i class="bi bi-chevron-right small"></i> Cổng Quản trị</a>
                         @endif
                     </div>
                 </div>
@@ -95,10 +95,10 @@
 
             <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-2 pt-3 small text-white-50">
                 <div>
-                    &copy; {{ date('Y') }} <strong class="text-white">CRUMBO Artisan Patisserie &amp; Bakery</strong> — Hệ thống Hỗ trợ Đặt món và Quản lý Đơn hàng.
+                    &copy; {{ date('Y') }} <strong class="text-white">Tiệm Bánh Thủ Công CRUMBO</strong> — Hệ thống Hỗ trợ Đặt món và Quản lý Đơn hàng.
                 </div>
                 <div>
-                    Thiết kế chuẩn 3D Artisan UI • Giao bánh lạnh 45 phút nội thành Hà Nội
+                    Bánh tươi thủ công mỗi sáng • Giao bánh lạnh 45 phút nội thành Hà Nội
                 </div>
             </div>
         </div>
