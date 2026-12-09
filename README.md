@@ -3,14 +3,13 @@
 Website đặt bánh ngọt thủ công và điều phối bếp trực tuyến xây dựng bằng **PHP 8.2 · Laravel 9 MVC · Bootstrap 5 · MySQL 8 (18 bảng)**.
 
 - **Địa chỉ triển khai HTTPS (Live):** https://crumbo-web-production.up.railway.app
-- **Bộ sơ đồ PTTKHT (UML 2.5 — 9 mục bắt buộc):** `docs/Tong_Hop_So_Do_PTTKHT_CRUMBO.html`
-- **Hồ sơ phân công & báo cáo cá nhân:** `docs/Phan_Cong_Va_Bao_Cao_Ca_Nhan_CRUMBO.md`
+- **Hồ sơ phân công & báo cáo cá nhân:** [docs/Phan_Cong_Va_Bao_Cao_Ca_Nhan_CRUMBO.md](docs/Phan_Cong_Va_Bao_Cao_Ca_Nhan_CRUMBO.md)
 - **Lược đồ & dữ liệu mẫu CSDL (18 bảng):** `database/food_ordering.sql`
 
 ## Cấu trúc thư mục
 - `food-ordering/` — Mã nguồn chính Laravel 9 (18 Controllers, 17 Models, 3 Middleware RBAC/Bảo mật, 55 PHPUnit tests, `Dockerfile` + `docker/start.sh`).
 - `database/` — File SQL chuẩn 18 bảng (`food_ordering.sql`).
-- `docs/` — Bộ sơ đồ UML/ERD/Giả mã chuẩn hóa và tài liệu đặc tả dự án.
+- `docs/` — Hồ sơ phân công nhiệm vụ và báo cáo cá nhân của nhóm (`Phan_Cong_Va_Bao_Cao_Ca_Nhan_CRUMBO.md`).
 - `CAKE/` — Thư viện tài nguyên ảnh/video gốc sản phẩm bánh ngọt.
 
 ## Tính năng cốt lõi
@@ -32,5 +31,5 @@ Website đặt bánh ngọt thủ công và điều phối bếp trực tuyến 
 ```bash
 cd food-ordering
 ./vendor/bin/phpunit
-# Kết quả: OK (55 tests, 533 assertions)
+# Kết quả: OK (55 tests, 537 assertions)
 ```
