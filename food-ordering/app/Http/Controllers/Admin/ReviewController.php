@@ -10,17 +10,33 @@ use Illuminate\View\View;
 
 class ReviewController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $reviews = Review::with(['user', 'food'])->orderByDesc('id')->get();
+        $query = Review::with(['user', 'food'])->orderByDesc('id');
+
+        if ($request->filled('rating') && in_array((int) $request->rating, [1, 2, 3, 4, 5], true)) {
+            $query->where('rating', (int) $request->rating);
+        }
+
+        if ($request->filled('status') && in_array($request->status, ['visible', 'hidden'], true)) {
+            $query->where('status', $request->status);
+        }
+
+        $reviews = $query->get();
 
         return view('admin.reviews.index', compact('reviews'));
     }
 
     public function toggleStatus(Request $request, Review $review): RedirectResponse
     {
-        if ($request->filled('admin_reply') && $request->input('action_type') === 'reply') {
-            $reply = trim((string) $request->input('admin_reply'));
+        if ($request->input('action_type') === 'reply') {
+            $reply = trim((string) $request->input('admin_reply', ''));
+            if ($reply === '') {
+                return back()->with('error', 'Vui lòng nhập nội dung phản hồi của tiệm bánh trước khi gửi.');
+            }
+            if (mb_strlen($reply) > 500) {
+                return back()->with('error', 'Nội dung phản hồi không được vượt quá 500 ký tự.');
+            }
             $baseComment = preg_replace('/\s*\[Phản hồi từ CRUMBO:.*\]$/u', '', (string) $review->comment);
             $review->update([
                 'comment' => $baseComment . ' [Phản hồi từ CRUMBO: ' . $reply . ']',

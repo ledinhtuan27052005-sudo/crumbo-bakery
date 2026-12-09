@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\Client\CartController;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -41,12 +42,19 @@ class AuthController extends Controller
                 ->with('error', 'Tài khoản của bạn hiện đang bị khóa. Vui lòng liên hệ hotline 0901.234.567.');
         }
 
+        $guestSessionId = $request->session()->getId();
         Auth::login($user, $request->boolean('remember'));
+        CartController::mergeGuestCartToUser($guestSessionId, $user->id);
         $request->session()->regenerate();
 
         if ($user->isAdmin()) {
             return redirect()->route('admin.dashboard')
                 ->with('success', 'Chào mừng Quản trị viên ' . $user->full_name . ' quay trở lại!');
+        }
+
+        if ($user->isStaff()) {
+            return redirect()->route('admin.orders.kanban')
+                ->with('success', 'Chào mừng Nhân viên ' . $user->full_name . ' vào ca vận hành bếp!');
         }
 
         return redirect()->route('home')
@@ -98,11 +106,13 @@ class AuthController extends Controller
             'status'    => 'active',
         ]);
 
+        $guestSessionId = $request->session()->getId();
         Auth::login($user);
+        CartController::mergeGuestCartToUser($guestSessionId, $user->id);
         $request->session()->regenerate();
 
         return redirect()->route('home')
-            ->with('success', 'Đăng ký thành viên thành công! Nhập mã CRUMBO20 khi đặt bánh để được giảm ngay 20.000đ.');
+            ->with('success', 'Đăng ký thành viên thành công! Chào mừng ' . $user->full_name . ' đến với CRUMBO Patisserie.');
     }
 
     public function logout(Request $request): RedirectResponse

@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Quản Lý Danh Mục Bánh Ngọt — CRUMBO Admin')
+@section('title', 'Quản Lý Danh Mục Bánh Ngọt — CRUMBO Quản Trị')
 
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
@@ -13,7 +13,7 @@
             <i class="bi bi-box-seam-fill"></i> Trang Danh sách Sản phẩm
         </a>
         <a href="{{ route('admin.foods.create') }}" class="btn-crumbo-caramel">
-            <i class="bi bi-plus-circle-fill"></i> Thêm hàng hóa vào Menu
+            <i class="bi bi-plus-circle-fill"></i> Thêm món vào Thực đơn
         </a>
     </div>
 </div>
@@ -64,7 +64,7 @@
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label fw-bold small">Đường dẫn tĩnh (<code>slug</code>)</label>
+                    <label class="form-label fw-bold small">Đường dẫn tĩnh (URL)</label>
                     <input type="text" name="slug" class="form-control" placeholder="banh-croissant-viennoiserie" value="{{ old('slug', $editingCategory->slug ?? '') }}">
                     <small class="text-muted">Để trống hệ thống sẽ tự động tạo từ tên danh mục.</small>
                 </div>
@@ -75,15 +75,15 @@
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label fw-bold small">Thứ tự hiển thị (<code>sort_order</code>) *</label>
+                    <label class="form-label fw-bold small">Thứ tự hiển thị *</label>
                     <input type="number" name="sort_order" min="0" value="{{ old('sort_order', $editingCategory->sort_order ?? ($categories->count() + 1)) }}" class="form-control" required>
                 </div>
 
                 <div class="mb-3">
                     <label class="form-label fw-bold small">Trạng thái hiển thị *</label>
                     <select name="status" class="form-select" required>
-                        <option value="active" {{ old('status', $editingCategory->status ?? 'active') === 'active' ? 'selected' : '' }}>Đang hiển thị (Active)</option>
-                        <option value="hidden" {{ old('status', $editingCategory->status ?? 'active') === 'hidden' ? 'selected' : '' }}>Tạm ẩn (Hidden)</option>
+                        <option value="active" {{ old('status', $editingCategory->status ?? 'active') === 'active' ? 'selected' : '' }}>Đang hiển thị</option>
+                        <option value="hidden" {{ old('status', $editingCategory->status ?? 'active') === 'hidden' ? 'selected' : '' }}>Tạm ẩn</option>
                     </select>
                 </div>
 
@@ -109,9 +109,9 @@
                 <table class="table align-middle">
                     <thead>
                         <tr class="small text-muted text-uppercase">
-                            <th>ID</th>
+                            <th>STT</th>
                             <th>Tên danh mục</th>
-                            <th>Slug</th>
+                            <th>Đường dẫn</th>
                             <th class="text-center">Số món bánh</th>
                             <th>Trạng thái</th>
                             <th class="text-end">Thao tác</th>
@@ -120,7 +120,7 @@
                     <tbody>
                         @forelse($categories as $cat)
                             <tr>
-                                <td class="fw-bold">#{{ $cat->id }}</td>
+                                <td class="fw-bold">#{{ $loop->iteration }}</td>
                                 <td>
                                     <div class="fw-bold">{{ $cat->name }}</div>
                                     <div class="small text-muted">{{ $cat->description }}</div>

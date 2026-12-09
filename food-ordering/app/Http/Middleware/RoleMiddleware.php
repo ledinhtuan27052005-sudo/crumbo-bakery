@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Auth;
 
 class RoleMiddleware
 {
-    public function handle(Request $request, Closure $next, string $role = 'admin')
+    public function handle(Request $request, Closure $next, string ...$roles)
     {
         if (!Auth::check()) {
             return redirect('/login')->with('error', 'Vui lòng đăng nhập để tiếp tục.');
@@ -21,7 +21,8 @@ class RoleMiddleware
             return redirect('/login')->with('error', 'Tài khoản của bạn đã bị khóa.');
         }
 
-        if ($user->role !== $role) {
+        $allowedRoles = !empty($roles) ? $roles : ['admin'];
+        if (!in_array($user->role, $allowedRoles, true)) {
             abort(403, 'Bạn không có quyền truy cập khu vực quản trị này.');
         }
 

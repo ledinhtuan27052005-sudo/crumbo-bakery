@@ -31,10 +31,10 @@ class Module4OrdersKanbanTest extends TestCase
         $this->actingAs($customer)->get('/admin/orders/1/invoice')->assertForbidden();
     }
 
-    public function test_order_can_customer_cancel_only_when_pending_or_confirmed(): void
+    public function test_order_can_customer_cancel_only_when_pending(): void
     {
-        $cancellable = ['pending', 'confirmed'];
-        $nonCancellable = ['preparing', 'ready_to_ship', 'shipping', 'completed', 'cancelled'];
+        $cancellable = ['pending'];
+        $nonCancellable = ['confirmed', 'preparing', 'ready_to_ship', 'shipping', 'completed', 'cancelled'];
 
         foreach ($cancellable as $status) {
             $order = new Order(['order_status' => $status]);

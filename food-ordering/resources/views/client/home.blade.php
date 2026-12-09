@@ -14,7 +14,7 @@
 
     <!-- Tiêu đề lớn BAKE [CRUNCHY] THE COOKI[TASTY]S đúng chuẩn ảnh mẫu -->
     <h1 class="crumbo-hero-title">
-        BAKE <span class="sticker-crunchy">CRUNCHY</span> THE COOKI<span class="sticker-tasty">TASTY</span>S
+        BAKE <span class="sticker-crunchy">CRUNCHY</span> THE <span class="text-nowrap">COOKIES</span> <span class="sticker-tasty">TASTY</span>
     </h1>
 
     <div class="row align-items-center g-4 position-relative" style="z-index: 5;">
@@ -40,7 +40,7 @@
             </p>
 
             <div class="d-flex flex-wrap align-items-center gap-2">
-                <a href="{{ url('/menu') }}" class="btn-crumbo-caramel shadow-sm">
+                <a href="{{ url('/menu/fresh-strawberry-waffle-tartlet') }}" id="heroOrderNowBtn" class="btn-crumbo-caramel shadow-sm">
                     ORDER NOW <i class="bi bi-arrow-right"></i>
                 </a>
                 <a href="{{ url('/my-orders') }}" class="btn-crumbo-outline bg-white shadow-sm">
@@ -96,14 +96,6 @@
                     <img src="{{ asset('images/cakes/FRUITS/choco_drop.png') }}?v=hd" class="hero-fruit-actor" style="width:78px;height:112px;bottom:52px;right:-54px;z-index:7;--sp:-1.0;filter:drop-shadow(0 16px 18px rgba(38,20,12,0.28));animation:fruitFloat4 4.1s ease-in-out infinite;" alt="Chocolate Drop">
                 </div>
 
-                <!-- HOẠT CẢNH NGUYÊN LIỆU BÁNH 6 (Blueberry Panna Parfait Boat — 4 nguyên liệu chọn lọc tinh tế) -->
-                <div class="cake-ingredient-group" data-scene-group="5">
-                    <img src="{{ asset('images/cakes/FRUITS/blueberry_cluster.png') }}?v=hd" class="hero-fruit-actor" style="width:140px;height:122px;top:8%;left:-64px;z-index:8;--sp:1.35;filter:drop-shadow(0 24px 26px rgba(2,132,199,0.36));animation:fruitFloat1 4.2s ease-in-out infinite;" alt="Blueberry Cluster">
-                    <img src="{{ asset('images/cakes/FRUITS/berry_tower.png') }}?v=hd" class="hero-fruit-actor" style="width:104px;height:166px;top:-6px;right:-56px;z-index:8;--sp:-1.25;filter:drop-shadow(0 22px 24px rgba(30,58,138,0.34));animation:fruitFloat3 4.3s ease-in-out infinite;" alt="Berry Tower">
-                    <img src="{{ asset('images/cakes/FRUITS/cookies_cream_scoop.png') }}?v=hd" class="hero-fruit-actor" style="width:96px;height:86px;bottom:14px;left:-38px;z-index:7;--sp:-1.05;filter:drop-shadow(0 18px 20px rgba(2,132,199,0.3));animation:fruitFloat4 4.1s ease-in-out infinite;" alt="Vanilla Blossom Cream">
-                    <img src="{{ asset('images/cakes/FRUITS/twin_raspberries.png') }}?v=hd" class="hero-fruit-actor" style="width:78px;height:66px;bottom:54px;right:-52px;z-index:7;--sp:1.0;filter:drop-shadow(0 16px 18px rgba(190,18,60,0.28));animation:fruitFloat2 3.9s ease-in-out infinite;" alt="Fresh Berry">
-                </div>
-
                 <!-- Ảnh Bánh 3D Trung Tâm CỠ ĐẠI Tách Nền + Đổ Bóng Sâu -->
                 <img id="hero3dCakeImg"
                      src="{{ asset('images/cakes/IMG_REMOVE/5e9e9daea6842b7f959d15a37d13a5b6-removebg-preview.png') }}?v=hd"
@@ -111,25 +103,20 @@
                      alt="Strawberry Waffle Tart 3D">
             </div>
 
-            <!-- Dải điều khiển Hero: Mũi tên Trái/Phải + 6 Dots + Nút Tạm dừng / Tiếp tục -->
-            <div class="d-flex justify-content-center align-items-center gap-2 mt-2 flex-wrap">
-                <button type="button" onclick="prevHeroCake()" class="btn btn-sm bg-white border rounded-circle shadow-sm d-inline-flex align-items-center justify-content-center" style="width:34px;height:34px;color:var(--crumbo-espresso);" title="Bánh trước" aria-label="Bánh trước">
+            <!-- Dải điều khiển Hero: Mũi tên Trái/Phải + 5 Dots -->
+            <div class="d-flex justify-content-center align-items-center gap-2 mt-3 flex-wrap position-relative" style="z-index: 30;">
+                <button type="button" onclick="prevHeroCake()" class="btn btn-sm bg-white border rounded-circle shadow-sm d-inline-flex align-items-center justify-content-center" style="width:34px;height:34px;color:var(--crumbo-espresso);position:relative;z-index:31;" title="Bánh trước" aria-label="Bánh trước">
                     <i class="bi bi-chevron-left fw-bold"></i>
                 </button>
-                <div class="hero-dots-nav" id="heroDotsNav" role="tablist" aria-label="Chọn bánh trưng bày">
+                <div class="hero-dots-nav" id="heroDotsNav" role="tablist" aria-label="Chọn bánh trưng bày" style="position:relative;z-index:31;">
                     <button type="button" onclick="setHeroCake(0)" class="hero-dot" title="Berry Glaze Cheesecake" aria-label="Bánh 1: Berry Glaze Cheesecake"></button>
                     <button type="button" onclick="setHeroCake(1)" class="hero-dot" title="Royal Chocolate Crown" aria-label="Bánh 2: Royal Chocolate Crown"></button>
                     <button type="button" onclick="setHeroCake(2)" class="hero-dot active" title="Strawberry Waffle Tart" aria-label="Bánh 3: Strawberry Waffle Tart"></button>
                     <button type="button" onclick="setHeroCake(3)" class="hero-dot" title="Blueberry Ganache Stack" aria-label="Bánh 4: Blueberry Ganache Stack"></button>
                     <button type="button" onclick="setHeroCake(4)" class="hero-dot" title="Espresso Choco Macaron" aria-label="Bánh 5: Espresso Choco Macaron"></button>
-                    <button type="button" onclick="setHeroCake(5)" class="hero-dot" title="Blueberry Panna Parfait Boat" aria-label="Bánh 6: Blueberry Panna Parfait Boat"></button>
                 </div>
-                <button type="button" onclick="nextHeroCake()" class="btn btn-sm bg-white border rounded-circle shadow-sm d-inline-flex align-items-center justify-content-center" style="width:34px;height:34px;color:var(--crumbo-espresso);" title="Bánh tiếp theo" aria-label="Bánh tiếp theo">
+                <button type="button" onclick="nextHeroCake()" class="btn btn-sm bg-white border rounded-circle shadow-sm d-inline-flex align-items-center justify-content-center" style="width:34px;height:34px;color:var(--crumbo-espresso);position:relative;z-index:31;" title="Bánh tiếp theo" aria-label="Bánh tiếp theo">
                     <i class="bi bi-chevron-right fw-bold"></i>
-                </button>
-                <button type="button" id="heroPausePlayBtn" onclick="toggleHeroAutoPlay()" class="btn btn-sm bg-white border rounded-pill shadow-sm d-inline-flex align-items-center gap-1 px-3 fw-bold" style="height:34px;font-size:0.74rem;color:var(--crumbo-espresso);" title="Tạm dừng / Tiếp tục chuyển bánh tự động">
-                    <i class="bi bi-pause-fill" id="heroPausePlayIcon"></i>
-                    <span id="heroPausePlayText">Tạm dừng</span>
                 </button>
             </div>
         </div>
@@ -173,6 +160,7 @@
 const heroCakes = [
     {
         img: "{{ asset('images/cakes/IMG_REMOVE/berry_glaze_cheesecake.png') }}?v=hd",
+        url: "{{ url('/menu/raspberry-coulis-ny-cheesecake') }}",
         pos: "left",
         price: "65.000đ",
         title: "Berry Glaze Cheesecake",
@@ -187,6 +175,7 @@ const heroCakes = [
     },
     {
         img: "{{ asset('images/cakes/IMG_REMOVE/c46f3bd4ebc9fa86f9dd16e3210cfbb6-removebg-preview.png') }}?v=hd",
+        url: "{{ url('/menu/crumbo-royal-chocolate-crown-cake') }}",
         pos: "center",
         price: "439.000đ",
         title: "Royal Chocolate Crown",
@@ -201,6 +190,7 @@ const heroCakes = [
     },
     {
         img: "{{ asset('images/cakes/IMG_REMOVE/5e9e9daea6842b7f959d15a37d13a5b6-removebg-preview.png') }}?v=hd",
+        url: "{{ url('/menu/fresh-strawberry-waffle-tartlet') }}",
         pos: "right",
         price: "49.000đ",
         title: "Strawberry Waffle Tart",
@@ -215,6 +205,7 @@ const heroCakes = [
     },
     {
         img: "{{ asset('images/cakes/IMG_REMOVE/75b08dd4424e393d5edaf620fca44425-removebg-preview.png') }}?v=hd",
+        url: "{{ url('/menu/blueberry-ganache-croissant-cake') }}",
         pos: "center",
         price: "68.000đ",
         title: "Blueberry Ganache Stack",
@@ -229,6 +220,7 @@ const heroCakes = [
     },
     {
         img: "{{ asset('images/cakes/IMG_REMOVE/espresso_choco_macaron.png') }}?v=hd",
+        url: "{{ url('/menu/espresso-coffee-bean-dark-ganache-macaron') }}",
         pos: "left",
         price: "52.000đ",
         title: "Espresso Choco Macaron",
@@ -240,20 +232,6 @@ const heroCakes = [
         pill1Txt: "Ganache Sô-cô-la Đen 72%",
         pill2Img: "{{ asset('images/cakes/FRUITS/ganache_swirl.png') }}?v=hd",
         pill2Txt: "Cà Phê Espresso & Kem Vani"
-    },
-    {
-        img: "{{ asset('images/cakes/IMG_REMOVE/blueberry_parfait_boat.png') }}?v=hd",
-        pos: "center",
-        price: "79.000đ",
-        title: "Blueberry Panna Parfait",
-        giantTitle: "BLUEBERRY<br>PARFAIT BOAT",
-        sub: "Crystal Boat Pudding & Berry Cookies",
-        badge: "THUYỀN PHA LÊ PUDDING VIỆT QUẤT • BÁNH QUY & NHO XANH",
-        desc: "Thuyền pha lê bày bánh Pudding kem sữa việt quất 2 tầng mềm núng nính, kết hợp bánh quy việt quất, nho mẫu đơn, mâm xôi đen và thạch quả mọng.",
-        pill1Img: "{{ asset('images/cakes/FRUITS/blueberry_cluster.png') }}?v=hd",
-        pill1Txt: "Việt Quất & Mâm Xôi Tươi",
-        pill2Img: "{{ asset('images/cakes/FRUITS/cookies_cream_scoop.png') }}?v=hd",
-        pill2Txt: "Pudding Kem Sữa & Bánh Quy"
     }
 ];
 let currentHeroIdx = 2;
@@ -271,6 +249,10 @@ heroCakes.forEach(c => {
 function setHeroCake(idx) {
     currentHeroIdx = idx;
     const item = heroCakes[idx];
+    const orderNowBtn = document.getElementById('heroOrderNowBtn');
+    if (orderNowBtn && item.url) {
+        orderNowBtn.href = item.url;
+    }
     const heroCard = document.getElementById('crumboHeroCard');
     if (heroCard) {
         heroCard.classList.remove('hero-theme-0', 'hero-theme-1', 'hero-theme-2', 'hero-theme-3', 'hero-theme-4', 'hero-theme-5');
@@ -514,17 +496,52 @@ document.addEventListener('DOMContentLoaded', () => {
     @endphp
 
     <div class="patisserie-couture-grid">
+        @php
+            $extraHorizontalPositions = ['couture-pos-7', 'couture-pos-8', 'couture-pos-6', 'couture-pos-5', 'couture-pos-4'];
+            $extraBadgeStyles = [
+                ['badge_bg' => '#065f46', 'badge_color' => '#ffffff', 'fruit1' => 'images/cakes/FRUITS/cocoa_powder.png'],
+                ['badge_bg' => '#0369a1', 'badge_color' => '#ffffff', 'fruit1' => 'images/cakes/FRUITS/blueberry_cluster.png'],
+                ['badge_bg' => '#92400e', 'badge_color' => '#ffffff', 'fruit1' => 'images/cakes/FRUITS/floating_choco_chunks.png'],
+                ['badge_bg' => '#5b21b6', 'badge_color' => '#ffffff', 'fruit1' => 'images/cakes/FRUITS/blueberry_cluster.png'],
+                ['badge_bg' => '#9d174d', 'badge_color' => '#ffffff', 'fruit1' => 'images/cakes/FRUITS/twin_raspberries.png'],
+            ];
+        @endphp
         @foreach($categories as $idx => $cat)
             @php
                 $cIdx = $idx + 1;
-                $meta = $coutureMeta[$cat->id] ?? $coutureMeta[$cIdx] ?? $coutureMeta[1];
+                $cNumLabel = str_pad((string) $cIdx, 2, '0', STR_PAD_LEFT);
+
+                // Luôn lấy class bố cục theo vị trí hiển thị ($cIdx) để các khối mới (#09+) đồng bộ hàng ngang 4 cột
+                $posClass = $cIdx <= 8
+                    ? ('couture-pos-' . $cIdx)
+                    : $extraHorizontalPositions[($cIdx - 9) % count($extraHorizontalPositions)];
+
+                if (isset($coutureMeta[$cat->id])) {
+                    $meta = $coutureMeta[$cat->id];
+                } else {
+                    $extraStyle = $extraBadgeStyles[max(0, $cIdx - 9) % count($extraBadgeStyles)];
+                    $matchedFood = $foods->firstWhere('category_id', $cat->id)
+                        ?? $foods->firstWhere('slug', $cat->slug)
+                        ?? $foods->first(fn($f) => mb_strtolower(trim($f->name)) === mb_strtolower(trim($cat->name)));
+                    $fallbackMeta = $coutureMeta[(($cIdx - 1) % 8) + 1];
+                    $meta = [
+                        'img'         => $matchedFood ? $matchedFood->image : $fallbackMeta['img'],
+                        'fruit1'      => $extraStyle['fruit1'],
+                        'fruit2'      => null,
+                        'badge_bg'    => $extraStyle['badge_bg'],
+                        'badge_color' => $extraStyle['badge_color'],
+                        'dark'        => false,
+                    ];
+                }
+
                 $isDark = !empty($meta['dark']);
+                $isPngImg = str_ends_with(strtolower((string) $meta['img']), '.png');
             @endphp
 
             @if($cIdx === 1)
                 <!-- KHỐI #01: TRỤ VÒM CUNG HOÀNG GIA 2 TẦNG (CHIẾM 4 CỘT DỌC × 2 HÀNG BÊN TRÁI) -->
-                <a href="{{ url('/menu?category=' . $cat->slug) }}" class="couture-cat-card {{ $meta['pos'] }}">
-                    <span class="couture-num-watermark" style="top:18px;right:24px;">01</span>
+                <a href="{{ url('/menu?category=' . $cat->slug) }}" class="couture-cat-card {{ $posClass }}">
+                    <span class="couture-num-watermark" style="top:18px;right:24px;">{{ $cNumLabel }}</span>
                     <div>
                         <span class="badge rounded-pill px-3 py-1 mb-2" style="background:{{ $meta['badge_bg'] }};color:{{ $meta['badge_color'] }};font-weight:800;font-size:0.7rem;">
                             {{ $cat->foods_count }} MẪU BÁNH
@@ -534,9 +551,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     <div class="position-relative my-2 d-flex align-items-center justify-content-center" style="width:100%;min-height:230px;">
                         <div class="couture-cake-halo" style="width:230px;height:230px;"></div>
-                        <img src="{{ asset($meta['fruit1']) }}?v=hd" class="couture-mini-fruit" style="width:58px;height:58px;top:4px;left:14px;" alt="Fruit Accent">
-                        <img src="{{ asset($meta['fruit2']) }}?v=hd" class="couture-mini-fruit" style="width:62px;height:66px;bottom:6px;right:12px;" alt="Berry Accent">
-                        <img src="{{ asset($meta['img']) }}?v=hd" class="couture-cake-img" style="width:225px;height:210px;" alt="{{ $cat->name }}">
+                        @if(!empty($meta['fruit1']))
+                            <img src="{{ asset($meta['fruit1']) }}?v=hd" class="couture-mini-fruit" style="width:58px;height:58px;top:4px;left:14px;" alt="Fruit Accent">
+                        @endif
+                        @if(!empty($meta['fruit2']))
+                            <img src="{{ asset($meta['fruit2']) }}?v=hd" class="couture-mini-fruit" style="width:62px;height:66px;bottom:6px;right:12px;" alt="Berry Accent">
+                        @endif
+                        <img src="{{ asset($meta['img']) }}?v=hd" class="couture-cake-img" style="width:225px;height:210px;{{ $isPngImg ? '' : 'object-fit:cover;border-radius:24px;' }}" alt="{{ $cat->name }}">
                     </div>
 
                     <span class="couture-explore-pill">
@@ -545,8 +566,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 </a>
             @elseif($cIdx === 3)
                 <!-- KHỐI #03: LÁ BO CHÉO NGHỆ THUẬT (3 CỘT HÀNG 1 BÊN PHẢI) -->
-                <a href="{{ url('/menu?category=' . $cat->slug) }}" class="couture-cat-card {{ $meta['pos'] }}">
-                    <span class="couture-num-watermark" style="bottom:10px;right:16px;font-size:4.2rem;">03</span>
+                <a href="{{ url('/menu?category=' . $cat->slug) }}" class="couture-cat-card {{ $posClass }}">
+                    <span class="couture-num-watermark" style="bottom:10px;right:16px;font-size:4.2rem;">{{ $cNumLabel }}</span>
                     <div>
                         <span class="badge rounded-pill px-2 py-1 mb-2" style="background:{{ $meta['badge_bg'] }};color:{{ $meta['badge_color'] }};font-weight:800;font-size:0.66rem;">
                             {{ $cat->foods_count }} MÓN
@@ -558,15 +579,17 @@ document.addEventListener('DOMContentLoaded', () => {
                             Xem ngay <i class="bi bi-arrow-right"></i>
                         </span>
                         <div class="position-relative">
-                            <img src="{{ asset($meta['fruit1']) }}?v=hd" class="couture-mini-fruit" style="width:52px;height:64px;top:-22px;left:-20px;" alt="Fruit">
-                            <img src="{{ asset($meta['img']) }}?v=hd" class="couture-cake-img" style="width:128px;height:122px;margin-bottom:-8px;margin-right:-6px;" alt="{{ $cat->name }}">
+                            @if(!empty($meta['fruit1']))
+                                <img src="{{ asset($meta['fruit1']) }}?v=hd" class="couture-mini-fruit" style="width:52px;height:64px;top:-22px;left:-20px;" alt="Fruit">
+                            @endif
+                            <img src="{{ asset($meta['img']) }}?v=hd" class="couture-cake-img" style="width:128px;height:122px;margin-bottom:-8px;margin-right:-6px;{{ $isPngImg ? '' : 'object-fit:cover;border-radius:20px;' }}" alt="{{ $cat->name }}">
                         </div>
                     </div>
                 </a>
             @else
-                <!-- CÁC KHỐI NGANG ĐA HÌNH HỌC (#02, #04, #05, #06, #07, #08) -->
-                <a href="{{ url('/menu?category=' . $cat->slug) }}" class="couture-cat-card {{ $meta['pos'] }}">
-                    <span class="couture-num-watermark" style="top:10px;right:18px;font-size:4.4rem;{{ $isDark ? 'color:#fff;opacity:0.1;' : '' }}">0{{ $cIdx }}</span>
+                <!-- CÁC KHỐI NGANG ĐA HÌNH HỌC (#02, #04, #05, #06, #07, #08, #09+...) -->
+                <a href="{{ url('/menu?category=' . $cat->slug) }}" class="couture-cat-card {{ $posClass }}">
+                    <span class="couture-num-watermark" style="top:10px;right:18px;font-size:4.4rem;{{ $isDark ? 'color:#fff;opacity:0.1;' : '' }}">{{ $cNumLabel }}</span>
                     <div class="pe-2 position-relative" style="z-index:3;max-width:60%;">
                         <span class="badge rounded-pill px-2 py-1 mb-2" style="background:{{ $meta['badge_bg'] }};color:{{ $meta['badge_color'] }};font-weight:800;font-size:0.66rem;">
                             {{ $cat->foods_count }} MÓN
@@ -589,7 +612,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         @endif
                         <img src="{{ asset($meta['img']) }}?v=hd"
                              class="couture-cake-img"
-                             style="width:{{ $cIdx === 2 ? '172px' : '142px' }};height:{{ $cIdx === 2 ? '156px' : '136px' }};"
+                             style="width:{{ $cIdx === 2 ? '172px' : '142px' }};height:{{ $cIdx === 2 ? '156px' : '136px' }};{{ $isPngImg ? '' : 'object-fit:cover;border-radius:20px;' }}"
                              alt="{{ $cat->name }}">
                     </div>
                 </a>
@@ -599,21 +622,23 @@ document.addEventListener('DOMContentLoaded', () => {
 </section>
 
 <!-- =====================================================================
-     PHẦN 2: TOP BÁNH ĐƯỢC ĐẶT NHIỀU NHẤT TUẦN QUA — VÒNG QUAY NỬA HÌNH TRÒN KHÔNG KHUNG & TAG GIÁ
+     PHẦN 2: TOP BÁNH ĐƯỢC ĐẶT NHIỀU NHẤT TUẦN QUA — VÒNG QUAY NỬA HÌNH TRÒN ĐỒNG BỘ TOP 5 THỰC TẾ
      ===================================================================== -->
 @php
-    $wheelFoods = $featuredFoods->take(6)->values();
+    $wheelFoods = ($topSellingFoods ?? collect())->take(5)->values();
     $firstWheelFood = $wheelFoods->first();
+    $wheelCount = $wheelFoods->count();
     $wheelPalettes = [
         ['accent' => '#be123c', 'aura_core' => 'rgba(251, 113, 133, 0.42)', 'aura_mid' => 'rgba(255, 228, 234, 0.28)'],
         ['accent' => '#b45309', 'aura_core' => 'rgba(245, 158, 11, 0.40)', 'aura_mid' => 'rgba(254, 243, 199, 0.28)'],
         ['accent' => '#6d28d9', 'aura_core' => 'rgba(167, 139, 250, 0.38)', 'aura_mid' => 'rgba(237, 233, 254, 0.26)'],
         ['accent' => '#c2410c', 'aura_core' => 'rgba(251, 146, 60, 0.42)', 'aura_mid' => 'rgba(255, 237, 213, 0.28)'],
         ['accent' => '#0f766e', 'aura_core' => 'rgba(45, 212, 191, 0.36)', 'aura_mid' => 'rgba(204, 251, 241, 0.26)'],
-        ['accent' => '#9d174d', 'aura_core' => 'rgba(244, 114, 182, 0.40)', 'aura_mid' => 'rgba(252, 231, 243, 0.28)'],
     ];
     $wheelJsonData = $wheelFoods->map(function($f, $idx) use ($wheelPalettes) {
         $pal = $wheelPalettes[$idx % count($wheelPalettes)];
+        $sold = (int) ($f->total_sold ?? 0);
+        $rating = number_format((float) ($f->avg_rating ?? 5.0), 1);
         return [
             'id' => $f->id,
             'rank' => '#0' . ($idx + 1),
@@ -626,8 +651,8 @@ document.addEventListener('DOMContentLoaded', () => {
             'price_fmt' => number_format($f->effectivePrice(), 0, ',', '.') . 'đ',
             'old_price_fmt' => $f->sale_price ? number_format($f->price, 0, ',', '.') . 'đ' : '',
             'prep_time' => ($f->preparation_time ?? 20) . ' phút chuẩn bị',
-            'orders_week' => (360 - $idx * 34) . '+ lượt đặt tuần qua',
-            'rating' => number_format(4.9 - ($idx * 0.03), 1),
+            'orders_week' => $sold . ' lượt đã bán',
+            'rating' => $rating,
             'accent' => $pal['accent'],
             'aura_core' => $pal['aura_core'],
             'aura_mid' => $pal['aura_mid'],
@@ -645,12 +670,14 @@ document.addEventListener('DOMContentLoaded', () => {
             <h2 class="crumbo-display fs-2 mb-0">TOP BÁNH ĐƯỢC ĐẶT NHIỀU NHẤT TUẦN QUA</h2>
         </div>
         <div class="d-flex align-items-center gap-2 mt-2 mt-md-0">
-            <button type="button" onclick="stepBestsellerWheel(-1)" class="wheel-spin-btn" title="Xoay bánh trước">
-                <i class="bi bi-chevron-up"></i>
-            </button>
-            <button type="button" onclick="stepBestsellerWheel(1)" class="wheel-spin-btn" title="Xoay bánh tiếp theo">
-                <i class="bi bi-chevron-down"></i>
-            </button>
+            @if($wheelCount > 1)
+                <button type="button" onclick="stepBestsellerWheel(-1)" class="wheel-spin-btn" title="Xoay bánh trước">
+                    <i class="bi bi-chevron-up"></i>
+                </button>
+                <button type="button" onclick="stepBestsellerWheel(1)" class="wheel-spin-btn" title="Xoay bánh tiếp theo">
+                    <i class="bi bi-chevron-down"></i>
+                </button>
+            @endif
             <a href="{{ url('/menu') }}" class="btn-crumbo-outline bg-white ms-1">
                 Xem tất cả <i class="bi bi-arrow-right"></i>
             </a>
@@ -659,19 +686,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
     @if($firstWheelFood)
     <div class="row g-4 align-items-center">
-        <!-- NỬA TRÁI (6/12): VÒNG QUAY NỬA HÌNH TRÒN HIỂN THỊ BÁNH TỰ DO KHÔNG KHUNG -->
+        <!-- NỬA TRÁI (6/12): VÒNG QUAY NỬA HÌNH TRÒN GỌN GÀNG KHÔNG ĐÈ CHỮ -->
         <div class="col-lg-6">
             <div class="bestseller-semicircle-stage" id="bestsellerSemicircleStage">
-                <!-- Đường cung nửa hình tròn nét đứt & Hào quang màu loang Ombré -->
                 <div class="semicircle-orbit-track"></div>
 
-                <!-- Bánh xe xoay 360 độ (Chỉ hiển thị 3 bánh thuộc nửa hình tròn bên phải: -60°, 0°, +60°) -->
                 <div class="bestseller-orbit-wheel" id="bestsellerOrbitWheel">
                     @foreach($wheelFoods as $wIdx => $wFood)
                         @php
-                            $spokeAngle = $wIdx * 60;
-                            $totalW = $wheelFoods->count();
-                            $spokeState = $wIdx === 0 ? 'active-spoke' : (($wIdx === 1 || $wIdx === $totalW - 1) ? 'neighbor-spoke' : 'back-spoke');
+                            if ($wheelCount === 1) {
+                                $spokeAngle = 0;
+                                $spokeState = 'active-spoke';
+                            } elseif ($wheelCount === 2) {
+                                $spokeAngle = $wIdx === 0 ? 0 : 66;
+                                $spokeState = $wIdx === 0 ? 'active-spoke' : 'neighbor-spoke';
+                            } elseif ($wheelCount === 3) {
+                                $spokeAngle = $wIdx === 0 ? 0 : ($wIdx === 1 ? 66 : -66);
+                                $spokeState = $wIdx === 0 ? 'active-spoke' : 'neighbor-spoke';
+                            } else {
+                                $spokeAngle = $wIdx * (360 / $wheelCount);
+                                $spokeState = $wIdx === 0 ? 'active-spoke' : (($wIdx === 1 || $wIdx === $wheelCount - 1) ? 'neighbor-spoke' : 'back-spoke');
+                            }
+                            $isWheelPng = str_ends_with(strtolower((string) $wFood->image), '.png');
                         @endphp
                         <div class="wheel-cake-spoke {{ $spokeState }}"
                              data-wheel-idx="{{ $wIdx }}"
@@ -680,7 +716,9 @@ document.addEventListener('DOMContentLoaded', () => {
                             <div class="wheel-cake-upright">
                                 <div class="wheel-cake-plate" title="{{ $wFood->name }}">
                                     <span class="wheel-rank-mini-pill">#0{{ $wIdx + 1 }}</span>
-                                    <img src="{{ asset($wFood->image) }}?v=hd" alt="{{ $wFood->name }}">
+                                    <img src="{{ asset($wFood->image) }}?v=hd"
+                                         class="{{ $isWheelPng ? '' : 'is-photo-cake' }}"
+                                         alt="{{ $wFood->name }}">
                                 </div>
                             </div>
                         </div>
@@ -701,12 +739,12 @@ document.addEventListener('DOMContentLoaded', () => {
                         {{ $firstWheelFood->category->name ?? 'Artisan Patisserie' }}
                     </span>
                     <span class="small fw-bold ms-sm-auto" style="color:#b45309;" id="wheelInfoStats">
-                        <i class="bi bi-star-fill text-warning"></i> 4.9 • 360+ lượt đặt tuần qua
+                        <i class="bi bi-star-fill text-warning"></i> {{ number_format((float) ($firstWheelFood->avg_rating ?? 5.0), 1) }} • {{ (int) ($firstWheelFood->total_sold ?? 0) }} lượt đã bán
                     </span>
                 </div>
 
                 <!-- Tên bánh chữ lớn trải rộng hài hòa -->
-                <h3 class="hero-cake-display-name mb-3" id="wheelInfoTitle" style="font-size:clamp(2.15rem, 3.3vw, 3.05rem);--hero-title-accent:#be123c;">
+                <h3 class="hero-cake-display-name mb-3" id="wheelInfoTitle" style="font-size:clamp(2.05rem, 3.1vw, 2.9rem);--hero-title-accent:#be123c;">
                     {{ $firstWheelFood->name }}
                 </h3>
 
@@ -728,7 +766,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     </span>
                 </div>
 
-                <!-- Cụm Tag Giá Quần Áo + Chọn Nhanh 6 Bánh + Nút Đặt Mua Cân Đối -->
+                <!-- Cụm Tag Giá Quần Áo + Chọn Nhanh Tối Đa 5 Bánh + Nút Đặt Mua Cân Đối -->
                 <div class="bestseller-action-hangtag-row">
                     <!-- TAG GIÁ NHƯ TAG QUẦN ÁO ĐẶT Ở KHUNG NỘI DUNG -->
                     <div class="clothing-hangtag-anchor" id="wheelClothingHangTag">
@@ -756,30 +794,27 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>
                     </div>
 
-                    <!-- Cột Chọn nhanh 6 bánh & Nút Đặt Hàng -->
+                    <!-- Cột Chọn nhanh tối đa 5 bánh & Nút Đặt Hàng -->
                     <div class="flex-grow-1">
-                        <div class="wheel-quick-Selector mb-3" id="wheelQuickPills">
-                            @foreach($wheelFoods as $qIdx => $qFood)
-                                <button type="button"
-                                        class="wheel-quick-pill {{ $qIdx === 0 ? 'active' : '' }}"
-                                        data-quick-idx="{{ $qIdx }}"
-                                        onclick="spinBestsellerWheelTo({{ $qIdx }})"
-                                        title="{{ $qFood->name }}">
-                                    <img src="{{ asset($qFood->image) }}?v=hd" alt="{{ $qFood->name }}">
-                                    <span>#0{{ $qIdx + 1 }}</span>
-                                </button>
-                            @endforeach
-                        </div>
+                        @if($wheelCount > 1)
+                            <div class="wheel-quick-Selector mb-3" id="wheelQuickPills">
+                                @foreach($wheelFoods as $qIdx => $qFood)
+                                    <button type="button"
+                                            class="wheel-quick-pill {{ $qIdx === 0 ? 'active' : '' }}"
+                                            data-quick-idx="{{ $qIdx }}"
+                                            onclick="spinBestsellerWheelTo({{ $qIdx }})"
+                                            title="{{ $qFood->name }}">
+                                        <img src="{{ asset($qFood->image) }}?v=hd" alt="{{ $qFood->name }}">
+                                        <span>#0{{ $qIdx + 1 }}</span>
+                                    </button>
+                                @endforeach
+                            </div>
+                        @endif
 
                         <div class="d-flex flex-wrap align-items-center gap-2">
-                            <form action="{{ url('/cart/add') }}" method="POST" class="flex-grow-1">
-                                @csrf
-                                <input type="hidden" name="food_id" id="wheelCartFoodId" value="{{ $firstWheelFood->id }}">
-                                <input type="hidden" name="quantity" value="1">
-                                <button type="submit" class="btn-crumbo-caramel w-100 justify-content-center py-3 px-4">
-                                    <i class="bi bi-bag-plus-fill"></i> ĐẶT BÁNH NGAY
-                                </button>
-                            </form>
+                            <a href="{{ url('/menu/' . $firstWheelFood->slug) }}" id="wheelOrderBtn" class="btn-crumbo-caramel flex-grow-1 justify-content-center py-3 px-4">
+                                <i class="bi bi-bag-plus-fill"></i> ĐẶT BÁNH NGAY
+                            </a>
                             <a href="{{ url('/menu/' . $firstWheelFood->slug) }}" id="wheelDetailLink" class="btn-crumbo-outline bg-white py-3 px-3">
                                 Chi tiết <i class="bi bi-arrow-up-right"></i>
                             </a>
@@ -789,6 +824,15 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
         </div>
     </div>
+    @else
+        <div class="crumbo-section-card text-center py-5 mt-3 mb-0">
+            <i class="bi bi-award fs-1 text-warning d-block mb-2"></i>
+            <h4 class="crumbo-display fs-4 mb-2">CHƯA CÓ SẢN PHẨM BÁN CHẠY NÀO</h4>
+            <p class="text-muted small mb-3">Danh sách Top 5 bánh bán chạy nhất sẽ tự động đồng bộ ngay khi có đơn hàng đặt mua mới tại CRUMBO.</p>
+            <a href="{{ url('/menu') }}" class="btn-crumbo-caramel">
+                <i class="bi bi-cake2"></i> Khám phá Thực đơn ngay
+            </a>
+        </div>
     @endif
 </section>
 
@@ -802,26 +846,44 @@ function spinBestsellerWheelTo(targetIdx) {
     if (!bestsellerWheelData || !bestsellerWheelData.length) return;
     const total = bestsellerWheelData.length;
     targetIdx = ((targetIdx % total) + total) % total;
-
-    // Tính góc xoay ngắn nhất để đưa bánh targetIdx về đúng đỉnh 0 độ bên phải
-    const targetBaseDeg = -targetIdx * (360 / total);
-    let diff = ((targetBaseDeg - curWheelDeg) % 360 + 540) % 360 - 180;
-    curWheelDeg += diff;
     curWheelIdx = targetIdx;
 
     const stage = document.getElementById('bestsellerSemicircleStage');
-    if (stage) {
-        stage.style.setProperty('--wheel-deg', curWheelDeg + 'deg');
-    }
 
-    // Chỉ hiển thị 3 bánh thuộc nửa vòng tròn bên phải (-60°, 0°, +60°), ẩn 3 bánh phía sau
-    document.querySelectorAll('#bestsellerOrbitWheel .wheel-cake-spoke').forEach(sp => {
-        const sIdx = parseInt(sp.getAttribute('data-wheel-idx'), 10);
-        const rel = ((sIdx - targetIdx) % total + total) % total;
-        sp.classList.toggle('active-spoke', rel === 0);
-        sp.classList.toggle('neighbor-spoke', rel === 1 || rel === total - 1);
-        sp.classList.toggle('back-spoke', rel > 1 && rel < total - 1);
-    });
+    if (total >= 4) {
+        // Xoay tròn mượt trên quỹ đạo cho 4–5 bánh
+        const targetBaseDeg = -targetIdx * (360 / total);
+        let diff = ((targetBaseDeg - curWheelDeg) % 360 + 540) % 360 - 180;
+        curWheelDeg += diff;
+        if (stage) {
+            stage.style.setProperty('--wheel-deg', curWheelDeg + 'deg');
+        }
+        document.querySelectorAll('#bestsellerOrbitWheel .wheel-cake-spoke').forEach(sp => {
+            const sIdx = parseInt(sp.getAttribute('data-wheel-idx'), 10);
+            const rel = ((sIdx - targetIdx) % total + total) % total;
+            sp.classList.toggle('active-spoke', rel === 0);
+            sp.classList.toggle('neighbor-spoke', rel === 1 || rel === total - 1);
+            sp.classList.toggle('back-spoke', rel > 1 && rel < total - 1);
+        });
+    } else {
+        // Bố cục gọn trên nửa vòng phải khi có 1–3 bánh đã bán
+        curWheelDeg = 0;
+        if (stage) {
+            stage.style.setProperty('--wheel-deg', '0deg');
+        }
+        document.querySelectorAll('#bestsellerOrbitWheel .wheel-cake-spoke').forEach(sp => {
+            const sIdx = parseInt(sp.getAttribute('data-wheel-idx'), 10);
+            const rel = ((sIdx - targetIdx) % total + total) % total;
+            let deg = 0;
+            if (rel === 0) deg = 0;
+            else if (rel === 1) deg = 66;
+            else deg = -66;
+            sp.style.setProperty('--spoke-deg', deg + 'deg');
+            sp.classList.toggle('active-spoke', rel === 0);
+            sp.classList.toggle('neighbor-spoke', rel !== 0);
+            sp.classList.remove('back-spoke');
+        });
+    }
 
     // Đồng bộ nút chọn nhanh
     document.querySelectorAll('#wheelQuickPills .wheel-quick-pill').forEach(btn => {
@@ -830,6 +892,12 @@ function spinBestsellerWheelTo(targetIdx) {
     });
 
     const item = bestsellerWheelData[targetIdx];
+
+    // Cập nhật ngay link đặt bánh & xem chi tiết sang đúng trang bánh đang chọn
+    const wheelOrderBtnImmediate = document.getElementById('wheelOrderBtn');
+    const wheelDetailImmediate = document.getElementById('wheelDetailLink');
+    if (wheelOrderBtnImmediate && item.url) wheelOrderBtnImmediate.href = item.url;
+    if (wheelDetailImmediate && item.url) wheelDetailImmediate.href = item.url;
 
     // Cập nhật màu loang Ombré theo bánh đang hiển thị
     const sec = document.getElementById('bestsellerWheelSection');
@@ -865,7 +933,7 @@ function spinBestsellerWheelTo(targetIdx) {
         const titleEl = document.getElementById('wheelInfoTitle');
         const descEl = document.getElementById('wheelInfoDesc');
         const prepEl = document.getElementById('wheelInfoPrep');
-        const cartIdEl = document.getElementById('wheelCartFoodId');
+        const orderEl = document.getElementById('wheelOrderBtn');
         const detailEl = document.getElementById('wheelDetailLink');
 
         if (rankEl) rankEl.innerHTML = '<i class="bi bi-crown-fill me-1"></i> TOP ' + item.rank;
@@ -877,7 +945,7 @@ function spinBestsellerWheelTo(targetIdx) {
         }
         if (descEl) descEl.innerText = item.desc;
         if (prepEl) prepEl.innerText = item.prep_time;
-        if (cartIdEl) cartIdEl.value = item.id;
+        if (orderEl) orderEl.href = item.url;
         if (detailEl) detailEl.href = item.url;
 
         if (panel) {
@@ -888,6 +956,7 @@ function spinBestsellerWheelTo(targetIdx) {
 }
 
 function stepBestsellerWheel(delta) {
+    if (!bestsellerWheelData || bestsellerWheelData.length <= 1) return;
     spinBestsellerWheelTo(curWheelIdx + delta);
 }
 function pauseBestsellerWheel() {
@@ -895,6 +964,7 @@ function pauseBestsellerWheel() {
 }
 function resumeBestsellerWheel() {
     pauseBestsellerWheel();
+    if (!bestsellerWheelData || bestsellerWheelData.length <= 1) return;
     wheelAutoTimer = setInterval(() => {
         stepBestsellerWheel(1);
     }, 5200);
@@ -905,14 +975,19 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 
 <!-- =====================================================================
-     PHẦN 3: BANNER KHUYẾN MÃI — BỐ CỤC TẤM VÉ HOÀNG GIA ĐỤC LỖ (PERFORATED ROYAL TICKET)
+     PHẦN 3: BANNER KHUYẾN MÃI — ĐỒNG BỘ TỐI ĐA 3 MÃ CÒN HẠN GẦN NHẤT + ĐẾM NGƯỢC THỰC TẾ
      ===================================================================== -->
+@php
+    $activePromoCoupons = ($coupons ?? collect())->take(3)->values();
+    $maxPercentDiscount = (int) ($activePromoCoupons->where('discount_type', 'percent')->max('discount_value') ?? 0);
+    $soonestPromo = $soonestCoupon ?? $activePromoCoupons->first(fn($c) => $c->end_date !== null);
+@endphp
 <section class="crumbo-promo-banner">
     <img src="{{ asset('images/cakes/FRUITS/chocolate_drip.png') }}?v=hd" style="position:absolute;top:-10px;right:12%;width:290px;opacity:0.45;pointer-events:none;" alt="Chocolate Drip">
     <img src="{{ asset('images/cakes/FRUITS/strawberry_slices_arc.png') }}?v=hd" style="position:absolute;bottom:-18px;left:36%;width:130px;opacity:0.28;pointer-events:none;" alt="Strawberries">
 
     <div class="row align-items-center g-4 position-relative" style="z-index: 3;">
-        <!-- Cột Trái (7/12): Sân khấu Flash Sale + Đồng hồ đếm ngược + Bánh 3D -->
+        <!-- Cột Trái (7/12): Sân khấu Ưu đãi + Đồng hồ đếm ngược chạy thật theo mã sắp hết hạn nhất -->
         <div class="col-lg-7">
             <div class="row align-items-center g-3">
                 <div class="col-md-7">
@@ -920,32 +995,44 @@ document.addEventListener('DOMContentLoaded', () => {
                         <i class="bi bi-lightning-charge-fill me-1"></i> FLASH SALE TRONG NGÀY
                     </span>
                     <h2 class="crumbo-display text-white fs-2 mb-2">
-                        ƯU ĐÃI BÁNH TIỆC &amp; TRÀ CHIỀU LÊN ĐẾN <span style="color:var(--crumbo-yellow);">25%</span>
+                        @if($maxPercentDiscount > 0)
+                            ƯU ĐÃI BÁNH TIỆC &amp; TRÀ CHIỀU LÊN ĐẾN <span style="color:var(--crumbo-yellow);">{{ $maxPercentDiscount }}%</span>
+                        @else
+                            ƯU ĐÃI BÁNH TIỆC &amp; TRÀ CHIỀU <span style="color:var(--crumbo-yellow);">CRUMBO</span>
+                        @endif
                     </h2>
                     <p class="small text-white-50 mb-3">
                         Tặng kèm bộ nến sinh nhật ánh kim, dao gỗ và thiệp viết tay cho mọi đơn bánh nguyên chiếc.
                     </p>
-                    <div class="d-flex flex-wrap align-items-center gap-3">
-                        <div class="promo-countdown-box">
-                            <div class="promo-time-unit">
-                                <span class="num" id="cdHours">04</span>
-                                <span class="lbl">Giờ</span>
+                    @if($soonestPromo && $soonestPromo->end_date)
+                        <div class="d-flex flex-column align-items-start gap-2">
+                            <div class="promo-countdown-box" id="promoLiveCountdown" data-end-iso="{{ $soonestPromo->end_date->toIso8601String() }}">
+                                <div class="promo-time-unit d-none" id="cdDaysWrap">
+                                    <span class="num" id="cdDays">00</span>
+                                    <span class="lbl">Ngày</span>
+                                </div>
+                                <span class="fw-bold fs-4 text-warning d-none" id="cdDaysSep">:</span>
+                                <div class="promo-time-unit">
+                                    <span class="num" id="cdHours">00</span>
+                                    <span class="lbl">Giờ</span>
+                                </div>
+                                <span class="fw-bold fs-4 text-warning">:</span>
+                                <div class="promo-time-unit">
+                                    <span class="num" id="cdMins">00</span>
+                                    <span class="lbl">Phút</span>
+                                </div>
+                                <span class="fw-bold fs-4 text-warning">:</span>
+                                <div class="promo-time-unit">
+                                    <span class="num" id="cdSecs">00</span>
+                                    <span class="lbl">Giây</span>
+                                </div>
                             </div>
-                            <span class="fw-bold fs-4 text-warning">:</span>
-                            <div class="promo-time-unit">
-                                <span class="num" id="cdMins">45</span>
-                                <span class="lbl">Phút</span>
-                            </div>
-                            <span class="fw-bold fs-4 text-warning">:</span>
-                            <div class="promo-time-unit">
-                                <span class="num" id="cdSecs">28</span>
-                                <span class="lbl">Giây</span>
+                            <div class="small text-warning fw-semibold" style="font-size:0.74rem;">
+                                <i class="bi bi-hourglass-split me-1"></i>
+                                Mã <strong>{{ $soonestPromo->code }}</strong> sắp hết hạn ({{ $soonestPromo->end_date->format('d/m/Y H:i') }})
                             </div>
                         </div>
-                        <a href="{{ url('/menu') }}" class="btn-crumbo-caramel py-3">
-                            SĂN DEAL <i class="bi bi-arrow-right"></i>
-                        </a>
-                    </div>
+                    @endif
                 </div>
                 <div class="col-md-5 text-center position-relative">
                     <img src="{{ asset('images/cakes/IMG_REMOVE/3d3e310734550f9dc5f0d0bd75092a49-removebg-preview.png') }}?v=hd" style="width:100%;max-width:255px;height:210px;object-fit:contain;filter:drop-shadow(0 24px 28px rgba(0,0,0,0.45));animation:heroCakeLevitate 4.2s ease-in-out infinite;" alt="Promo Cake 3D">
@@ -954,23 +1041,16 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
         </div>
 
-        <!-- Cột Phải (5/12): Cuống Vé Đục Lỗ 3 Mã Giảm Giá -->
+        <!-- Cột Phải (5/12): Tối đa 3 Mã Giảm Giá Còn Hạn Gần Nhất -->
         <div class="col-lg-5 promo-perforated-divider">
             <div class="small fw-bold text-uppercase mb-2" style="color:var(--crumbo-yellow);letter-spacing:0.08em;">
                 <i class="bi bi-ticket-perforated-fill me-1"></i> VOUCHER ĐỘC QUYỀN
             </div>
             <div class="d-flex flex-column gap-2">
-                @php
-                    $promoCoupons = (isset($coupons) && $coupons->count() > 0) ? $coupons : collect([
-                        (object)['code' => 'WELCOME10', 'discount_type' => 'percent', 'discount_value' => 10, 'min_order_amount' => 100000],
-                        (object)['code' => 'CRUMBO30K', 'discount_type' => 'fixed', 'discount_value' => 30000, 'min_order_amount' => 250000],
-                        (object)['code' => 'FREESHIP', 'discount_type' => 'fixed', 'discount_value' => 15000, 'min_order_amount' => 150000],
-                    ]);
-                @endphp
-                @foreach($promoCoupons as $cp)
+                @forelse($activePromoCoupons as $cp)
                     <div class="coupon-ticket-card">
                         <div>
-                            <div class="d-flex align-items-center gap-2">
+                            <div class="d-flex align-items-center gap-2 flex-wrap">
                                 <span class="badge rounded-pill bg-dark text-warning fw-bold px-2 py-1">{{ $cp->code }}</span>
                                 <span class="fw-bold small" style="color:#c9733b;">
                                     @if($cp->discount_type === 'percent')
@@ -982,49 +1062,44 @@ document.addEventListener('DOMContentLoaded', () => {
                             </div>
                             <div class="text-muted mt-1" style="font-size:0.74rem;">
                                 Đơn tối thiểu {{ number_format($cp->min_order_amount, 0, ',', '.') }}đ
+                                @if($cp->end_date)
+                                    • HSD: <strong>{{ $cp->end_date->format('d/m/Y') }}</strong>
+                                @endif
                             </div>
                         </div>
                         <button type="button" onclick="copyCouponCode('{{ $cp->code }}', this)" class="btn btn-sm rounded-pill fw-bold px-3" style="background:var(--crumbo-espresso);color:#ffe347;white-space:nowrap;">
                             <i class="bi bi-clipboard-check"></i> Lưu mã
                         </button>
                     </div>
-                @endforeach
+                @empty
+                    <div class="coupon-ticket-card justify-content-center py-4 text-center">
+                        <div class="fw-bold text-muted small">
+                            <i class="bi bi-ticket-perforated me-1"></i> Hiện chưa có mã giảm giá
+                        </div>
+                    </div>
+                @endforelse
             </div>
         </div>
     </div>
 </section>
 
 <!-- =====================================================================
-     PHẦN 4: SẢN PHẨM MỚI RA LÒ — BỐ CỤC BỤC HÀO QUANG TRÒN SO LE TRÊN NỀN PISTACHIO
+     PHẦN 4: BỘ SƯU TẬP BÁNH MỚI RA LÒ — 8 SẢN PHẨM ĐANG BÁN MỚI NHẤT TỪ ADMIN (KHÔNG THANH LỌC)
      ===================================================================== -->
 <section class="new-arrivals-atelier-section">
     <div class="text-center mb-4">
-        <h2 class="crumbo-display fs-2 mb-3">BỘ SƯU TẬP BÁNH MỚI RA LÒ</h2>
-
-        <!-- Thanh lọc nhanh theo dòng bánh mới ngay tại chỗ -->
-        <div class="d-inline-flex flex-wrap justify-content-center gap-2 bg-white p-2 rounded-pill shadow-sm border">
-            <button type="button" onclick="filterNewArrivals('all', this)" class="btn btn-sm rounded-pill fw-bold px-3 new-filter-btn active" style="background:#26140c;color:#ffe347;">
-                Tất cả mẻ mới (8)
-            </button>
-            <button type="button" onclick="filterNewArrivals('macaron', this)" class="btn btn-sm rounded-pill fw-bold px-3 new-filter-btn">
-                Macaron Pháp Nhân Dày
-            </button>
-            <button type="button" onclick="filterNewArrivals('roll', this)" class="btn btn-sm rounded-pill fw-bold px-3 new-filter-btn">
-                New York Roll &amp; Croissant
-            </button>
-        </div>
+        <h2 class="crumbo-display fs-2 mb-0">BỘ SƯU TẬP BÁNH MỚI RA LÒ</h2>
     </div>
 
     @php
-        $latestFoods = (isset($newFoods) && $newFoods->count() > 0) ? $newFoods : $foods->sortByDesc('id')->take(8);
+        $latestFoods = ($newFoods ?? collect())->take(8);
     @endphp
     <div class="row g-4 pt-1" id="newArrivalsGrid">
-        @foreach($latestFoods as $nIdx => $nFood)
+        @foreach($latestFoods as $nFood)
             @php
-                $catSlug = $nFood->category->slug ?? '';
-                $filterGroup = str_contains($catSlug, 'macaron') ? 'macaron' : 'roll';
+                $isNewPng = str_ends_with(strtolower((string) $nFood->image), '.png');
             @endphp
-            <div class="col-md-6 col-lg-3 new-arrival-item {{ $nIdx % 2 === 1 ? 'stagger-col-even' : '' }}" data-new-group="{{ $filterGroup }}">
+            <div class="col-md-6 col-lg-3 new-arrival-item">
                 <div class="new-halo-card text-center">
                     <div>
                         <div class="d-flex align-items-center justify-content-between mb-1">
@@ -1039,7 +1114,9 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>
 
                         <a href="{{ url('/menu/' . $nFood->slug) }}" class="new-halo-circle text-decoration-none">
-                            <img src="{{ asset($nFood->image) }}?v=hd" alt="{{ $nFood->name }}">
+                            <img src="{{ asset($nFood->image) }}?v=hd"
+                                 style="{{ $isNewPng ? '' : 'object-fit:cover;border-radius:50%;width:148px;height:148px;' }}"
+                                 alt="{{ $nFood->name }}">
                         </a>
 
                         <div class="small fw-bold text-uppercase mb-1" style="color:#15803d;font-size:0.68rem;letter-spacing:0.04em;">
@@ -1077,63 +1154,72 @@ document.addEventListener('DOMContentLoaded', () => {
         <div>
             <h2 class="crumbo-display fs-2 mb-0">THƯỞNG THỨC BÁNH TƯƠI QUA ỐNG KÍNH NGHỆ NHÂN</h2>
         </div>
-        <div class="d-flex flex-wrap gap-2 mt-3 mt-md-0">
-            <button type="button" onclick="toggleAllReelsPlay(this)" class="btn-crumbo-outline bg-white">
-                <i class="bi bi-pause-circle"></i> Tạm dừng / Phát tất cả
-            </button>
-            <button type="button" onclick="openReelCinemaModal(0)" class="btn-crumbo-caramel">
-                <i class="bi bi-arrows-fullscreen"></i> Xem Rạp Fullscreen
-            </button>
-        </div>
     </div>
 
     @php
-        $patisserieReels = [
+        $foodsBySlug = ($foods ?? collect())->keyBy('slug');
+        $reelTemplates = [
             [
-                'video' => 'videos/cakes/pin_1090434128531369292.mp4',
-                'poster' => 'videos/cakes/pin_1090434128531369292.jpg',
-                'tag' => 'REEL 01 • CHOCO QUENELLE',
-                'title' => 'Hazelnut Ganache & Kem Sô-cô-la Lạnh',
-                'desc' => 'Bánh cắt miếng cacao đen kẹp mousse hạt phỉ và viên kem sô-cô-la bóng mượt.',
-                'cake_name' => 'Black Forest Cherry Slice',
-                'cake_price' => '59.000đ',
-                'cake_img' => 'images/cakes/IMG_REMOVE/437781f14c0f9738846d4e76e4705c89-removebg-preview.png',
-                'cake_url' => url('/menu?category=banh-cat-mieng'),
+                'video'         => 'videos/cakes/pin_1090434128531369292.mp4',
+                'poster'        => 'videos/cakes/pin_1090434128531369292.jpg',
+                'tag'           => 'REEL 01 • CHOCO QUENELLE',
+                'title'         => 'Hazelnut Ganache & Kem Sô-cô-la Lạnh',
+                'desc'          => 'Bánh cắt miếng cacao đen kẹp mousse hạt phỉ và viên kem sô-cô-la bóng mượt.',
+                'slug'          => 'black-forest-cherry-layer-slice',
+                'fallback_name' => 'Black Forest Cherry Layer Slice',
+                'fallback_img'  => 'images/cakes/IMG_REMOVE/437781f14c0f9738846d4e76e4705c89-removebg-preview.png',
+                'fallback_price'=> 59000,
             ],
             [
-                'video' => 'videos/cakes/pin_697776536049833753.mp4',
-                'poster' => 'videos/cakes/pin_697776536049833753.jpg',
-                'tag' => 'REEL 02 • CARAMEL BISCOFF',
-                'title' => 'Lotus Biscoff Caramel Swirl Cheesecake',
-                'desc' => 'Sốt caramel bơ mặn chảy tràn trên cốt phô mai nướng mềm tan và đế bánh quy giòn.',
-                'cake_name' => 'Caramel Banana Custard',
-                'cake_price' => '68.000đ',
-                'cake_img' => 'images/cakes/IMG_REMOVE/089f9fc03fc28c375f26f22e3150a2eb-removebg-preview.png',
-                'cake_url' => url('/menu?category=banh-tren-dia'),
+                'video'         => 'videos/cakes/pin_697776536049833753.mp4',
+                'poster'        => 'videos/cakes/pin_697776536049833753.jpg',
+                'tag'           => 'REEL 02 • CARAMEL BISCOFF',
+                'title'         => 'Lotus Biscoff Caramel Swirl Cheesecake',
+                'desc'          => 'Sốt caramel bơ mặn chảy tràn trên cốt phô mai nướng mềm tan và đế bánh quy giòn.',
+                'slug'          => 'caramel-banana-cream-tartlet',
+                'fallback_name' => 'Caramel Banana Cream Tartlet Spoon',
+                'fallback_img'  => 'images/cakes/IMG_REMOVE/089f9fc03fc28c375f26f22e3150a2eb-removebg-preview.png',
+                'fallback_price'=> 49000,
             ],
             [
-                'video' => 'videos/cakes/pin_1133710906211554681.mp4',
-                'poster' => 'videos/cakes/pin_1133710906211554681.jpg',
-                'tag' => 'REEL 03 • ENTREMET TABLE',
-                'title' => 'Bàn Tiệc Bánh Pháp Entremet & Pistachio',
-                'desc' => 'Bộ sưu tập Mousse táo xanh bóng gương, Tart hạt dẻ cười Kunafa và Tart sô-cô-la.',
-                'cake_name' => 'Mango Pistachio Matcha',
-                'cake_price' => '62.000đ',
-                'cake_img' => 'images/cakes/IMG_REMOVE/d60a8b0af5013620c070109ba11d38d5-removebg-preview.png',
-                'cake_url' => url('/menu?category=banh-cat-mieng'),
+                'video'         => 'videos/cakes/pin_1133710906211554681.mp4',
+                'poster'        => 'videos/cakes/pin_1133710906211554681.jpg',
+                'tag'           => 'REEL 03 • ENTREMET TABLE',
+                'title'         => 'Bàn Tiệc Bánh Pháp Entremet & Pistachio',
+                'desc'          => 'Bộ sưu tập Mousse táo xanh bóng gương, Tart hạt dẻ cười Kunafa và Tart sô-cô-la.',
+                'slug'          => 'mango-pistachio-matcha-layer-slice',
+                'fallback_name' => 'Mango Pistachio Matcha Layer Slice',
+                'fallback_img'  => 'images/cakes/IMG_REMOVE/d60a8b0af5013620c070109ba11d38d5-removebg-preview.png',
+                'fallback_price'=> 62000,
             ],
             [
-                'video' => 'videos/cakes/pin_1133218325028103173.mp4',
-                'poster' => 'videos/cakes/pin_1133218325028103173.jpg',
-                'tag' => 'REEL 04 • NY CHEESECAKE',
-                'title' => 'New York Blueberry Compote Cheesecake',
-                'desc' => 'Cốt phô mai New York béo ngậy phủ sốt mứt việt quất tươi nấu thủ công.',
-                'cake_name' => 'Blackberry Mirror Slice',
-                'cake_price' => '64.000đ',
-                'cake_img' => 'images/cakes/IMG_REMOVE/4ee43b52432c698cebc406f8ce0f1145-removebg-preview.png',
-                'cake_url' => url('/menu?category=banh-cat-mieng'),
+                'video'         => 'videos/cakes/pin_1133218325028103173.mp4',
+                'poster'        => 'videos/cakes/pin_1133218325028103173.jpg',
+                'tag'           => 'REEL 04 • NY CHEESECAKE',
+                'title'         => 'New York Blueberry Compote Cheesecake',
+                'desc'          => 'Cốt phô mai New York béo ngậy phủ sốt mứt việt quất tươi nấu thủ công.',
+                'slug'          => 'blackberry-mirror-glaze-mousse-slice',
+                'fallback_name' => 'Blackberry Mirror Glaze Mousse Slice',
+                'fallback_img'  => 'images/cakes/IMG_REMOVE/4ee43b52432c698cebc406f8ce0f1145-removebg-preview.png',
+                'fallback_price'=> 65000,
             ],
         ];
+
+        $patisserieReels = collect($reelTemplates)->map(function ($tpl) use ($foodsBySlug) {
+            $food = $foodsBySlug->get($tpl['slug']);
+            $price = $food ? $food->effectivePrice() : $tpl['fallback_price'];
+            return [
+                'video'      => $tpl['video'],
+                'poster'     => $tpl['poster'],
+                'tag'        => $tpl['tag'],
+                'title'      => $tpl['title'],
+                'desc'       => $tpl['desc'],
+                'cake_name'  => $food ? $food->name : $tpl['fallback_name'],
+                'cake_price' => number_format($price, 0, ',', '.') . 'đ',
+                'cake_img'   => ($food && $food->image) ? $food->image : $tpl['fallback_img'],
+                'cake_url'   => url('/menu/' . $tpl['slug']),
+            ];
+        })->all();
     @endphp
 
     <!-- Bố cục 4 ô Video Reels cạnh nhau trên 1 hàng (col-md-6 col-xl-3) -->
@@ -1192,25 +1278,25 @@ document.addEventListener('DOMContentLoaded', () => {
 </section>
 
 <!-- MODAL XEM VIDEO REEL PHÓNG TO (CINEMA LIGHTBOX) -->
-<div class="modal fade" id="crumboReelCinemaModal" tabindex="-1" aria-hidden="true">
+<div class="modal fade" id="crumboReelCinemaModal" tabindex="-1" aria-hidden="true" style="z-index: 2060;">
     <div class="modal-dialog modal-dialog-centered" style="max-width:430px;">
         <div class="modal-content border-0 rounded-5 overflow-hidden shadow-lg" style="background:#160b06;color:#fff;">
             <div class="d-flex align-items-center justify-content-between px-3 py-2 border-bottom border-secondary border-opacity-25">
                 <span class="badge rounded-pill bg-warning text-dark fw-bold" id="modalReelTag">CRUMBO REEL HD</span>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="position-relative" style="height:560px;background:#000;">
+            <div class="position-relative" style="height:min(560px, 68vh);background:#000;">
                 <video id="modalReelVideoPlayer" src="" controls autoplay loop playsinline style="width:100%;height:100%;object-fit:cover;"></video>
             </div>
             <div class="p-3 d-flex align-items-center justify-content-between gap-2" style="background:#26140c;">
-                <div>
-                    <div class="fw-bold small" id="modalReelTitle">Artisan Patisserie Reel</div>
-                    <div class="text-warning small fw-bold" id="modalReelPrice">59.000đ</div>
+                <div class="min-w-0">
+                    <div class="fw-bold small text-truncate" id="modalReelTitle">Artisan Patisserie Reel</div>
+                    <div class="text-warning small fw-bold text-truncate" id="modalReelPrice">59.000đ</div>
                 </div>
-                <div class="d-flex gap-2">
+                <div class="d-flex align-items-center gap-2 flex-shrink-0">
                     <button type="button" onclick="stepModalReel(-1)" class="btn btn-sm btn-outline-light rounded-pill px-2" title="Video trước"><i class="bi bi-chevron-left"></i></button>
                     <button type="button" onclick="stepModalReel(1)" class="btn btn-sm btn-outline-light rounded-pill px-2" title="Video tiếp"><i class="bi bi-chevron-right"></i></button>
-                    <a id="modalReelOrderBtn" href="{{ url('/menu') }}" class="btn btn-sm rounded-pill fw-bold px-3" style="background:var(--crumbo-yellow);color:#26140c;">
+                    <a id="modalReelOrderBtn" href="{{ url('/menu') }}" class="btn btn-sm rounded-pill fw-bold px-3 text-nowrap d-inline-flex align-items-center gap-1" style="background:var(--crumbo-yellow);color:#26140c;">
                         <i class="bi bi-bag-check-fill"></i> Đặt món
                     </a>
                 </div>
@@ -1285,8 +1371,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 <a href="{{ url('/menu') }}" class="btn-crumbo-caramel">
                     KHÁM PHÁ THỰC ĐƠN <i class="bi bi-arrow-right"></i>
                 </a>
+                @php
+                    $brandAddress = \App\Models\StoreSetting::getValue('store_address', 'Số 80 Trịnh Văn Bô, Nam Từ Liêm, Hà Nội');
+                    $brandOpen = \App\Models\StoreSetting::getValue('open_time', '07:30');
+                    $brandClose = \App\Models\StoreSetting::getValue('close_time', '22:00');
+                @endphp
                 <div class="small text-muted">
-                    <i class="bi bi-geo-alt-fill text-danger"></i> <strong>Số 80 Trịnh Văn Bô, Hà Nội</strong> • Mở cửa: 07:30 – 22:00
+                    <i class="bi bi-geo-alt-fill text-danger"></i> <strong>{{ $brandAddress }}</strong> • Mở cửa: {{ $brandOpen }} – {{ $brandClose }}
                 </div>
             </div>
         </div>
@@ -1332,18 +1423,26 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="row align-items-center g-4 position-relative" style="z-index: 3;">
         <div class="col-lg-6">
             <h2 class="crumbo-display fs-2 mb-2">
-                ĐĂNG KÝ NHẬN ƯU ĐÃI &amp; VOUCHER GIẢM 20% THÁNG SINH NHẬT
+                ĐĂNG KÝ NHẬN ƯU ĐÃI &amp; VOUCHER THÁNG SINH NHẬT
             </h2>
             <p class="small mb-0 opacity-85">
-                Để lại Email hoặc Số điện thoại để nhận ngay mã <strong>VIP-CRUMBO20</strong> giảm 20% cho đơn bánh sinh nhật đầu tiên!
+                @if(isset($coupons) && $coupons->isNotEmpty())
+                    Để lại Email hoặc Số điện thoại để nhận ngay mã ưu đãi đang hoạt động
+                    @foreach($coupons->take(2) as $nCp)
+                        <strong>{{ $nCp->code }}</strong>@if(!$loop->last) và @endif
+                    @endforeach
+                    cùng quà tặng tháng sinh nhật khi đặt bánh!
+                @else
+                    Để lại Email hoặc Số điện thoại để nhận thông báo sớm nhất các chương trình ưu đãi mới và quà tặng đặc biệt trong tháng sinh nhật của bạn!
+                @endif
             </p>
         </div>
 
         <div class="col-lg-6">
-            <form onsubmit="handlePromoSignup(event)" class="bg-white p-3 rounded-4 shadow-sm border">
+            <form onsubmit="handlePromoSignup(event)" class="bg-white p-3 rounded-4 shadow-sm border" novalidate>
                 <div class="row g-2 align-items-center">
                     <div class="col-sm-5">
-                        <input type="text" id="vipContactInput" class="form-control" placeholder="Nhập Email hoặc SĐT của bạn..." required>
+                        <input type="text" id="vipContactInput" class="form-control" placeholder="Email hoặc SĐT (09...)" required>
                     </div>
                     <div class="col-sm-4">
                         <select class="form-select" id="vipBirthMonth">
@@ -1354,14 +1453,13 @@ document.addEventListener('DOMContentLoaded', () => {
                         </select>
                     </div>
                     <div class="col-sm-3">
-                        <button type="submit" class="btn-crumbo-dark w-100 justify-content-center py-2">
+                        <button type="submit" id="vipSubmitBtn" class="btn-crumbo-dark w-100 justify-content-center py-2 text-nowrap">
                             NHẬN MÃ
                         </button>
                     </div>
                 </div>
-                <div id="vipSignupSuccess" class="alert alert-success rounded-3 mt-2 mb-0 py-2 px-3 small fw-bold d-none">
-                    <i class="bi bi-check-circle-fill me-1"></i> Đăng ký thành công! Mã ưu đãi của bạn là: <code class="fs-6 text-danger">WELCOME10</code> &amp; <code class="fs-6 text-danger">CRUMBO30K</code>
-                </div>
+                <div id="vipSignupError" class="alert alert-danger rounded-3 mt-2 mb-0 py-2 px-3 small fw-semibold d-none"></div>
+                <div id="vipSignupSuccess" class="alert alert-success rounded-3 mt-2 mb-0 py-2 px-3 small fw-bold d-none"></div>
             </form>
         </div>
     </div>
@@ -1384,33 +1482,65 @@ function copyCouponCode(code, btn) {
     }, 2200);
 }
 
-function handlePromoSignup(e) {
+async function handlePromoSignup(e) {
     e.preventDefault();
-    const box = document.getElementById('vipSignupSuccess');
-    if (box) {
-        box.classList.remove('d-none');
+    const contactEl = document.getElementById('vipContactInput');
+    const monthEl = document.getElementById('vipBirthMonth');
+    const errBox = document.getElementById('vipSignupError');
+    const okBox = document.getElementById('vipSignupSuccess');
+    const btn = document.getElementById('vipSubmitBtn');
+    if (errBox) errBox.classList.add('d-none');
+    if (okBox) okBox.classList.add('d-none');
+
+    const contact = contactEl ? contactEl.value.trim() : '';
+    const birthMonth = monthEl ? monthEl.value : '';
+    if (!contact) {
+        if (errBox) {
+            errBox.textContent = 'Vui lòng nhập Email hoặc Số điện thoại của bạn.';
+            errBox.classList.remove('d-none');
+        }
+        return;
+    }
+
+    if (btn) btn.disabled = true;
+    try {
+        const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+        const res = await fetch("{{ route('newsletter.subscribe') }}", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': token,
+            },
+            body: JSON.stringify({ contact, birth_month: birthMonth || null }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+            if (errBox) {
+                errBox.textContent = data.message || 'Thông tin không hợp lệ. Vui lòng kiểm tra lại.';
+                errBox.classList.remove('d-none');
+            }
+            return;
+        }
+        if (okBox) {
+            const codesArr = Array.isArray(data.codes) ? data.codes : [];
+            const codesHtml = codesArr.length > 0
+                ? ' ' + codesArr.map(c => '<code class="fs-6 text-danger mx-1">' + c + '</code>').join('&amp;')
+                : '';
+            okBox.innerHTML = '<i class="bi bi-check-circle-fill me-1"></i> ' + (data.message || 'Đăng ký thành công!') + codesHtml;
+            okBox.classList.remove('d-none');
+        }
+    } catch (err) {
+        if (errBox) {
+            errBox.textContent = 'Không thể kết nối máy chủ. Vui lòng thử lại sau.';
+            errBox.classList.remove('d-none');
+        }
+    } finally {
+        if (btn) btn.disabled = false;
     }
 }
 
-function filterNewArrivals(group, btn) {
-    document.querySelectorAll('.new-filter-btn').forEach(b => {
-        b.style.background = 'transparent';
-        b.style.color = '#26140c';
-    });
-    btn.style.background = '#26140c';
-    btn.style.color = '#ffe347';
-
-    document.querySelectorAll('#newArrivalsGrid .new-arrival-item').forEach(col => {
-        const g = col.getAttribute('data-new-group');
-        if (group === 'all' || g === group) {
-            col.classList.remove('d-none');
-        } else {
-            col.classList.add('d-none');
-        }
-    });
-}
-
-// Điều khiển 6 Video Reels Thực Tế & Modal Cinema Lightbox
+// Điều khiển Video Reels Thực Tế & Modal Cinema Lightbox
 const crumboReelsData = @json($patisserieReels);
 let currentModalReelIdx = 0;
 let allReelsPlaying = true;
@@ -1457,20 +1587,6 @@ function toggleReelMute(idx, btn) {
     }
 }
 
-function toggleAllReelsPlay(btn) {
-    allReelsPlaying = !allReelsPlaying;
-    document.querySelectorAll('.reels-4col-section video').forEach(v => {
-        if (allReelsPlaying) {
-            v.play().catch(() => {});
-        } else {
-            v.pause();
-        }
-    });
-    btn.innerHTML = allReelsPlaying
-        ? '<i class="bi bi-pause-circle"></i> Tạm dừng / Phát tất cả'
-        : '<i class="bi bi-play-circle-fill text-warning"></i> Đang tạm dừng (Nhấn để phát)';
-}
-
 function renderModalReel(idx) {
     currentModalReelIdx = (idx + crumboReelsData.length) % crumboReelsData.length;
     const item = crumboReelsData[currentModalReelIdx];
@@ -1508,14 +1624,25 @@ function closeReelCinemaModalFallback() {
     }
 }
 
+document.addEventListener('DOMContentLoaded', () => {
+    const reelModal = document.getElementById('crumboReelCinemaModal');
+    if (reelModal && reelModal.parentElement !== document.body) {
+        document.body.appendChild(reelModal);
+    }
+});
+
 function openReelCinemaModal(idx) {
     muteAllCardReels(-1);
     renderModalReel(idx);
     const modalEl = document.getElementById('crumboReelCinemaModal');
     if (!modalEl) return;
+    if (modalEl.parentElement !== document.body) {
+        document.body.appendChild(modalEl);
+    }
     if (window.bootstrap && window.bootstrap.Modal) {
         const m = window.bootstrap.Modal.getOrCreateInstance(modalEl);
         m.show();
+        modalEl.style.zIndex = '2060';
         modalEl.addEventListener('hidden.bs.modal', () => {
             const player = document.getElementById('modalReelVideoPlayer');
             if (player) {
@@ -1538,21 +1665,46 @@ function stepModalReel(dir) {
     renderModalReel(currentModalReelIdx + dir);
 }
 
-// Đồng hồ đếm ngược Flash Sale hoạt động thực tế
+// Đồng hồ đếm ngược thực tế theo thời gian còn lại của mã giảm giá sắp hết hạn nhất
 (function startPromoCountdown() {
-    let totalSeconds = 4 * 3600 + 45 * 60 + 28;
-    setInterval(() => {
-        totalSeconds = totalSeconds > 0 ? totalSeconds - 1 : 4 * 3600;
-        const h = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
-        const m = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
-        const s = String(totalSeconds % 60).padStart(2, '0');
-        const elH = document.getElementById('cdHours');
-        const elM = document.getElementById('cdMins');
-        const elS = document.getElementById('cdSecs');
-        if (elH) elH.innerText = h;
-        if (elM) elM.innerText = m;
-        if (elS) elS.innerText = s;
-    }, 1000);
+    const box = document.getElementById('promoLiveCountdown');
+    if (!box) return;
+    const endIso = box.getAttribute('data-end-iso');
+    if (!endIso) return;
+    const endMs = Date.parse(endIso);
+    if (isNaN(endMs)) return;
+
+    const elDaysWrap = document.getElementById('cdDaysWrap');
+    const elDaysSep = document.getElementById('cdDaysSep');
+    const elD = document.getElementById('cdDays');
+    const elH = document.getElementById('cdHours');
+    const elM = document.getElementById('cdMins');
+    const elS = document.getElementById('cdSecs');
+
+    const renderTick = () => {
+        const diffSec = Math.max(0, Math.floor((endMs - Date.now()) / 1000));
+        const days = Math.floor(diffSec / 86400);
+        const hours = Math.floor((diffSec % 86400) / 3600);
+        const mins = Math.floor((diffSec % 3600) / 60);
+        const secs = diffSec % 60;
+
+        if (elDaysWrap && elDaysSep && elD) {
+            if (days > 0) {
+                elDaysWrap.classList.remove('d-none');
+                elDaysSep.classList.remove('d-none');
+                elD.innerText = String(days).padStart(2, '0');
+            } else {
+                elDaysWrap.classList.add('d-none');
+                elDaysSep.classList.add('d-none');
+            }
+        }
+        if (elH) elH.innerText = String(hours).padStart(2, '0');
+        if (elM) elM.innerText = String(mins).padStart(2, '0');
+        if (elS) elS.innerText = String(secs).padStart(2, '0');
+    };
+
+    renderTick();
+    setInterval(renderTick, 1000);
 })();
 </script>
 @endsection

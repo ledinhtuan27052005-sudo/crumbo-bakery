@@ -69,7 +69,7 @@ class Order extends Model
 
     public function canCustomerCancel(): bool
     {
-        return in_array($this->order_status, ['pending', 'confirmed'], true);
+        return $this->order_status === 'pending';
     }
 
     public function getReceiverNameAttribute(): string

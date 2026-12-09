@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Client;
 
 use App\Http\Controllers\Controller;
+use App\Models\CouponUsage;
 use App\Models\Order;
 use App\Models\OrderStatusHistory;
 use Illuminate\Http\RedirectResponse;
@@ -42,7 +43,7 @@ class OrderController extends Controller
 
     public function show(int $id): View
     {
-        $order = Order::with(['items.food', 'statusHistories', 'payment'])->findOrFail($id);
+        $order = Order::with(['items.food', 'items.options', 'statusHistories', 'payment'])->findOrFail($id);
 
         if (Auth::check() && !Auth::user()->isAdmin() && (int) $order->user_id !== (int) Auth::id()) {
             abort(403, 'Bạn không có quyền truy cập đơn hàng của tài khoản khác.');
@@ -87,6 +88,7 @@ class OrderController extends Controller
             if ($order->coupon && $order->coupon->used_count > 0) {
                 $order->coupon->decrement('used_count');
             }
+            CouponUsage::where('order_id', $order->id)->delete();
 
             OrderStatusHistory::create([
                 'order_id'   => $order->id,

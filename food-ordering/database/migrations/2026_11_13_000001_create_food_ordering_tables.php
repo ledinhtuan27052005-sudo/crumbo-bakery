@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('email', 150)->unique();
             $table->string('phone', 20)->index();
             $table->string('password');
-            $table->enum('role', ['customer', 'admin'])->default('customer');
+            $table->enum('role', ['customer', 'staff', 'admin'])->default('customer');
             $table->enum('status', ['active', 'locked'])->default('active');
             $table->rememberToken();
             $table->timestamps();
@@ -219,10 +219,19 @@ return new class extends Migration
             $table->string('description', 255)->nullable();
             $table->timestamps();
         });
+
+        // 18. Bảng newsletter_subscribers (Đăng ký nhận ưu đãi Newsletter & Quà sinh nhật)
+        Schema::create('newsletter_subscribers', function (Blueprint $table) {
+            $table->id();
+            $table->string('contact', 150)->unique();
+            $table->unsignedTinyInteger('birth_month')->nullable();
+            $table->timestamps();
+        });
     }
 
     public function down(): void
     {
+        Schema::dropIfExists('newsletter_subscribers');
         Schema::dropIfExists('store_settings');
         Schema::dropIfExists('reviews');
         Schema::dropIfExists('coupon_usages');

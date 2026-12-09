@@ -31,11 +31,23 @@ class MenuController extends Controller
             $query->whereHas('category', fn($q) => $q->where('slug', $request->category));
         }
 
-        if ($request->filled('min_price') && is_numeric($request->min_price)) {
-            $query->whereRaw('COALESCE(sale_price, price) >= ?', [(float) $request->min_price]);
+        $priceRangeWarning = null;
+        $minPriceVal = ($request->filled('min_price') && is_numeric($request->min_price))
+            ? max(0, (float) $request->min_price)
+            : null;
+        $maxPriceVal = ($request->filled('max_price') && is_numeric($request->max_price))
+            ? max(0, (float) $request->max_price)
+            : null;
+
+        if ($minPriceVal !== null && $maxPriceVal !== null && $minPriceVal > $maxPriceVal) {
+            $priceRangeWarning = 'Khoảng giá không hợp lệ: "Giá từ" (' . number_format($minPriceVal, 0, ',', '.') . 'đ) lớn hơn "Giá tối đa" (' . number_format($maxPriceVal, 0, ',', '.') . 'đ). Vui lòng nhập lại.';
         }
-        if ($request->filled('max_price') && is_numeric($request->max_price)) {
-            $query->whereRaw('COALESCE(sale_price, price) <= ?', [(float) $request->max_price]);
+
+        if ($minPriceVal !== null) {
+            $query->whereRaw('COALESCE(sale_price, price) >= ?', [$minPriceVal]);
+        }
+        if ($maxPriceVal !== null) {
+            $query->whereRaw('COALESCE(sale_price, price) <= ?', [$maxPriceVal]);
         }
 
         if ($request->price_range === 'under_60') {
@@ -58,7 +70,7 @@ class MenuController extends Controller
 
         $foods = $query->get();
 
-        return view('client.menu.index', compact('categories', 'foods'));
+        return view('client.menu.index', compact('categories', 'foods', 'priceRangeWarning'));
     }
 
     public function show(string $slug): View
@@ -68,8 +80,7 @@ class MenuController extends Controller
             'options',
             'images',
             'reviews' => fn($q) => $q->where('status', 'visible')->with('user')->latest(),
-        ])->where('slug', $slug)->first()
-            ?? Food::with(['category', 'options', 'images', 'reviews.user'])->firstOrFail();
+        ])->where('slug', $slug)->firstOrFail();
 
         $relatedFoods = Food::where('category_id', $food->category_id)
             ->where('id', '!=', $food->id)

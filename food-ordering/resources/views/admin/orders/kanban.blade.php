@@ -1,11 +1,11 @@
 @extends('layouts.admin')
 
-@section('title', 'Bảng Điều Phối Bếp Bánh Kanban 4 Cột — CRUMBO Admin')
+@section('title', 'Bảng Điều Phối Bếp Bánh 4 Cột — CRUMBO Quản Trị')
 
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
     <div>
-        <span class="badge bg-warning text-dark fw-bold mb-1">MODULE 4 — ACTIVE KITCHEN KANBAN BOARD</span>
+        <span class="badge bg-warning text-dark fw-bold mb-1">BẢNG ĐIỀU PHỐI BẾP TRỰC TIẾP</span>
         <h2 class="crumbo-display fs-3 mb-0">BẢNG ĐIỀU PHỐI ĐƠN BÁNH TRỰC QUAN (4 CỘT ĐANG XỬ LÝ)</h2>
     </div>
     <a href="{{ url('/admin/orders') }}" class="btn-crumbo-outline bg-white">
@@ -121,7 +121,7 @@
                         @method('PATCH')
                         <input type="hidden" name="to_status" value="completed">
                         <input type="hidden" name="note" value="Giao bánh thành công và đã đối soát thanh toán">
-                        <button type="submit" class="btn btn-sm btn-success rounded-pill w-100">Hoàn tất đơn (Completed)</button>
+                        <button type="submit" class="btn btn-sm btn-success rounded-pill w-100">Hoàn tất đơn hàng</button>
                     </form>
                 </div>
             @empty

@@ -1,13 +1,13 @@
 @extends('layouts.client')
 
-@section('title', 'Thực Đơn Mua Bánh Theo Từng Loại — CRUMBO Artisan Patisserie')
+@section('title', 'Thực Đơn Mua Bánh Theo Từng Loại — Tiệm Bánh CRUMBO')
 
 @section('content')
 <div class="row g-4 align-items-start">
     <!-- =================================================================
          CỘT TRÁI (SIDEBAR): THANH LỌC SẢN PHẨM BÁNH NGỌT
          ================================================================= -->
-    <aside class="col-lg-3">
+    <aside class="col-lg-3 crumbo-filter-sticky-col">
         <div class="crumbo-section-card crumbo-filter-sidebar mb-0">
             <div class="d-flex align-items-center justify-content-between pb-2 mb-3 border-bottom">
                 <h2 class="crumbo-display fs-5 mb-0">
@@ -28,7 +28,7 @@
                 <!-- 2. Lọc theo Danh mục bánh -->
                 <div class="mb-3">
                     <label class="crumbo-filter-label" for="menuCategorySelect">2. Danh mục bánh ngọt</label>
-                    <select id="menuCategorySelect" name="category" class="form-select form-select-sm mb-2">
+                    <select id="menuCategorySelect" name="category" class="form-select form-select-sm">
                         <option value="">-- Tất cả danh mục ({{ $categories->sum('foods_count') }} món) --</option>
                         @foreach($categories as $cat)
                             <option value="{{ $cat->slug }}" {{ request('category') == $cat->slug ? 'selected' : '' }}>
@@ -36,20 +36,6 @@
                             </option>
                         @endforeach
                     </select>
-                    <div class="crumbo-filter-cat-list" style="max-height: 195px; overflow-y: auto; padding-right: 2px;">
-                        <a href="{{ request()->fullUrlWithQuery(['category' => null]) }}"
-                           class="crumbo-filter-cat-item py-1 px-2 {{ !request('category') ? 'active' : '' }}">
-                            <span>Tất cả món bánh</span>
-                            <span class="crumbo-filter-cat-count">{{ $categories->sum('foods_count') }}</span>
-                        </a>
-                        @foreach($categories as $cat)
-                            <a href="{{ request()->fullUrlWithQuery(['category' => $cat->slug]) }}"
-                               class="crumbo-filter-cat-item py-1 px-2 {{ request('category') == $cat->slug ? 'active' : '' }}">
-                                <span class="text-truncate">{{ $cat->name }}</span>
-                                <span class="crumbo-filter-cat-count">{{ $cat->foods_count }}</span>
-                            </a>
-                        @endforeach
-                    </div>
                 </div>
 
                 <!-- 3. Lọc theo Khoảng giá -->
@@ -57,10 +43,10 @@
                     <label class="crumbo-filter-label">3. Lọc theo khoảng giá (VNĐ)</label>
                     <div class="row g-2 mb-2">
                         <div class="col-6">
-                            <input type="number" name="min_price" min="0" step="1000" value="{{ request('min_price') }}" class="form-control form-control-sm" placeholder="Giá từ (đ)">
+                            <input type="number" name="min_price" min="0" step="1000" value="{{ request()->filled('min_price') && is_numeric(request('min_price')) ? max(0, (float) request('min_price')) : '' }}" class="form-control form-control-sm" placeholder="Từ (đ)">
                         </div>
                         <div class="col-6">
-                            <input type="number" name="max_price" min="0" step="1000" value="{{ request('max_price') }}" class="form-control form-control-sm" placeholder="Giá đến (đ)">
+                            <input type="number" name="max_price" min="0" step="1000" value="{{ request()->filled('max_price') && is_numeric(request('max_price')) ? max(0, (float) request('max_price')) : '' }}" class="form-control form-control-sm" placeholder="Đến (đ)">
                         </div>
                     </div>
                     <select name="price_range" class="form-select form-select-sm">
@@ -105,6 +91,12 @@
             </span>
         </div>
 
+        @if(!empty($priceRangeWarning))
+            <div class="alert alert-warning rounded-4 border-0 shadow-sm small mb-3">
+                <i class="bi bi-exclamation-triangle-fill me-1"></i> {{ $priceRangeWarning }}
+            </div>
+        @endif
+
         @if($foods->isEmpty())
             <div class="crumbo-section-card text-center py-5 my-2">
                 <i class="bi bi-search fs-1 text-muted d-block mb-3"></i>
@@ -136,10 +128,13 @@
 
                     <div class="row g-4 pt-2">
                         @foreach($foods as $food)
-                            @php $is3d = str_ends_with($food->image, '.png'); @endphp
+                            @php
+                                $is3d = str_ends_with($food->image, '.png');
+                                $isForkCake = ($food->category->slug ?? '') === 'banh-tren-dia' || (int) $food->category_id === 4;
+                            @endphp
                             <div class="col-md-6 col-xl-4">
                                 <div class="crumbo-menu-card">
-                                    <a href="{{ url('/menu/' . $food->slug) }}" class="crumbo-menu-card-media">
+                                    <a href="{{ url('/menu/' . $food->slug) }}" class="crumbo-menu-card-media {{ $is3d ? 'is-cutout-img' : '' }} {{ $isForkCake ? 'is-contain-img' : '' }}">
                                         @if($food->food_status === 'out_of_stock')
                                             <span class="sticker-soldout"><i class="bi bi-exclamation-circle me-1"></i>TẠM HẾT HÀNG</span>
                                         @elseif($food->food_status === 'discontinued')
@@ -215,10 +210,13 @@
 
                         <div class="row g-4 pt-2">
                             @foreach($catFoods as $food)
-                                @php $is3d = str_ends_with($food->image, '.png'); @endphp
+                                @php
+                                    $is3d = str_ends_with($food->image, '.png');
+                                    $isForkCake = ($cat->slug ?? '') === 'banh-tren-dia' || (int) $food->category_id === 4;
+                                @endphp
                                 <div class="col-md-6 col-xl-4">
                                     <div class="crumbo-menu-card">
-                                        <a href="{{ url('/menu/' . $food->slug) }}" class="crumbo-menu-card-media {{ $is3d ? 'is-cutout-img' : '' }}">
+                                        <a href="{{ url('/menu/' . $food->slug) }}" class="crumbo-menu-card-media {{ $is3d ? 'is-cutout-img' : '' }} {{ $isForkCake ? 'is-contain-img' : '' }}">
                                             @if($food->food_status === 'out_of_stock')
                                                 <span class="sticker-soldout"><i class="bi bi-exclamation-circle me-1"></i>TẠM HẾT HÀNG</span>
                                             @elseif($food->food_status === 'discontinued')

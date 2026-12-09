@@ -38,6 +38,15 @@ class Coupon extends Model
         return 1;
     }
 
+    public function hasUserUsed(?int $userId): bool
+    {
+        if (!$userId) {
+            return false;
+        }
+
+        return $this->usages()->where('user_id', $userId)->exists();
+    }
+
     public function isValid(float $subtotal = 0): bool
     {
         if ($this->status !== 'active') {

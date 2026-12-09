@@ -1,8 +1,11 @@
 @extends('layouts.client')
 
-@section('title', 'Giỏ Bánh Ngọt Của Bạn — CRUMBO Patisserie')
+@section('title', 'Giỏ Bánh Ngọt Của Bạn — Tiệm Bánh CRUMBO')
 
 @section('content')
+@if($errors->any())
+    <div class="alert alert-danger rounded-4 border-0 shadow-sm">{{ $errors->first() }}</div>
+@endif
 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
     <div>
         <h1 class="crumbo-display fs-2 mb-0">GIỎ BÁNH NGỌT CỦA BẠN</h1>
@@ -20,14 +23,14 @@
                     @csrf
                     @method('PATCH')
                     <div class="table-responsive">
-                        <table class="table align-middle">
+                        <table class="table align-middle crumbo-cart-table">
                             <thead>
                                 <tr class="small text-uppercase text-muted">
                                     <th>Món bánh &amp; Tùy chọn</th>
-                                    <th style="width: 240px;">Ghi chú riêng từng món</th>
-                                    <th class="text-center" style="width: 110px;">Số lượng</th>
-                                    <th class="text-end">Thành tiền</th>
-                                    <th></th>
+                                    <th style="width: 165px;">Ghi chú riêng</th>
+                                    <th class="text-center" style="width: 78px;">SL</th>
+                                    <th class="text-end text-nowrap">Thành tiền</th>
+                                    <th style="width: 40px;"></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -44,31 +47,31 @@
                                         $lineTotal = $unitPrice * $item->quantity;
                                     @endphp
                                     <tr>
-                                        <td>
+                                        <td data-label="Món bánh">
                                             <div class="d-flex align-items-center gap-3">
-                                                <div class="thumb-3d-badge">
+                                                <div class="thumb-3d-badge flex-shrink-0">
                                                     <img src="{{ asset($food->image ?? 'images/cakes/IMG_REMOVE/0c8367b272c977aa14fee33ef6012410-removebg-preview.png') }}" alt="{{ $food->name ?? 'Cake' }}">
                                                 </div>
-                                                <div>
+                                                <div class="min-w-0">
                                                     <a href="{{ url('/menu/' . ($food->slug ?? '')) }}" class="fw-bold text-dark text-decoration-none d-block">{{ $food->name ?? 'Món bánh CRUMBO' }}</a>
                                                     @if(!empty($item->selected_options))
                                                         @foreach($item->selected_options as $opt)
                                                             <span class="badge bg-warning-subtle text-dark border mt-1">{{ $opt['name'] ?? 'Phụ kiện' }} (+{{ number_format($opt['extra_price'] ?? 0, 0, ',', '.') }}đ)</span>
                                                         @endforeach
                                                     @endif
-                                                    <div class="small text-muted mt-1">Đơn giá: {{ number_format($unitPrice, 0, ',', '.') }} đ</div>
+                                                    <div class="small text-muted mt-1 text-nowrap">Đơn giá: {{ number_format($unitPrice, 0, ',', '.') }} đ</div>
                                                 </div>
                                             </div>
                                         </td>
-                                        <td>
-                                            <input type="text" name="item_notes[{{ $item->id }}]" class="form-control form-control-sm" value="{{ $item->item_note }}" placeholder="Nhập ghi chú riêng...">
+                                        <td data-label="Ghi chú riêng">
+                                            <input type="text" name="item_notes[{{ $item->id }}]" maxlength="255" class="form-control form-control-sm w-100" value="{{ $item->item_note }}" placeholder="Ghi chú...">
                                         </td>
-                                        <td class="text-center">
-                                            <input type="number" name="quantities[{{ $item->id }}]" value="{{ $item->quantity }}" min="1" max="50" class="form-control form-control-sm text-center fw-bold mx-auto" style="width:68px;">
+                                        <td class="text-center" data-label="Số lượng">
+                                            <input type="number" name="quantities[{{ $item->id }}]" value="{{ $item->quantity }}" min="1" max="50" class="form-control form-control-sm text-center fw-bold mx-auto" style="width:72px;">
                                         </td>
-                                        <td class="text-end fw-bold">{{ number_format($lineTotal, 0, ',', '.') }} đ</td>
-                                        <td class="text-end">
-                                            <button type="button" onclick="removeCartItem({{ $item->id }})" class="btn btn-sm btn-outline-danger rounded-circle" title="Xóa món này">
+                                        <td class="text-end fw-bold text-nowrap" data-label="Thành tiền">{{ number_format($lineTotal, 0, ',', '.') }} đ</td>
+                                        <td class="text-end" data-label="Xóa">
+                                            <button type="button" onclick="removeCartItem({{ $item->id }})" class="btn btn-sm btn-outline-danger rounded-circle" title="Xóa món này" aria-label="Xóa món này">
                                                 <i class="bi bi-trash3"></i>
                                             </button>
                                         </td>
@@ -78,11 +81,11 @@
                         </table>
                     </div>
 
-                    <div class="d-flex justify-content-between align-items-center pt-3 border-top">
-                        <button type="button" onclick="clearEntireCart()" class="btn-crumbo-outline">
+                    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-stretch align-items-sm-center gap-2 pt-3 border-top">
+                        <button type="button" onclick="clearEntireCart()" class="btn-crumbo-outline justify-content-center text-nowrap">
                             <i class="bi bi-trash"></i> Xóa toàn bộ giỏ bánh
                         </button>
-                        <button type="submit" class="btn-crumbo-dark">
+                        <button type="submit" class="btn-crumbo-dark justify-content-center text-nowrap">
                             <i class="bi bi-arrow-repeat"></i> Cập nhật số lượng &amp; ghi chú
                         </button>
                     </div>

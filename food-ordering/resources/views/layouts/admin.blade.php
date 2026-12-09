@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Quản Trị Tiệm Bánh — CRUMBO Admin Panel')</title>
+    <title>@yield('title', 'Quản Trị Tiệm Bánh — Hệ Thống Quản Trị CRUMBO')</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="{{ asset('css/crumbo.css') }}?v={{ filemtime(public_path('css/crumbo.css')) }}" rel="stylesheet">
@@ -50,7 +50,7 @@
             border: 1px solid #e2d6ca !important;
             background: #faf6f2 !important;
             color: #4a2c1d !important;
-            display: inline-flex !important;
+            display: inline-flex;
             align-items: center !important;
             justify-content: center !important;
             cursor: pointer !important;
@@ -161,11 +161,68 @@
             }
         }
 
+        /* Trạng thái Mobile (< 992px): Sidebar dạng Off-Canvas Drawer để không ép vỡ nội dung */
+        .crumbo-admin-mobile-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(38, 20, 12, 0.45);
+            z-index: 1190;
+        }
+        .crumbo-admin-mobile-backdrop.show {
+            display: block;
+        }
+        @media (max-width: 991.98px) {
+            .crumbo-admin-sidebar {
+                position: fixed !important;
+                left: 0 !important;
+                top: 0 !important;
+                bottom: 0 !important;
+                width: 260px !important;
+                transform: translateX(-105%) !important;
+                transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+                z-index: 1200 !important;
+            }
+            .crumbo-admin-sidebar.show-mobile {
+                transform: translateX(0) !important;
+                box-shadow: 8px 0 32px rgba(38, 20, 12, 0.25) !important;
+            }
+            .crumbo-admin-main {
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 0.75rem 0.7rem 2rem !important;
+            }
+            .crumbo-admin-topbar {
+                padding: 0.55rem 0.75rem !important;
+                margin-bottom: 0.9rem !important;
+                gap: 0.5rem !important;
+            }
+            .crumbo-admin-main h1.crumbo-display {
+                font-size: 0.9rem !important;
+            }
+            .crumbo-admin-main .crumbo-section-card,
+            .crumbo-admin-main .bento-dash-card {
+                padding: 0.9rem 0.85rem !important;
+            }
+        }
+        @media (max-width: 575.98px) {
+            .crumbo-admin-main .table-responsive {
+                margin-left: -0.25rem;
+                margin-right: -0.25rem;
+                padding-bottom: 0.25rem;
+            }
+            .crumbo-admin-main .table thead th,
+            .crumbo-admin-main .table tbody td {
+                padding: 0.42rem 0.4rem !important;
+                font-size: 0.76rem !important;
+            }
+        }
+
         /* 2. Vùng nội dung chính & Tinh chỉnh Bảng / Font chữ Chuyên nghiệp Gọn gàng */
         .crumbo-admin-main {
             flex-grow: 1 !important;
             min-width: 0 !important;
-            padding: 1.1rem 1.5rem 2.5rem !important;
+            padding: 1.1rem 1.35rem 2.5rem !important;
         }
         .crumbo-admin-topbar {
             position: relative !important;
@@ -185,6 +242,10 @@
             letter-spacing: -0.01em !important;
             text-transform: none !important;
             color: #1f140e !important;
+        }
+        .crumbo-admin-main .bento-theme-espresso .crumbo-display,
+        .crumbo-admin-main .bento-revenue-value {
+            color: #ffffff !important;
         }
         .crumbo-admin-main h1.crumbo-display {
             font-size: 1.02rem !important;
@@ -228,11 +289,11 @@
             background: #f9f5f0 !important;
             color: #6b5a4e !important;
             font-family: 'Plus Jakarta Sans', sans-serif !important;
-            font-size: 0.72rem !important;
+            font-size: 0.7rem !important;
             font-weight: 700 !important;
             text-transform: uppercase !important;
-            letter-spacing: 0.04em !important;
-            padding: 0.55rem 0.75rem !important;
+            letter-spacing: 0.03em !important;
+            padding: 0.5rem 0.55rem !important;
             border-top: 1px solid #eae0d5 !important;
             border-bottom: 1.5px solid #e2d5c7 !important;
             white-space: nowrap !important;
@@ -244,12 +305,12 @@
             border-top-right-radius: 10px !important;
         }
         .crumbo-admin-main .table tbody td {
-            padding: 0.5rem 0.75rem !important;
+            padding: 0.48rem 0.55rem !important;
             vertical-align: middle !important;
             border-bottom: 1px solid #f0e8df !important;
-            font-size: 0.82rem !important;
+            font-size: 0.81rem !important;
             font-weight: 500 !important;
-            line-height: 1.38 !important;
+            line-height: 1.36 !important;
             color: #2b1d16 !important;
         }
         .crumbo-admin-main .table tbody tr:last-child td {
@@ -257,6 +318,11 @@
         }
         .crumbo-admin-main .table tbody tr:hover td {
             background-color: #fcf9f5 !important;
+        }
+        .crumbo-admin-main .table.table-compact thead th,
+        .crumbo-admin-main .table.table-compact tbody td {
+            padding: 0.42rem 0.32rem !important;
+            font-size: 0.74rem !important;
         }
         /* Thu gọn các phần tử bên trong bảng Admin */
         .crumbo-admin-main .table .fw-bold {
@@ -283,11 +349,26 @@
             height: auto !important;
         }
         /* Input & Button trong Admin gọn gàng hơn */
-        .crumbo-admin-main .form-control,
-        .crumbo-admin-main .form-select {
+        .crumbo-admin-main .form-control {
             font-size: 0.83rem !important;
             padding: 0.45rem 0.75rem !important;
             border-radius: 10px !important;
+        }
+        .crumbo-admin-main .form-select {
+            font-size: 0.83rem !important;
+            padding: 0.45rem 2.15rem 0.45rem 0.75rem !important;
+            border-radius: 10px !important;
+            -webkit-appearance: none !important;
+            -moz-appearance: none !important;
+            appearance: none !important;
+            background-position: right 0.65rem center !important;
+            background-repeat: no-repeat !important;
+            background-size: 14px 10px !important;
+        }
+        .crumbo-admin-main select.form-select::picker-icon,
+        .crumbo-admin-main select::picker-icon {
+            display: none !important;
+            content: none !important;
         }
         .crumbo-admin-main .btn-crumbo-caramel,
         .crumbo-admin-main .btn-crumbo-dark,
@@ -302,75 +383,111 @@
     </style>
 </head>
 <body>
+    <div class="crumbo-admin-mobile-backdrop d-lg-none" id="crumboAdminMobileBackdrop" onclick="toggleAdminSidebar()"></div>
     <div class="crumbo-admin-layout" id="crumboAdminLayout">
         <!-- =============================================================
              THANH SIDEBAR QUẢN TRỊ BÊN TRÁI (CÓ THỂ ĐÓNG / MỞ)
              ============================================================= -->
+        @php
+            $adminOpenTime = \App\Models\StoreSetting::getValue('open_time', '07:30');
+            $adminCloseTime = \App\Models\StoreSetting::getValue('close_time', '22:00');
+            $adminIsClosed = \App\Models\StoreSetting::getValue('is_temporarily_closed', '0') === '1';
+            $isAdminOnly = auth()->check() && auth()->user()->isAdmin();
+        @endphp
         <aside id="crumboAdminSidebar" class="crumbo-admin-sidebar d-print-none">
             <div class="crumbo-admin-sidebar-brand">
                 <div class="d-flex align-items-center justify-content-between gap-1">
-                    <a href="{{ url('/admin/dashboard') }}" class="crumbo-logo fs-4 sidebar-hide-on-collapse" style="color:#561c18;">CRUMBO</a>
-                    <span class="badge rounded-pill sidebar-hide-on-collapse" style="background:#fef3c7;color:#92400e;border:1px solid #fde68a;font-weight:700;font-size:0.64rem;">
-                        ADMIN
-                    </span>
-                    <button type="button" onclick="toggleAdminSidebar()" class="crumbo-sidebar-toggle-btn d-none d-lg-inline-flex" title="Thu gọn / Mở rộng thanh Sidebar">
+                    <a href="{{ $isAdminOnly ? url('/admin/dashboard') : url('/admin/orders/kanban') }}" class="crumbo-logo fs-4 sidebar-hide-on-collapse" style="color:#561c18;">CRUMBO</a>
+                    @if($isAdminOnly)
+                        <span class="badge rounded-pill sidebar-hide-on-collapse" style="background:#fef3c7;color:#92400e;border:1px solid #fde68a;font-weight:700;font-size:0.64rem;">
+                            QUẢN TRỊ
+                        </span>
+                    @else
+                        <span class="badge rounded-pill sidebar-hide-on-collapse" style="background:#dbeafe;color:#1e40af;border:1px solid #bfdbfe;font-weight:700;font-size:0.64rem;">
+                            NHÂN VIÊN
+                        </span>
+                    @endif
+                    <button type="button" onclick="toggleAdminSidebar()" class="crumbo-sidebar-toggle-btn d-none d-lg-inline-flex" title="Thu gọn / Mở rộng thanh điều hướng">
                         <i class="bi bi-chevron-bar-left" id="sidebarToggleIcon"></i>
+                    </button>
+                    <button type="button" onclick="toggleAdminSidebar()" class="crumbo-sidebar-toggle-btn d-inline-flex d-lg-none" title="Đóng menu">
+                        <i class="bi bi-x-lg"></i>
                     </button>
                 </div>
                 <div class="mt-2 sidebar-hide-on-collapse">
-                    <span class="badge rounded-pill d-inline-flex align-items-center gap-1" style="background:#dcfce7;color:#166534;border:1px solid #bbf7d0;font-size:0.66rem;font-weight:600;">
-                        <i class="bi bi-broadcast"></i> Bếp mở cửa: 07:30 - 22:00
-                    </span>
+                    @php
+                        $adminNowHi = now()->format('H:i');
+                        $adminOutsideHours = ($adminNowHi < $adminOpenTime || $adminNowHi > $adminCloseTime);
+                    @endphp
+                    @if($adminIsClosed)
+                        <span class="badge rounded-pill d-inline-flex align-items-center gap-1" style="background:#fee2e2;color:#991b1b;border:1px solid #fecaca;font-size:0.66rem;font-weight:600;">
+                            <i class="bi bi-pause-circle-fill"></i> Đang tạm ngưng nhận đơn
+                        </span>
+                    @elseif($adminOutsideHours)
+                        <span class="badge rounded-pill d-inline-flex align-items-center gap-1" style="background:#fef3c7;color:#92400e;border:1px solid #fde68a;font-size:0.66rem;font-weight:600;">
+                            <i class="bi bi-moon-stars-fill"></i> Ngoài giờ: {{ $adminOpenTime }} - {{ $adminCloseTime }}
+                        </span>
+                    @else
+                        <span class="badge rounded-pill d-inline-flex align-items-center gap-1" style="background:#dcfce7;color:#166534;border:1px solid #bbf7d0;font-size:0.66rem;font-weight:600;">
+                            <i class="bi bi-broadcast"></i> Bếp mở cửa: {{ $adminOpenTime }} - {{ $adminCloseTime }}
+                        </span>
+                    @endif
                 </div>
             </div>
 
             <nav class="crumbo-admin-sidebar-nav">
-                <div class="crumbo-admin-nav-group">Tổng quan &amp; Điều phối bếp</div>
-                <a href="{{ url('/admin/dashboard') }}" class="crumbo-admin-nav-link {{ request()->is('admin/dashboard') ? 'active' : '' }}" title="Dashboard & Doanh Thu">
-                    <span class="crumbo-admin-nav-icon"><i class="bi bi-speedometer2"></i></span>
-                    <span class="flex-grow-1 text-truncate sidebar-hide-on-collapse">Dashboard &amp; Doanh Thu</span>
-                </a>
-                <a href="{{ url('/admin/orders/kanban') }}" class="crumbo-admin-nav-link {{ request()->is('admin/orders/kanban') ? 'active' : '' }}" title="Kanban Bếp 4 Cột">
+                <div class="crumbo-admin-nav-group">{{ $isAdminOnly ? 'Tổng quan & Điều phối bếp' : 'Vận hành Bếp & Đơn hàng' }}</div>
+                @if($isAdminOnly)
+                    <a href="{{ url('/admin/dashboard') }}" class="crumbo-admin-nav-link {{ request()->is('admin/dashboard') ? 'active' : '' }}" title="Tổng Quan & Doanh Thu">
+                        <span class="crumbo-admin-nav-icon"><i class="bi bi-speedometer2"></i></span>
+                        <span class="flex-grow-1 text-truncate sidebar-hide-on-collapse">Tổng Quan &amp; Doanh Thu</span>
+                    </a>
+                @endif
+                <a href="{{ url('/admin/orders/kanban') }}" class="crumbo-admin-nav-link {{ request()->is('admin/orders/kanban') ? 'active' : '' }}" title="Điều Phối Bếp 4 Cột">
                     <span class="crumbo-admin-nav-icon"><i class="bi bi-kanban-fill"></i></span>
-                    <span class="flex-grow-1 text-truncate sidebar-hide-on-collapse">Kanban Bếp 4 Cột</span>
-                    <span class="badge rounded-pill bg-warning text-dark sidebar-hide-on-collapse" style="font-size:0.58rem;">LIVE</span>
+                    <span class="flex-grow-1 text-truncate sidebar-hide-on-collapse">Điều Phối Bếp 4 Cột</span>
+                    <span class="badge rounded-pill bg-warning text-dark sidebar-hide-on-collapse" style="font-size:0.58rem;">TRỰC TIẾP</span>
                 </a>
-                <a href="{{ url('/admin/orders') }}" class="crumbo-admin-nav-link {{ (request()->is('admin/orders*') && !request()->is('admin/orders/kanban')) ? 'active' : '' }}" title="Đơn Hàng & Hoàn Tiền">
+                <a href="{{ url('/admin/orders') }}" class="crumbo-admin-nav-link {{ (request()->is('admin/orders*') && !request()->is('admin/orders/kanban')) ? 'active' : '' }}" title="{{ $isAdminOnly ? 'Đơn Hàng & Hoàn Tiền' : 'Danh Sách Đơn Hàng' }}">
                     <span class="crumbo-admin-nav-icon"><i class="bi bi-receipt-cutoff"></i></span>
-                    <span class="flex-grow-1 text-truncate sidebar-hide-on-collapse">Đơn Hàng &amp; Hoàn Tiền</span>
+                    <span class="flex-grow-1 text-truncate sidebar-hide-on-collapse">{{ $isAdminOnly ? 'Đơn Hàng & Hoàn Tiền' : 'Danh Sách Đơn Hàng' }}</span>
                 </a>
 
-                <div class="crumbo-admin-nav-group">Quản lý Hàng hóa &amp; Menu</div>
-                <a href="{{ url('/admin/categories') }}" class="crumbo-admin-nav-link {{ request()->is('admin/categories*') ? 'active' : '' }}" title="Danh Mục Sản Phẩm">
-                    <span class="crumbo-admin-nav-icon"><i class="bi bi-tags-fill"></i></span>
-                    <span class="flex-grow-1 text-truncate sidebar-hide-on-collapse">Danh Mục Sản Phẩm</span>
-                </a>
-                <a href="{{ url('/admin/foods') }}" class="crumbo-admin-nav-link {{ request()->is('admin/foods') ? 'active' : '' }}" title="Danh Sách Sản Phẩm">
+                <div class="crumbo-admin-nav-group">{{ $isAdminOnly ? 'Quản lý Hàng hóa & Thực đơn' : 'Tình trạng Tồn kho Bếp' }}</div>
+                @if($isAdminOnly)
+                    <a href="{{ url('/admin/categories') }}" class="crumbo-admin-nav-link {{ request()->is('admin/categories*') ? 'active' : '' }}" title="Danh Mục Sản Phẩm">
+                        <span class="crumbo-admin-nav-icon"><i class="bi bi-tags-fill"></i></span>
+                        <span class="flex-grow-1 text-truncate sidebar-hide-on-collapse">Danh Mục Sản Phẩm</span>
+                    </a>
+                @endif
+                <a href="{{ url('/admin/foods') }}" class="crumbo-admin-nav-link {{ (request()->is('admin/foods') || request()->is('admin/foods/*/edit')) ? 'active' : '' }}" title="{{ $isAdminOnly ? 'Danh Sách Sản Phẩm' : 'Tồn Kho Món Bánh' }}">
                     <span class="crumbo-admin-nav-icon"><i class="bi bi-box-seam-fill"></i></span>
-                    <span class="flex-grow-1 text-truncate sidebar-hide-on-collapse">Danh Sách Sản Phẩm</span>
+                    <span class="flex-grow-1 text-truncate sidebar-hide-on-collapse">{{ $isAdminOnly ? 'Danh Sách Sản Phẩm' : 'Tồn Kho Món Bánh' }}</span>
                 </a>
-                <a href="{{ url('/admin/foods/create') }}" class="crumbo-admin-nav-link {{ request()->is('admin/foods/create') || request()->is('admin/foods/*/edit') ? 'active' : '' }}" title="Thêm Hàng Hóa Menu">
-                    <span class="crumbo-admin-nav-icon"><i class="bi bi-plus-circle-fill"></i></span>
-                    <span class="flex-grow-1 text-truncate sidebar-hide-on-collapse">Thêm Hàng Hóa Menu</span>
-                </a>
-                <a href="{{ url('/admin/coupons') }}" class="crumbo-admin-nav-link {{ request()->is('admin/coupons*') ? 'active' : '' }}" title="Mã Giảm Giá (Coupons)">
-                    <span class="crumbo-admin-nav-icon"><i class="bi bi-ticket-perforated-fill"></i></span>
-                    <span class="flex-grow-1 text-truncate sidebar-hide-on-collapse">Mã Giảm Giá (Coupons)</span>
-                </a>
+                @if($isAdminOnly)
+                    <a href="{{ url('/admin/foods/create') }}" class="crumbo-admin-nav-link {{ request()->is('admin/foods/create') ? 'active' : '' }}" title="Thêm Món Vào Thực Đơn">
+                        <span class="crumbo-admin-nav-icon"><i class="bi bi-plus-circle-fill"></i></span>
+                        <span class="flex-grow-1 text-truncate sidebar-hide-on-collapse">Thêm Món Vào Thực Đơn</span>
+                    </a>
+                    <a href="{{ url('/admin/coupons') }}" class="crumbo-admin-nav-link {{ request()->is('admin/coupons*') ? 'active' : '' }}" title="Mã Giảm Giá">
+                        <span class="crumbo-admin-nav-icon"><i class="bi bi-ticket-perforated-fill"></i></span>
+                        <span class="flex-grow-1 text-truncate sidebar-hide-on-collapse">Mã Giảm Giá</span>
+                    </a>
 
-                <div class="crumbo-admin-nav-group">Khách hàng &amp; Hệ thống</div>
-                <a href="{{ url('/admin/reviews') }}" class="crumbo-admin-nav-link {{ request()->is('admin/reviews*') ? 'active' : '' }}" title="Kiểm Duyệt Đánh Giá">
-                    <span class="crumbo-admin-nav-icon"><i class="bi bi-star-fill"></i></span>
-                    <span class="flex-grow-1 text-truncate sidebar-hide-on-collapse">Kiểm Duyệt Đánh Giá</span>
-                </a>
-                <a href="{{ url('/admin/users') }}" class="crumbo-admin-nav-link {{ request()->is('admin/users*') ? 'active' : '' }}" title="Quản Lý Khách Hàng">
-                    <span class="crumbo-admin-nav-icon"><i class="bi bi-people-fill"></i></span>
-                    <span class="flex-grow-1 text-truncate sidebar-hide-on-collapse">Quản Lý Khách Hàng</span>
-                </a>
-                <a href="{{ url('/admin/settings') }}" class="crumbo-admin-nav-link {{ request()->is('admin/settings*') ? 'active' : '' }}" title="Cấu Hình Giờ Mở Cửa">
-                    <span class="crumbo-admin-nav-icon"><i class="bi bi-sliders"></i></span>
-                    <span class="flex-grow-1 text-truncate sidebar-hide-on-collapse">Cấu Hình Giờ Mở Cửa</span>
-                </a>
+                    <div class="crumbo-admin-nav-group">Khách hàng &amp; Hệ thống</div>
+                    <a href="{{ url('/admin/reviews') }}" class="crumbo-admin-nav-link {{ request()->is('admin/reviews*') ? 'active' : '' }}" title="Kiểm Duyệt Đánh Giá">
+                        <span class="crumbo-admin-nav-icon"><i class="bi bi-star-fill"></i></span>
+                        <span class="flex-grow-1 text-truncate sidebar-hide-on-collapse">Kiểm Duyệt Đánh Giá</span>
+                    </a>
+                    <a href="{{ url('/admin/users') }}" class="crumbo-admin-nav-link {{ request()->is('admin/users*') ? 'active' : '' }}" title="Quản Lý Tài Khoản & Nhân Sự">
+                        <span class="crumbo-admin-nav-icon"><i class="bi bi-people-fill"></i></span>
+                        <span class="flex-grow-1 text-truncate sidebar-hide-on-collapse">Quản Lý Tài Khoản</span>
+                    </a>
+                    <a href="{{ url('/admin/settings') }}" class="crumbo-admin-nav-link {{ request()->is('admin/settings*') ? 'active' : '' }}" title="Cấu Hình Giờ Mở Cửa">
+                        <span class="crumbo-admin-nav-icon"><i class="bi bi-sliders"></i></span>
+                        <span class="flex-grow-1 text-truncate sidebar-hide-on-collapse">Cấu Hình Giờ Mở Cửa</span>
+                    </a>
+                @endif
             </nav>
 
             <div class="crumbo-admin-sidebar-footer">
@@ -385,17 +502,17 @@
              VÙNG NỘI DUNG CHÍNH BÊN PHẢI (TOPBAR + MAIN CONTENT)
              ============================================================= -->
         <div class="crumbo-admin-main">
-            <header class="crumbo-admin-topbar d-flex flex-wrap align-items-center justify-content-between gap-3 d-print-none">
-                <div class="d-flex align-items-center gap-2">
-                    <button type="button" onclick="toggleAdminSidebar()" class="crumbo-sidebar-toggle-btn" title="Đóng / Mở thanh Sidebar">
+            <header class="crumbo-admin-topbar d-flex align-items-center justify-content-between gap-2 d-print-none">
+                <div class="d-flex align-items-center gap-2 min-w-0 flex-grow-1">
+                    <button type="button" onclick="toggleAdminSidebar()" class="crumbo-sidebar-toggle-btn d-inline-flex d-lg-none flex-shrink-0" title="Đóng / Mở thanh điều hướng" aria-label="Mở menu quản trị">
                         <i class="bi bi-layout-sidebar-inset"></i>
                     </button>
-                    <h1 class="crumbo-display mb-0">@yield('title', 'Hệ Thống Quản Trị Tiệm Bánh CRUMBO')</h1>
+                    <h1 class="crumbo-display mb-0 text-truncate">@yield('title', 'Hệ Thống Quản Trị Tiệm Bánh CRUMBO')</h1>
                 </div>
 
-                <div class="d-flex align-items-center gap-2">
-                    <a href="{{ url('/') }}" class="btn-crumbo-outline py-1 px-3">
-                        <i class="bi bi-shop"></i> Cửa hàng
+                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                    <a href="{{ url('/') }}" class="btn-crumbo-outline py-1 px-2 px-sm-3 text-nowrap" title="Về Cửa hàng">
+                        <i class="bi bi-shop"></i> <span class="d-none d-sm-inline">Cửa hàng</span>
                     </a>
 
                     @auth
@@ -447,15 +564,21 @@
                                             {{ $adminNavUser->email }}
                                         </div>
                                         <div class="mt-1">
-                                            <span class="badge rounded-pill" style="background: var(--crumbo-yellow); color: var(--crumbo-espresso); font-size: 0.66rem; font-weight: 800;">
-                                                <i class="bi bi-shield-fill-check me-1"></i>QUẢN TRỊ VIÊN
-                                            </span>
+                                            @if($isAdminRole)
+                                                <span class="badge rounded-pill" style="background: var(--crumbo-yellow); color: var(--crumbo-espresso); font-size: 0.66rem; font-weight: 800;">
+                                                    <i class="bi bi-shield-fill-check me-1"></i>QUẢN TRỊ VIÊN
+                                                </span>
+                                            @else
+                                                <span class="badge rounded-pill" style="background: #dbeafe; color: #1e40af; font-size: 0.66rem; font-weight: 800;">
+                                                    <i class="bi bi-person-badge-fill me-1"></i>NHÂN VIÊN BẾP
+                                                </span>
+                                            @endif
                                         </div>
                                     </div>
                                 </div>
 
                                 <div class="crumbo-avt-menu-section">
-                                    <div class="crumbo-avt-menu-label">Menu trang cá nhân &amp; Cửa hàng</div>
+                                    <div class="crumbo-avt-menu-label">Tài khoản cá nhân &amp; Cửa hàng</div>
                                     <a href="{{ url('/profile') }}" class="crumbo-avt-menu-item">
                                         <span class="crumbo-avt-item-icon" style="background: #fbf5ee; color: #c9733b;">
                                             <i class="bi bi-person-vcard-fill"></i>
@@ -502,8 +625,13 @@
     function toggleAdminSidebar() {
         const layout = document.getElementById('crumboAdminLayout');
         const sb = document.getElementById('crumboAdminSidebar');
+        const backdrop = document.getElementById('crumboAdminMobileBackdrop');
         if (window.innerWidth < 992) {
-            if (sb) sb.classList.toggle('show-mobile');
+            if (sb) {
+                const isOpen = sb.classList.toggle('show-mobile');
+                if (backdrop) backdrop.classList.toggle('show', isOpen);
+                document.body.style.overflow = isOpen ? 'hidden' : '';
+            }
         } else if (layout) {
             const isCollapsed = layout.classList.toggle('sidebar-collapsed');
             try {
@@ -522,20 +650,49 @@
         const dropdown = document.getElementById('crumboAdminAvtDropdown');
         const btn = document.getElementById('crumboAdminAvtBtn');
         const menu = document.getElementById('crumboAdminAvtMenu');
-        if (!dropdown || !btn || !menu) return;
+        if (dropdown && btn && menu) {
+            btn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                const isOpen = menu.classList.toggle('show');
+                btn.classList.toggle('active', isOpen);
+                btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
 
-        btn.addEventListener('click', function (e) {
-            e.stopPropagation();
-            const isOpen = menu.classList.toggle('show');
-            btn.classList.toggle('active', isOpen);
-            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            document.addEventListener('click', function (e) {
+                if (!dropdown.contains(e.target)) {
+                    menu.classList.remove('show');
+                    btn.classList.remove('active');
+                    btn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+
+        // Chặn nhập số âm tại tất cả ô số lượng, số tiền và thứ tự (>= 0)
+        const sanitizeAdminNonNegative = (input) => {
+            if (!input || input.type !== 'number') return;
+            const rawMin = input.getAttribute('min');
+            const minVal = rawMin !== null && rawMin !== '' && !isNaN(Number(rawMin)) ? Math.max(0, Number(rawMin)) : 0;
+            if (input.value === '') return;
+            const num = Number(input.value);
+            if (isNaN(num) || num < 0) {
+                input.value = minVal;
+            }
+        };
+        document.addEventListener('keydown', function (e) {
+            if (e.target && e.target.matches('input[type="number"]')) {
+                if (['-', '+', 'e', 'E'].includes(e.key)) {
+                    e.preventDefault();
+                }
+            }
         });
-
-        document.addEventListener('click', function (e) {
-            if (!dropdown.contains(e.target)) {
-                menu.classList.remove('show');
-                btn.classList.remove('active');
-                btn.setAttribute('aria-expanded', 'false');
+        document.addEventListener('input', function (e) {
+            if (e.target && e.target.matches('input[type="number"]')) {
+                sanitizeAdminNonNegative(e.target);
+            }
+        });
+        document.addEventListener('change', function (e) {
+            if (e.target && e.target.matches('input[type="number"]')) {
+                sanitizeAdminNonNegative(e.target);
             }
         });
     });

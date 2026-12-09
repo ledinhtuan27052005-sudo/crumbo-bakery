@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\CouponUsage;
 use App\Models\Order;
 use App\Models\OrderStatusHistory;
 use Illuminate\Http\RedirectResponse;
@@ -48,8 +49,7 @@ class OrderController extends Controller
 
     public function show(int $id): View
     {
-        $order = Order::with(['items.food', 'statusHistories', 'payment'])->find($id)
-            ?? Order::with(['items.food', 'statusHistories', 'payment'])->firstOrFail();
+        $order = Order::with(['items.food', 'items.options', 'statusHistories', 'payment'])->findOrFail($id);
 
         return view('admin.orders.show', compact('order'));
     }
@@ -63,11 +63,36 @@ class OrderController extends Controller
             $toStatus = 'shipping';
         }
 
+        $allowedStatuses = ['pending', 'confirmed', 'preparing', 'ready_to_ship', 'shipping', 'completed', 'cancelled'];
+        if (!in_array($toStatus, $allowedStatuses, true)) {
+            return back()->with('error', 'Trạng thái đơn hàng mục tiêu không hợp lệ.');
+        }
+
         if (in_array($order->order_status, ['completed', 'cancelled'], true)) {
             return back()->with('error', 'Đơn hàng đã ở trạng thái kết thúc (' . $order->order_status . '), không thể chuyển đổi thêm.');
         }
 
+        $stepRank = [
+            'pending'       => 1,
+            'confirmed'     => 2,
+            'preparing'     => 3,
+            'ready_to_ship' => 4,
+            'shipping'      => 5,
+            'completed'     => 6,
+        ];
+
+        if ($toStatus !== 'cancelled') {
+            $currentRank = $stepRank[$order->order_status] ?? 0;
+            $targetRank = $stepRank[$toStatus] ?? 0;
+            if ($targetRank <= $currentRank) {
+                return back()->with('error', 'Không thể lùi hoặc giữ nguyên trạng thái đơn hàng (hiện đang ở "' . $order->order_status . '").');
+            }
+        }
+
         $note = trim((string) $request->input('note', ''));
+        if (mb_strlen($note) > 255) {
+            return back()->with('error', 'Ghi chú / lý do xử lý không được vượt quá 255 ký tự.');
+        }
         if ($toStatus === 'cancelled' && $note === '') {
             return back()->with('error', 'Vui lòng nhập lý do hủy / từ chối đơn hàng.');
         }
@@ -97,6 +122,13 @@ class OrderController extends Controller
                 ]);
             }
 
+            if ($toStatus === 'cancelled') {
+                if ($order->coupon && $order->coupon->used_count > 0) {
+                    $order->coupon->decrement('used_count');
+                }
+                CouponUsage::where('order_id', $order->id)->delete();
+            }
+
             $statusLabels = config('food_ordering.order_statuses');
             $defaultNote = 'Chuyển trạng thái sang: ' . ($statusLabels[$toStatus] ?? $toStatus);
 
@@ -115,8 +147,7 @@ class OrderController extends Controller
 
     public function invoice(int $id): View
     {
-        $order = Order::with(['items.food'])->find($id)
-            ?? Order::with(['items.food'])->firstOrFail();
+        $order = Order::with(['items.food', 'items.options'])->findOrFail($id);
 
         return view('admin.orders.invoice', compact('order'));
     }

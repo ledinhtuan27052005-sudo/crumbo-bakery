@@ -8,18 +8,55 @@ use Illuminate\Support\Facades\DB;
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Nạp dữ liệu mẫu tiếng Việt đầy đủ cho 15 bảng từ file SQL chuẩn
+     * Nạp dữ liệu mẫu tiếng Việt đầy đủ cho 18 bảng từ file SQL chuẩn.
      */
     public function run(): void
     {
-        $sqlPath = base_path('../database/food_ordering.sql');
-        if (file_exists($sqlPath)) {
-            $sql = file_get_contents($sqlPath);
-            // Chỉ thực thi phần INSERT dữ liệu mẫu từ sau dòng SET FOREIGN_KEY_CHECKS = 1;
-            $parts = explode('SET FOREIGN_KEY_CHECKS = 1;', $sql);
-            if (isset($parts[1])) {
-                DB::unprepared($parts[1]);
+        $candidates = [
+            database_path('sql/food_ordering.sql'),
+            base_path('../database/food_ordering.sql'),
+        ];
+
+        $sqlPath = null;
+        foreach ($candidates as $path) {
+            if (file_exists($path)) {
+                $sqlPath = $path;
+                break;
             }
+        }
+
+        if (!$sqlPath) {
+            return;
+        }
+
+        $sql = file_get_contents($sqlPath);
+        if ($sql === false) {
+            return;
+        }
+
+        // Trích xuất toàn bộ câu lệnh INSERT INTO ...); (hỗ trợ cả bản mysqldump nhiều dòng lẫn 1 dòng)
+        preg_match_all('/^INSERT\s+INTO\s+`([^`]+)`[\s\S]*?\);\s*$/m', $sql, $matches, PREG_SET_ORDER);
+
+        if (empty($matches)) {
+            return;
+        }
+
+        $skipTables = ['migrations', 'personal_access_tokens'];
+
+        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        try {
+            foreach ($matches as $m) {
+                $table = $m[1];
+                if (in_array($table, $skipTables, true)) {
+                    continue;
+                }
+                if (DB::table($table)->count() > 0) {
+                    continue;
+                }
+                DB::unprepared($m[0]);
+            }
+        } finally {
+            DB::statement('SET FOREIGN_KEY_CHECKS=1;');
         }
     }
 }

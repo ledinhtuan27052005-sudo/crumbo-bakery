@@ -1,21 +1,23 @@
 @extends('layouts.admin')
 
-@section('title', 'Quản Lý Sản Phẩm & Thực Đơn — CRUMBO Admin')
+@section('title', 'Quản Lý Sản Phẩm & Thực Đơn — CRUMBO Quản Trị')
 
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <div>
         <span class="badge bg-warning text-dark fw-bold mb-1">QUẢN LÝ HÀNG HÓA &amp; SẢN PHẨM</span>
-        <h2 class="crumbo-display fs-3 mb-0">DANH SÁCH SẢN PHẨM TRÊN MENU ({{ $foods->count() }})</h2>
+        <h2 class="crumbo-display fs-3 mb-0">DANH SÁCH SẢN PHẨM TRÊN THỰC ĐƠN ({{ $foods->count() }})</h2>
     </div>
-    <div class="d-flex flex-wrap gap-2">
-        <a href="{{ route('admin.categories.index') }}" class="btn-crumbo-outline bg-white">
-            <i class="bi bi-tags-fill"></i> Trang Danh mục sản phẩm
-        </a>
-        <a href="{{ route('admin.foods.create') }}" class="btn-crumbo-caramel">
-            <i class="bi bi-plus-circle-fill"></i> Thêm hàng hóa vào Menu
-        </a>
-    </div>
+    @if(auth()->check() && auth()->user()->isAdmin())
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{{ route('admin.categories.index') }}" class="btn-crumbo-outline bg-white">
+                <i class="bi bi-tags-fill"></i> Trang Danh mục sản phẩm
+            </a>
+            <a href="{{ route('admin.foods.create') }}" class="btn-crumbo-caramel">
+                <i class="bi bi-plus-circle-fill"></i> Thêm món vào Thực đơn
+            </a>
+        </div>
+    @endif
 </div>
 
 {{-- Bộ lọc nhanh sản phẩm trong Admin --}}
@@ -92,36 +94,38 @@
         <table class="table align-middle">
             <thead>
                 <tr class="small text-muted text-uppercase">
-                    <th>Ảnh thật</th>
+                    <th style="width:52px;">STT</th>
+                    <th style="width:54px;">Ảnh</th>
                     <th>Tên bánh &amp; Danh mục</th>
-                    <th>Giá gốc / Giá KM</th>
-                    <th>Trạng thái phục vụ (3 mức)</th>
-                    <th class="text-end">Thao tác</th>
+                    <th class="text-nowrap">Giá bán</th>
+                    <th style="width:165px;">Trạng thái</th>
+                    <th class="text-end text-nowrap" style="width:155px;">Thao tác</th>
                 </tr>
             </thead>
             <tbody>
                 @forelse($foods as $f)
                     <tr>
+                        <td class="fw-bold text-nowrap">#{{ $loop->iteration }}</td>
                         <td>
-                            <img src="{{ asset($f->image) }}" class="rounded-2 object-fit-cover bg-white border" style="width:42px;height:42px;" alt="{{ $f->name }}">
+                            <img src="{{ asset($f->image) }}" class="rounded-2 object-fit-cover bg-white border" style="width:40px;height:40px;" alt="{{ $f->name }}">
                         </td>
                         <td>
                             <div class="fw-bold">{{ $f->name }}</div>
-                            <span class="badge bg-light text-dark border">{{ $f->category->name ?? 'Artisan Pastry' }}</span>
+                            <span class="badge bg-light text-dark border">{{ $f->category->name ?? 'Bánh ngọt thủ công' }}</span>
                         </td>
-                        <td>
+                        <td class="text-nowrap">
                             <div class="fw-bold" style="color:#c9733b;">{{ number_format($f->effectivePrice(), 0, ',', '.') }} đ</div>
                             @if($f->sale_price)
                                 <small class="text-muted text-decoration-line-through">{{ number_format($f->price, 0, ',', '.') }} đ</small>
                             @endif
                         </td>
                         <td>
-                            <form action="{{ route('admin.foods.status', $f->id) }}" method="POST">
+                            <form action="{{ route('admin.foods.status', $f->id) }}" method="POST" class="m-0">
                                 @csrf
                                 @method('PATCH')
                                 <select name="food_status"
                                         class="form-select form-select-sm fw-bold rounded-pill {{ $f->food_status === 'available' ? 'border-success text-success' : ($f->food_status === 'out_of_stock' ? 'border-warning text-dark' : 'border-danger text-danger') }}"
-                                        style="max-width: 185px; font-size: 0.8rem;"
+                                        style="width: 155px; font-size: 0.76rem;"
                                         onchange="this.form.submit()"
                                         title="Nhấn chọn để đổi nhanh trạng thái">
                                     <option value="available" {{ $f->food_status === 'available' ? 'selected' : '' }}>🟢 Đang bán</option>
@@ -131,24 +135,26 @@
                             </form>
                         </td>
                         <td class="text-end text-nowrap">
-                            <a href="{{ url('/menu/' . $f->slug) }}" class="btn btn-sm btn-outline-secondary rounded-pill me-1" target="_blank" title="Xem trên Menu">
+                            <a href="{{ url('/menu/' . $f->slug) }}" class="btn btn-sm btn-outline-secondary rounded-pill me-1" target="_blank" title="Xem trên Thực đơn">
                                 <i class="bi bi-eye"></i> Xem
                             </a>
-                            <a href="{{ route('admin.foods.edit', $f->id) }}" class="btn btn-sm btn-outline-dark rounded-pill me-1" title="Chỉnh sửa sản phẩm">
-                                <i class="bi bi-pencil"></i> Sửa
-                            </a>
-                            <form action="{{ route('admin.foods.destroy', $f->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Bạn có chắc chắn muốn xóa/ngừng bán món bánh {{ addslashes($f->name) }} không?');">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill" title="Xóa món">
-                                    <i class="bi bi-trash"></i>
-                                </button>
-                            </form>
+                            @if(auth()->check() && auth()->user()->isAdmin())
+                                <a href="{{ route('admin.foods.edit', $f->id) }}" class="btn btn-sm btn-outline-dark rounded-pill me-1" title="Chỉnh sửa sản phẩm">
+                                    <i class="bi bi-pencil"></i> Sửa
+                                </a>
+                                <form action="{{ route('admin.foods.destroy', $f->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Bạn có chắc chắn muốn xóa/ngừng bán món bánh {{ addslashes($f->name) }} không?');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill" title="Xóa món" aria-label="Xóa món">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            @endif
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="text-center text-muted py-4">Chưa có món bánh nào trong hệ thống.</td>
+                        <td colspan="6" class="text-center text-muted py-4">Chưa có món bánh nào trong hệ thống.</td>
                     </tr>
                 @endforelse
             </tbody>

@@ -1,6 +1,6 @@
 @extends('layouts.client')
 
-@section('title', 'Thanh Toán & Đặt Giao Bánh — CRUMBO Patisserie')
+@section('title', 'Thanh Toán & Đặt Giao Bánh — Tiệm Bánh CRUMBO')
 
 @section('content')
 <div class="mb-3">
@@ -56,14 +56,15 @@
                     </div>
                     <div class="col-md-6">
                         <label class="form-label fw-bold small">Thời gian nhận bánh</label>
-                        <select name="delivery_time_type" class="form-select">
+                        <select name="delivery_time_type" id="chkDeliveryType" class="form-select" onchange="toggleScheduledInput()">
                             <option value="immediate" {{ old('delivery_time_type', 'immediate') === 'immediate' ? 'selected' : '' }}>Giao ngay (30 - 45 phút có túi giữ lạnh)</option>
                             <option value="scheduled" {{ old('delivery_time_type') === 'scheduled' ? 'selected' : '' }}>Hẹn khung giờ giao bánh sinh nhật</option>
                         </select>
                     </div>
-                    <div class="col-md-6">
-                        <label class="form-label fw-bold small">Khung giờ hẹn giao</label>
-                        <input type="datetime-local" name="scheduled_at" value="{{ old('scheduled_at') }}" class="form-control">
+                    <div class="col-md-6 {{ old('delivery_time_type', 'immediate') === 'scheduled' ? '' : 'd-none' }}" id="chkScheduledWrap">
+                        <label class="form-label fw-bold small">Khung giờ hẹn giao *</label>
+                        <input type="datetime-local" id="chkScheduledAt" name="scheduled_at" value="{{ old('scheduled_at') }}" min="{{ now()->format('Y-m-d\TH:i') }}" class="form-control @error('scheduled_at') is-invalid @enderror">
+                        @error('scheduled_at')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
                     <div class="col-12">
                         <label class="form-label fw-bold small">Ghi chú giao bánh (không bắt buộc)</label>
@@ -113,17 +114,24 @@
                             }
                             $lineTotal = (($food ? $food->effectivePrice() : 0) + $extra) * $item->quantity;
                         @endphp
-                        <div class="d-flex align-items-center gap-3 pb-3 mb-3 border-bottom">
-                            <div class="thumb-3d-badge" style="width:68px;height:68px;">
+                        <div class="d-flex align-items-center gap-2 gap-sm-3 pb-3 mb-3 border-bottom">
+                            <div class="thumb-3d-badge flex-shrink-0" style="width:60px;height:60px;">
                                 <img src="{{ asset($food->image ?? 'images/cakes/IMG_REMOVE/0c8367b272c977aa14fee33ef6012410-removebg-preview.png') }}" alt="{{ $food->name ?? 'Cake' }}">
                             </div>
-                            <div class="flex-grow-1 small">
-                                <div class="fw-bold">{{ $item->quantity }}x {{ $food->name ?? 'Bánh CRUMBO' }}</div>
+                            <div class="flex-grow-1 min-w-0 small">
+                                <div class="fw-bold text-break">{{ $item->quantity }}x {{ $food->name ?? 'Bánh CRUMBO' }}</div>
+                                @if(!empty($item->selected_options) && is_array($item->selected_options))
+                                    <div class="d-flex flex-wrap gap-1 mt-1">
+                                        @foreach($item->selected_options as $opt)
+                                            <span class="badge bg-warning-subtle text-dark border">{{ $opt['name'] ?? 'Tùy chọn' }} (+{{ number_format($opt['extra_price'] ?? 0, 0, ',', '.') }}đ)</span>
+                                        @endforeach
+                                    </div>
+                                @endif
                                 @if($item->item_note)
-                                    <div class="text-muted">Ghi chú: {{ $item->item_note }}</div>
+                                    <div class="text-muted mt-1 text-break">Ghi chú: {{ $item->item_note }}</div>
                                 @endif
                             </div>
-                            <div class="fw-bold small">{{ number_format($lineTotal, 0, ',', '.') }}đ</div>
+                            <div class="fw-bold small text-nowrap flex-shrink-0">{{ number_format($lineTotal, 0, ',', '.') }}đ</div>
                         </div>
                     @endforeach
                 @endif
@@ -131,7 +139,7 @@
                 <div class="mb-3">
                     <label class="form-label fw-bold small">Mã giảm giá Khuyến mãi</label>
                     <div class="input-group">
-                        <input type="text" id="couponInputBox" name="coupon_code" value="{{ $appliedCoupon->code ?? '' }}" placeholder="Nhập mã (VD: CRUMBO20, SWEET10)" class="form-control fw-bold text-uppercase">
+                        <input type="text" id="couponInputBox" name="coupon_code" value="{{ $appliedCoupon->code ?? '' }}" placeholder="VD: CRUMBO20, SWEET10" class="form-control fw-bold text-uppercase">
                         <button type="button" onclick="submitApplyCoupon()" class="btn btn-dark fw-bold px-3">Áp dụng</button>
                     </div>
                     @if(isset($appliedCoupon) && ($discountAmount ?? 0) > 0)
@@ -155,7 +163,7 @@
                         @endif
                     </div>
                     <div class="d-flex justify-content-between mb-2 text-danger">
-                        <span>Giảm giá Coupon:</span>
+                        <span>Giảm giá khuyến mãi:</span>
                         <strong>-{{ number_format($discountAmount ?? 0, 0, ',', '.') }} đ</strong>
                     </div>
                     <hr class="my-2">
@@ -176,12 +184,35 @@
 <form id="applyCouponHiddenForm" action="{{ route('checkout.coupon') }}" method="POST" class="d-none">
     @csrf
     <input type="hidden" name="coupon_code" id="hiddenCouponField">
+    <input type="hidden" name="receiver_name" id="hiddenReceiverName">
+    <input type="hidden" name="receiver_phone" id="hiddenReceiverPhone">
+    <input type="hidden" name="shipping_address" id="hiddenShippingAddr">
+    <input type="hidden" name="delivery_time_type" id="hiddenDeliveryType">
+    <input type="hidden" name="scheduled_at" id="hiddenScheduledAt">
+    <input type="hidden" name="order_note" id="hiddenOrderNote">
+    <input type="hidden" name="payment_method" id="hiddenPaymentMethod">
 </form>
 
 <script>
+function toggleScheduledInput() {
+    const typeEl = document.getElementById('chkDeliveryType');
+    const wrapEl = document.getElementById('chkScheduledWrap');
+    const inputEl = document.getElementById('chkScheduledAt');
+    if (!typeEl || !wrapEl || !inputEl) return;
+    const isScheduled = typeEl.value === 'scheduled';
+    wrapEl.classList.toggle('d-none', !isScheduled);
+    inputEl.required = isScheduled;
+    if (!isScheduled) {
+        inputEl.value = '';
+    }
+}
+document.addEventListener('DOMContentLoaded', toggleScheduledInput);
+
 function fillSelectedAddress(selectEl) {
     const opt = selectEl.options[selectEl.selectedIndex];
     if (!opt || !opt.value) {
+        document.getElementById('chkReceiverName').value = '';
+        document.getElementById('chkReceiverPhone').value = '';
         document.getElementById('chkShippingAddr').value = '';
         return;
     }
@@ -191,6 +222,15 @@ function fillSelectedAddress(selectEl) {
 }
 function submitApplyCoupon() {
     document.getElementById('hiddenCouponField').value = document.getElementById('couponInputBox').value;
+    document.getElementById('hiddenReceiverName').value = document.getElementById('chkReceiverName')?.value || '';
+    document.getElementById('hiddenReceiverPhone').value = document.getElementById('chkReceiverPhone')?.value || '';
+    document.getElementById('hiddenShippingAddr').value = document.getElementById('chkShippingAddr')?.value || '';
+    document.getElementById('hiddenDeliveryType').value = document.getElementById('chkDeliveryType')?.value || 'immediate';
+    document.getElementById('hiddenScheduledAt').value = document.getElementById('chkScheduledAt')?.value || '';
+    const noteEl = document.querySelector('textarea[name="order_note"]');
+    document.getElementById('hiddenOrderNote').value = noteEl ? noteEl.value : '';
+    const payEl = document.querySelector('input[name="payment_method"]:checked');
+    document.getElementById('hiddenPaymentMethod').value = payEl ? payEl.value : 'cod';
     document.getElementById('applyCouponHiddenForm').submit();
 }
 </script>

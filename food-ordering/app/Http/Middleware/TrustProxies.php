@@ -8,11 +8,11 @@ use Illuminate\Http\Request;
 class TrustProxies extends Middleware
 {
     /**
-     * The trusted proxies for this application.
+     * Tin cậy Reverse Proxy (Railway, Render, Cloudflare, Nginx SSL) để nhận diện chính xác HTTPS.
      *
      * @var array<int, string>|string|null
      */
-    protected $proxies;
+    protected $proxies = '*';
 
     /**
      * The headers that should be used to detect proxies.

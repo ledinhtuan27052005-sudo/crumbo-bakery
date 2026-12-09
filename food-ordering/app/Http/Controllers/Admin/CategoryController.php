@@ -17,6 +17,8 @@ class CategoryController extends Controller
      */
     public function index(Request $request): View
     {
+        $this->reindexSortOrders();
+
         $categories = Category::withCount('foods')
             ->orderBy('sort_order')
             ->orderBy('id')
@@ -31,6 +33,33 @@ class CategoryController extends Controller
     }
 
     /**
+     * Đồng bộ lại toàn bộ thứ tự hiển thị (sort_order) liên tiếp từ 1..N (không bị nhảy số khi thêm/sửa/xóa).
+     */
+    private function reindexSortOrders(?int $movedCategoryId = null, ?int $desiredPosition = null): void
+    {
+        $categories = Category::orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        if ($movedCategoryId !== null && $desiredPosition !== null) {
+            $moved = $categories->firstWhere('id', $movedCategoryId);
+            if ($moved) {
+                $others = $categories->reject(fn($c) => (int) $c->id === (int) $movedCategoryId)->values();
+                $targetIndex = max(0, min($others->count(), $desiredPosition - 1));
+                $others->splice($targetIndex, 0, [$moved]);
+                $categories = $others;
+            }
+        }
+
+        foreach ($categories->values() as $idx => $cat) {
+            $expectedOrder = $idx + 1;
+            if ((int) $cat->sort_order !== $expectedOrder) {
+                $cat->update(['sort_order' => $expectedOrder]);
+            }
+        }
+    }
+
+    /**
      * Thêm danh mục bánh mới.
      */
     public function store(Request $request): RedirectResponse
@@ -42,13 +71,14 @@ class CategoryController extends Controller
         $request->merge(['slug' => $slug]);
 
         $validated = $request->validate([
-            'name'        => ['required', 'string', 'max:120'],
+            'name'        => ['required', 'string', 'max:120', 'unique:categories,name'],
             'slug'        => ['required', 'string', 'max:140', 'alpha_dash', 'unique:categories,slug'],
             'description' => ['nullable', 'string', 'max:500'],
             'sort_order'  => ['required', 'integer', 'min:0'],
             'status'      => ['required', Rule::in(['active', 'hidden'])],
         ], [
             'name.required'       => 'Vui lòng nhập tên danh mục bánh.',
+            'name.unique'         => 'Tên danh mục bánh này đã tồn tại.',
             'name.max'            => 'Tên danh mục không được vượt quá 120 ký tự.',
             'slug.required'       => 'Vui lòng nhập tên danh mục hợp lệ để tạo slug.',
             'slug.unique'         => 'Đường dẫn tĩnh (slug) này đã tồn tại.',
@@ -59,7 +89,8 @@ class CategoryController extends Controller
             'status.required'     => 'Vui lòng chọn trạng thái hiển thị.',
         ]);
 
-        Category::create($validated);
+        $category = Category::create($validated);
+        $this->reindexSortOrders($category->id, max(1, (int) $validated['sort_order']));
 
         return redirect()->route('admin.categories.index')
             ->with('success', 'Đã thêm danh mục bánh "' . $validated['name'] . '" thành công!');
@@ -77,21 +108,25 @@ class CategoryController extends Controller
         $request->merge(['slug' => $slug]);
 
         $validated = $request->validate([
-            'name'        => ['required', 'string', 'max:120'],
+            'name'        => ['required', 'string', 'max:120', Rule::unique('categories', 'name')->ignore($category->id)],
             'slug'        => ['required', 'string', 'max:140', 'alpha_dash', Rule::unique('categories', 'slug')->ignore($category->id)],
             'description' => ['nullable', 'string', 'max:500'],
             'sort_order'  => ['required', 'integer', 'min:0'],
             'status'      => ['required', Rule::in(['active', 'hidden'])],
         ], [
             'name.required'       => 'Vui lòng nhập tên danh mục bánh.',
+            'name.unique'         => 'Tên danh mục bánh này đã tồn tại.',
             'slug.required'       => 'Vui lòng nhập tên danh mục hợp lệ để tạo slug.',
             'slug.unique'         => 'Đường dẫn tĩnh (slug) này đã được sử dụng.',
             'slug.alpha_dash'     => 'Slug chỉ được chứa chữ cái, số và dấu gạch ngang.',
             'sort_order.required' => 'Vui lòng nhập thứ tự hiển thị.',
+            'sort_order.integer'  => 'Thứ tự hiển thị phải là số nguyên.',
+            'sort_order.min'      => 'Thứ tự hiển thị phải lớn hơn hoặc bằng 0.',
             'status.required'     => 'Vui lòng chọn trạng thái hiển thị.',
         ]);
 
         $category->update($validated);
+        $this->reindexSortOrders($category->id, max(1, (int) $validated['sort_order']));
 
         return redirect()->route('admin.categories.index')
             ->with('success', 'Đã cập nhật danh mục "' . $category->name . '" thành công!');
@@ -108,6 +143,7 @@ class CategoryController extends Controller
 
         $name = $category->name;
         $category->delete();
+        $this->reindexSortOrders();
 
         return back()->with('success', 'Đã xóa danh mục "' . $name . '" thành công!');
     }

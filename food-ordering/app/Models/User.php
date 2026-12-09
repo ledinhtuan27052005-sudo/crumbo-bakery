@@ -45,6 +45,16 @@ class User extends Authenticatable
         return $this->role === 'admin';
     }
 
+    public function isStaff(): bool
+    {
+        return $this->role === 'staff';
+    }
+
+    public function canAccessBackoffice(): bool
+    {
+        return in_array($this->role, ['admin', 'staff'], true);
+    }
+
     public function getNameAttribute(): string
     {
         return (string) $this->full_name;

@@ -42,6 +42,14 @@ class AddressController extends Controller
         ]);
         $fullAddress = implode(', ', $parts);
 
+        if (mb_strlen($fullAddress) > 255) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'address_line' => 'Tổng độ dài địa chỉ đầy đủ (bao gồm phường/xã, quận/huyện, thành phố) không được vượt quá 255 ký tự.',
+                ]);
+        }
+
         $hasAddresses = Address::where('user_id', $user->id)->exists();
 
         Address::create([
@@ -86,8 +94,11 @@ class AddressController extends Controller
     public function setDefault(Address $address): RedirectResponse
     {
         $user = $this->currentUser();
+        if ((int) $address->user_id !== (int) $user->id && !$user->isAdmin()) {
+            abort(403, 'Bạn không có quyền thao tác trên địa chỉ của tài khoản khác.');
+        }
 
-        Address::where('user_id', $user->id)->update(['is_default' => false]);
+        Address::where('user_id', $address->user_id)->update(['is_default' => false]);
         $address->update(['is_default' => true]);
 
         return back()->with('success', 'Đã đặt địa chỉ của "' . $address->recipient_name . '" làm địa chỉ mặc định!');
@@ -95,6 +106,11 @@ class AddressController extends Controller
 
     public function destroy(Address $address): RedirectResponse
     {
+        $user = $this->currentUser();
+        if ((int) $address->user_id !== (int) $user->id && !$user->isAdmin()) {
+            abort(403, 'Bạn không có quyền xóa địa chỉ của tài khoản khác.');
+        }
+
         $wasDefault = $address->is_default;
         $userId = $address->user_id;
         $address->delete();
