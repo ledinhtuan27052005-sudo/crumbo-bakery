@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class Payment extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'order_id',
+        'payment_method',
+        'amount',
+        'transaction_code',
+        'status',
+        'paid_at',
+        'confirmed_at',
+        'note',
+    ];
+
+    protected $casts = [
+        'paid_at'      => 'datetime',
+        'confirmed_at' => 'datetime',
+    ];
+
+    public function order(): BelongsTo
+    {
+        return $this->belongsTo(Order::class);
+    }
+}

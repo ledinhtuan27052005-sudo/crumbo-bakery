@@ -1,0 +1,44 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class OrderStatusHistory extends Model
+{
+    use HasFactory;
+
+    protected $table = 'order_status_history';
+    public $timestamps = false;
+
+    protected $fillable = [
+        'order_id',
+        'old_status',
+        'new_status',
+        'note',
+        'changed_by',
+        'created_at',
+    ];
+
+    public function order(): BelongsTo
+    {
+        return $this->belongsTo(Order::class);
+    }
+
+    public function changer(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'changed_by');
+    }
+
+    public function getFromStatusAttribute(): ?string
+    {
+        return $this->old_status;
+    }
+
+    public function getToStatusAttribute(): string
+    {
+        return (string) $this->new_status;
+    }
+}
