@@ -10,7 +10,6 @@ Website đặt bánh ngọt thủ công và điều phối bếp trực tuyến 
 - `food-ordering/` — Mã nguồn chính Laravel 9 (18 Controllers, 17 Models, 3 Middleware RBAC/Bảo mật, 55 PHPUnit tests, `Dockerfile` + `docker/start.sh`).
 - `database/` — File SQL chuẩn 18 bảng (`food_ordering.sql`).
 - `docs/` — Hồ sơ phân công nhiệm vụ và báo cáo cá nhân của nhóm (`Phan_Cong_Va_Bao_Cao_Ca_Nhan_CRUMBO.md`).
-- `CAKE/` — Thư viện tài nguyên ảnh/video gốc sản phẩm bánh ngọt.
 
 ## Tính năng cốt lõi
 - **Phân quyền 3 vai trò (RBAC):** `customer` (Khách hàng), `staff` (Nhân viên bếp — Kanban, Đơn hàng, In hóa đơn, Tồn kho), `admin` (Chủ tiệm — Toàn quyền, Dashboard/CSV, Hoàn tiền, Nhân sự, Coupon, Cấu hình) + `Guest`.
