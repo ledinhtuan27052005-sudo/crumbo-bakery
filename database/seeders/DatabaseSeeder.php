@@ -50,6 +50,9 @@ class DatabaseSeeder extends Seeder
                 if (in_array($table, $skipTables, true)) {
                     continue;
                 }
+                if (DB::table($table)->count() > 0) {
+                    continue;
+                }
                 DB::unprepared($m[0]);
             }
         } finally {
